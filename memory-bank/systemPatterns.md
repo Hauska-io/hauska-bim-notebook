@@ -1,0 +1,34 @@
+# System Patterns
+
+This document describes the system architecture, key technical decisions, and design patterns used in the project.
+
+*   **Data Pipeline & Flow:**
+    *   **File Ingestion:** Files are uploaded to AWS S3, which triggers an asynchronous process via SQS and AWS Lambda to pin the file to IPFS. The resulting Content Identifier (CID) is stored in the database, creating a traceable, decentralized reference to the file.
+    *   **IoT Data Ingestion:** For the MVP, the system uses a static dataset. The production architecture is designed to trigger a project-specific ETL process to pull historical data from a designated Digital Twin provider upon project creation.
+
+*   **Data Storage Architecture:**
+    *   **Hybrid Storage Model:** The system uses a combination of centralized and decentralized storage to manage different types of data.
+    *   **Relational Metadata (PostgreSQL):** Project metadata, sensor configurations, Revit element relationships, and file CIDs are stored in a PostgreSQL database within a dedicated `projects` schema.
+    *   **Time-Series Sensor Data (TimescaleDB):** Historical IoT data (e.g., temperature, humidity) is stored in TimescaleDB hypertables within a `telemetry` schema, which is optimized for time-series queries and analysis.
+    *   **File Storage (S3 & IPFS):** Raw files are stored in AWS S3, while IPFS is used to create a decentralized, immutable, and versioned storage layer for enriched models and their associated data.
+
+*   **Data Access & APIs:**
+    *   **REST API:** A NestJS-based backend provides a RESTful API for all data interactions.
+    *   **Data Retrieval:** Data access is handled through specific use cases (e.g., `GetProjectDataUseCase`) that allow for filtering of time-series data by parameters like sensor ID and time range.
+    *   **API Documentation:** API endpoints are documented via Swagger UI, providing a clear reference for data scientists to interact with the backend.
+
+*   **Project Organization:**
+    *   The project follows a single, unified structure based on a single Cookiecutter Data Science template. This key decision was made to ensure:
+        *   **Centralization & Consistency:** All project assets are located in a single repository with a consistent structure, which simplifies navigation, management, and collaboration.
+        *   **Code Reusability:** A unified structure promotes the use of shared code for common tasks like data loading and preprocessing, reducing duplication and improving maintainability.
+        *   **Simplified Management:** A single project is easier to manage for version control, dependency management, and deployment compared to a fragmented structure of multiple projects.
+
+*   **Development Guidelines & Documentation:**
+    *   **Cursor Rules System:** Context-aware development guidelines implemented across project directories:
+        *   **Root Level:** Project-wide rules and development environment guidelines
+        *   **Notebooks:** Marimo-specific development patterns and best practices
+        *   **Data Science Package:** Workflow rules for ML pipelines and data processing
+        *   **Documentation:** Standards for maintaining project documentation
+    *   **Memory Bank Methodology:** Systematic approach to project knowledge management and continuity
+    *   **Enhanced README.md:** Comprehensive getting started guide with data science focus and project organization
+    *   **AI Persona:** A "Senior Data Scientist" AI persona has been defined and implemented in `.geminirules` and `.cursorrules` to provide context-aware, strategic, and collaborative development guidance.

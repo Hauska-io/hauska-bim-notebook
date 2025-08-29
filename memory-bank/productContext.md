@@ -1,0 +1,22 @@
+# Product Context
+
+This document outlines the "why" behind the Hauska BIM project. It details the problems the product aims to solve, its intended functionality, and the desired user experience.
+
+*   **Problem Space:**
+    *   **Limited Environmental Insights:** Architects and facility managers lack visibility into how environmental conditions (like temperature and humidity) impact building performance over time.
+    *   **Lack of In-Model Simulation:** There is no integrated way to perform environmental simulations or forecasts directly within the Revit environment, making it difficult to assess risks like condensation.
+    *   **Data Traceability:** Enriched BIM models with simulation results and sensor data lack a clear versioning and traceability system, hindering data reliability and long-term analysis.
+
+*   **Data-Driven Functionality:**
+    *   **Data Integration:** The tool enables the mapping of BIM elements to environmental sensors and fetches historical time-series data from a TimescaleDB backend.
+    *   **Condensation Risk Simulation:** The core data science feature is a simulation model, validated against ISO 13788, that analyzes condensation risk based on temperature and humidity data.
+    *   **Data Visualization:** Simulation results are visualized directly in the Revit model using color-coding, providing an intuitive way to understand the analysis.
+    *   **Decentralized Data Export:** The system exports the enriched BIM models, including the underlying data and simulation predictions, to IPFS. This creates an immutable, traceable record of the analysis.
+    *   **Future Scope:** The roadmap includes the potential for more advanced predictive models using machine learning, contingent on data availability. Exploration is also underway for new analysis domains, such as geotechnical (soil) analysis, to further enhance the tool's risk management and green build capabilities.
+
+*   **Data Science Project Identity:**
+    *   **Clear Positioning:** The project is explicitly positioned as a data science project focused on environmental intelligence and predictive analytics
+    *   **Technology Stack:** Python-based data science ecosystem with Marimo notebooks, Pandas/NumPy, Scikit-learn, and visualization tools
+    *   **Development Standards:** Comprehensive Cursor Rules system and Memory Bank methodology for consistent development practices
+    *   **Documentation:** Enhanced README.md with data science focus, getting started guide, and clear project organization
+    *   **AI Persona:** Defined and implemented a "Senior Data Scientist" AI persona to guide development assistance and ensure alignment with project standards and strategic thinking.
