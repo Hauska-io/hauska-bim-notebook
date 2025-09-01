@@ -36,23 +36,24 @@ This document outlines the standard pattern for creating a new ETL (Extract, Tra
 
 Before starting a new integration, consider asking the original developers the following questions to ensure alignment and leverage existing patterns:
 
+### Adding a New API-Based Provider
+1.  We've drafted a proposal for the new real-time IoT pipeline (in `ETL_Real-Time_Upgrade_Plan.md`). Our proposed architecture is a standard serverless pattern on AWS using **API Gateway, SQS, and a Lambda processor**. Does this align with the project's architectural standards? Are there any existing CloudFormation templates, CDK constructs, or other infrastructure patterns we should be leveraging instead?
+2.  The current `in-csv.repository.ts` reads from a file. What is the recommended approach for a repository that needs to call an external web API? Should it manage API keys, rate-limiting, and pagination?
+3.  Are there any shared services (for HTTP requests, for example) that we should be using for these new API calls?
+
 ### High-Level Architecture
-1.  What was the main design philosophy behind the current ETL structure (e.g., separating use cases for `ingest`, `transform`, `load`)?
-2.  Are there any key design patterns you intended for us to follow when adding new data sources?
-3.  The `provider-a` directory suggests a pattern for specific providers. Is the intention to create a new directory (`provider-noaa`, `provider-openweather`, etc.) for each new integration?
+4.  What was the main design philosophy behind the current ETL structure (e.g., separating use cases for `ingest`, `transform`, `load`)?
+5.  Are there any key design patterns you intended for us to follow when adding new data sources?
+6.  The `provider-a` directory suggests a pattern for specific providers. Is the intention to create a new directory (`provider-noaa`, `provider-openweather`, etc.) for each new integration?
 
 ### Data Transformation & Standardization
-4.  Are there any implicit business rules or data assumptions in the `transform-data.use-case.ts` that we should be aware of?
-5.  Is there a formal document defining the standardized data model that all ETLs must produce before loading into the database? What are the critical fields, units, and data types?
+7.  Are there any implicit business rules or data assumptions in the `transform-data.use-case.ts` that we should be aware of?
+8.  Is there a formal document defining the standardized data model that all ETLs must produce before loading into the database? What are the critical fields, units, and data types?
 
 ### Configuration & Environment
-6.  What are the necessary environment variables or configuration settings required to run this backend locally for development?
-7.  Are there any specific setup steps or credentials needed to connect to the development TimescaleDB instance?
+9.  What are the necessary environment variables or configuration settings required to run this backend locally for development?
+10. Are there any specific setup steps or credentials needed to connect to the development TimescaleDB instance?
 
 ### Operations & Error Handling
-8.  How are ETL job failures currently handled and logged? Is there an established pattern for us to follow for new integrations?
-9.  Are there any common issues or "gotchas" you ran into when building the first ETL that we should watch out for?
-
-### Adding a New API-Based Provider
-10. The current `in-csv.repository.ts` reads from a file. What is the recommended approach for a repository that needs to call an external web API? Should it manage API keys, rate-limiting, and pagination?
-11. Are there any shared services (for HTTP requests, for example) that we should be using for these new API calls?
+11. How are ETL job failures currently handled and logged? Is there an established pattern for us to follow for new integrations?
+12. Are there any common issues or "gotchas" you ran into when building the first ETL that we should watch out for?

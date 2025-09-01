@@ -3,6 +3,8 @@
 This document tracks the project's progress, detailing what is working, what is left to build, and any known issues.
 
 *   **What Works:**
+    *   **IoT Data Contract Drafted:** A V1 data contract (`IoT_Ingestion_Data_Contract_v1.md`) has been created to define the schema for the real-time ingestion API.
+    *   **Real-Time ETL Plan Defined:** A plan outlining the architecture and evidence for the real-time upgrade is documented in `ETL_Real-Time_Upgrade_Plan.md`.
     *   **ETL Integration Pattern Documented:** A guide for adding new ETL integrations has been created.
     *   **Refined Data Science Strategy:** The project follows a robust, 3-phase data science strategy (Physics -> Classical ML -> PIML).
     *   **Simulation Logic Validated:** The core condensation risk simulation (ISO 13788) serves as our Phase 1 physics baseline.
@@ -21,10 +23,10 @@ This document tracks the project's progress, detailing what is working, what is 
     *   **Soil Analysis Feasibility Study:** Created a comprehensive feasibility document and kick-off meeting materials.
 
 *   **What's Left to Build (from a Data Science perspective):**
-    *   **Public Data API Integration (In Progress):** The immediate task is to develop an ETL pipeline for a public data source (e.g., NOAA, OpenWeather).
-    *   **Phase 2: Classical ML Model (Blocked):** This is blocked pending the acquisition of a real-world dataset from the new ETL pipeline.
+    *   **Real-time IoT Pipeline (In Progress):** The immediate task is to get stakeholder approval on the data contract and architecture, then begin implementation.
+    *   **Public Data API Integration:** This will follow the implementation of the IoT pipeline.
+    *   **Phase 2: Classical ML Model (Blocked):** This is blocked pending the acquisition of a real-world dataset from the new real-time pipeline.
     *   **Phase 3: Hybrid PIML Model:** (Future Goal) Develop an advanced PIML model, contingent on the performance and business case established in Phase 2.
-    *   **Real-time Data Integration:** An ETL pipeline for ingesting data from real-time Digital Twin IoT providers needs to be developed.
     *   **Expanded Simulation Capabilities:** The platform is designed to support other types of simulations (e.g., energy, wind), which are yet to be implemented.
     *   **Data Quality Strategy:** A comprehensive strategy for data validation, cleaning, and handling missing values for real-world data streams needs to be formalized.
     *   **Simulation History Persistence & Replay:** Mechanisms for storing and replaying simulation runs for reproducibility and analysis.
@@ -32,10 +34,9 @@ This document tracks the project's progress, detailing what is working, what is 
     *   **Interactive Data Selection (LLM-based UX):** (Optional) Development of an AI assistant for data selection.
 
 *   **Current Status:**
-    *   The project is in the **Beta testing phase** as of July 2025.
-    *   The **Data Science Plan** has been updated to reflect the new priority on data acquisition.
-    *   **Task 1.1 (Physics Baseline)** is complete.
-    *   The project is now moving to **Task 1.2 (Data Acquisition)**. The subsequent modeling task is blocked.
+    *   The project is in the **Beta testing phase**.
+    *   The **Data Science Plan** is focused on **Task 1.2 (Data Acquisition)**.
+    *   The planning and specification stage for the real-time IoT pipeline is complete. The next step is stakeholder validation.
 
 *   **Known Issues & Limitations:**
     *   **No Real-World Dataset:** The project currently lacks a real-world dataset for modeling, which has prompted the development of a new public API ETL.

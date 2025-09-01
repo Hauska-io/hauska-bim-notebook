@@ -81,6 +81,11 @@ At a high level, the data flow and infrastructure topology are:
 
 ![][image1]
 
+For a visual representation of the system architecture, please refer to the following diagrams:
+
+*   **Infrastructure Diagram (Mermaid):** [infrastructure-diagram.md](./infrastructure-diagram.md)
+*   **Infrastructure Diagram (PNG):** ![Hauska Add-in Infrastructure Diagram](./hauska%20add%20in%20infrastructure%20diagram.png)
+
 ### Backend Architecture
 
 **Key Technologies**

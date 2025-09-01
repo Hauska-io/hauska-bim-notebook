@@ -2,14 +2,22 @@
 
 This document tracks the current state of work. It serves as a snapshot of ongoing activities, recent decisions, and immediate next steps.
 
-*   **Current Data Science Focus:** Data acquisition. The primary goal is to develop a new ETL pipeline to integrate a public data API (e.g., NOAA or OpenWeather), as we will not be using the static MVP dataset for modeling.
+*   **Current Data Science Focus:** Finalizing the technical specifications for the real-time IoT data pipeline by gathering stakeholder feedback.
 
 *   **Recent Changes:**
-    *   **Strategic Pivot:** Decided against using the MVP dataset for modeling. The project's immediate priority has shifted from ML model development to data acquisition.
-    *   **ETL Pattern Documented:** Created the `ETL_Integration_Pattern.md` document, which includes a checklist and key questions for developers, to guide the new integration work.
-    *   **DS Strategy Refined:** The long-term data science strategy remains a 3-phase approach, but Phase 2 (Classical ML Model) is now blocked by the need for a real-world dataset.
+    *   **Action Plan Created:** Formulated a detailed action plan for the data acquisition phase, prioritizing stakeholder alignment.
+    *   **Defined Ingestion Architecture:** Outlined the plan for a real-time pipeline in `ETL_Real-Time_Upgrade_Plan.md`.
+    *   **Drafted Data Contract:** Created `IoT_Ingestion_Data_Contract_v1.md`.
+    *   **Organized Documentation:** Created a new `data-engineering` folder in `references/documentations/`.
+    *   **Pivoted to Data Acquisition:** Confirmed that building the real-time IoT pipeline is the top priority.
 
-*   **Immediate Next Steps:**
-    1.  **Begin Public API ETL Development.** The primary task is to select a public API and implement the new ETL pipeline, following the guide in `references/documentations/ETL_Integration_Pattern.md`.
-    2.  **Update Kickoff Scripts:** Synchronize `kickoff_script.md` with `kickoff_script_condensed.md`.
-    3.  **Explore the Revit Add-in:** Install and run the existing add-in to gain context for future feature development.
+*   **Immediate Next Steps: Action Plan for Tomorrow**
+    1.  **Finalize ETL Plan & Gain Stakeholder Alignment:**
+        *   Review key planning documents (`ETL_Real-Time_Upgrade_Plan.md`, `IoT_Ingestion_Data_Contract_v1.md`, and `infrastructure-diagram.md`).
+        *   Schedule a meeting with backend developers and the CTO.
+        *   Present the proposed plan and data contract to get feedback and official sign-off.
+    2.  **Plan New Documentation:**
+        *   Decide if a new Mermaid diagram for the proposed real-time flow is needed.
+    3.  **Professional Development (Ongoing):**
+        *   Continue self-study on Data Engineering principles.
+        *   Begin the AWS Data Engineering workshop, focusing on API Gateway, SQS, and Lambda.
