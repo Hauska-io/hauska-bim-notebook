@@ -3,7 +3,8 @@
 This document tracks the project's progress, detailing what is working, what is left to build, and any known issues.
 
 *   **What Works:**
-    *   **Refined Data Science Strategy:** The project now follows a robust, 3-phase data science strategy (Physics -> Classical ML -> PIML) that prioritizes incremental value and rigorous baselining.
+    *   **ETL Integration Pattern Documented:** A guide for adding new ETL integrations has been created.
+    *   **Refined Data Science Strategy:** The project follows a robust, 3-phase data science strategy (Physics -> Classical ML -> PIML).
     *   **Simulation Logic Validated:** The core condensation risk simulation (ISO 13788) serves as our Phase 1 physics baseline.
     *   **Initial Data Validation Notebook Created:** A Marimo notebook is in place for data loading and initial analysis.
     *   **Canonical Data Dictionary Created:** A comprehensive data dictionary for the simulation is available.
@@ -20,10 +21,10 @@ This document tracks the project's progress, detailing what is working, what is 
     *   **Soil Analysis Feasibility Study:** Created a comprehensive feasibility document and kick-off meeting materials.
 
 *   **What's Left to Build (from a Data Science perspective):**
-    *   **Phase 2: Classical ML Model:** Develop and benchmark an interpretable model (e.g., XGBoost) using engineered features to predict real-world sensor values.
+    *   **Public Data API Integration (In Progress):** The immediate task is to develop an ETL pipeline for a public data source (e.g., NOAA, OpenWeather).
+    *   **Phase 2: Classical ML Model (Blocked):** This is blocked pending the acquisition of a real-world dataset from the new ETL pipeline.
     *   **Phase 3: Hybrid PIML Model:** (Future Goal) Develop an advanced PIML model, contingent on the performance and business case established in Phase 2.
     *   **Real-time Data Integration:** An ETL pipeline for ingesting data from real-time Digital Twin IoT providers needs to be developed.
-    *   **Public Data APIs:** Integration with public data sources (e.g., NOAA, OpenWeather) for more generalized environmental data is a future requirement.
     *   **Expanded Simulation Capabilities:** The platform is designed to support other types of simulations (e.g., energy, wind), which are yet to be implemented.
     *   **Data Quality Strategy:** A comprehensive strategy for data validation, cleaning, and handling missing values for real-world data streams needs to be formalized.
     *   **Simulation History Persistence & Replay:** Mechanisms for storing and replaying simulation runs for reproducibility and analysis.
@@ -32,11 +33,12 @@ This document tracks the project's progress, detailing what is working, what is 
 
 *   **Current Status:**
     *   The project is in the **Beta testing phase** as of July 2025.
-    *   The **Data Science Plan** has been updated to reflect the new 3-phase strategy.
+    *   The **Data Science Plan** has been updated to reflect the new priority on data acquisition.
     *   **Task 1.1 (Physics Baseline)** is complete.
-    *   The project is now moving to **Task 2 (Classical ML Model Development)**.
+    *   The project is now moving to **Task 1.2 (Data Acquisition)**. The subsequent modeling task is blocked.
 
 *   **Known Issues & Limitations:**
-    *   **Static Dataset:** All simulations currently run on a single, static dataset, not on real-time or project-specific data.
+    *   **No Real-World Dataset:** The project currently lacks a real-world dataset for modeling, which has prompted the development of a new public API ETL.
+    *   **Static Dataset:** The decision has been made to not use the existing static dataset for modeling.
     *   **Limited Simulation Scope:** The only available analysis is the condensation risk simulation.
     *   **Generic Data:** The environmental data used is generic and not site-specific, which is a key limitation for the accuracy of the analysis in real-world scenarios.

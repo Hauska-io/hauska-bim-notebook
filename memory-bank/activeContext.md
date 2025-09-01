@@ -2,15 +2,14 @@
 
 This document tracks the current state of work. It serves as a snapshot of ongoing activities, recent decisions, and immediate next steps.
 
-*   **Current Data Science Focus:** Implement Phase 2 of the newly-ratified data science strategy: building an interpretable classical machine learning model (e.g., XGBoost) to serve as the primary ML baseline.
+*   **Current Data Science Focus:** Data acquisition. The primary goal is to develop a new ETL pipeline to integrate a public data API (e.g., NOAA or OpenWeather), as we will not be using the static MVP dataset for modeling.
 
 *   **Recent Changes:**
-    *   **DS Strategy Refined:** The data science strategy has been updated to a 3-phase approach (Physics -> Classical ML -> PIML) to prioritize faster time-to-value and establish a robust ML baseline before investing in more complex models. The strategy document has been updated.
-    *   **Initial EDA Notebook Created:** A notebook was created for initial data validation. This will now serve as the foundation for the Phase 2 modeling work.
-    *   **Canonical Data Dictionary Completed:** A comprehensive data dictionary is available.
-    *   **Simulation Logic Validated (Task 1.1 Complete):** The ISO 13788 simulation is our physics baseline.
+    *   **Strategic Pivot:** Decided against using the MVP dataset for modeling. The project's immediate priority has shifted from ML model development to data acquisition.
+    *   **ETL Pattern Documented:** Created the `ETL_Integration_Pattern.md` document, which includes a checklist and key questions for developers, to guide the new integration work.
+    *   **DS Strategy Refined:** The long-term data science strategy remains a 3-phase approach, but Phase 2 (Classical ML Model) is now blocked by the need for a real-world dataset.
 
 *   **Immediate Next Steps:**
-    1.  **Begin Phase 2: Classical ML Model.** This involves adapting the existing EDA notebook to engineer features (ΔT, safety margin, etc.) and train a baseline XGBoost model to predict real-world sensor values.
+    1.  **Begin Public API ETL Development.** The primary task is to select a public API and implement the new ETL pipeline, following the guide in `references/documentations/ETL_Integration_Pattern.md`.
     2.  **Update Kickoff Scripts:** Synchronize `kickoff_script.md` with `kickoff_script_condensed.md`.
     3.  **Explore the Revit Add-in:** Install and run the existing add-in to gain context for future feature development.
