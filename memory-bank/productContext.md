@@ -10,9 +10,10 @@ This document outlines the "why" behind the Hauska BIM project. It details the p
 *   **Data-Driven Functionality:**
     *   **Data Integration:** The tool enables the mapping of BIM elements to environmental sensors and fetches historical time-series data from a TimescaleDB backend.
     *   **Condensation Risk Simulation:** The core data science feature is a simulation model, validated against ISO 13788, that analyzes condensation risk based on temperature and humidity data.
+    *   **Soil Analysis:** The tool will incorporate geotechnical (soil) analysis to assess risks related to foundation stability, expanding its risk management capabilities beyond environmental factors.
     *   **Data Visualization:** Simulation results are visualized directly in the Revit model using color-coding, providing an intuitive way to understand the analysis.
     *   **Decentralized Data Export:** The system exports the enriched BIM models, including the underlying data and simulation predictions, to IPFS. This creates an immutable, traceable record of the analysis.
-    *   **Future Scope:** The roadmap includes the potential for more advanced predictive models using machine learning, contingent on data availability. Exploration is also underway for new analysis domains, such as geotechnical (soil) analysis, to further enhance the tool's risk management and green build capabilities.
+    *   **Future Scope:** The roadmap includes the potential for more advanced predictive models using machine learning, contingent on data availability.
 
 *   **Data Science Project Identity:**
     *   **Clear Positioning:** The project is explicitly positioned as a data science project focused on environmental intelligence and predictive analytics

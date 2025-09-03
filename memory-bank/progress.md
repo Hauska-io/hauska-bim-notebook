@@ -23,7 +23,8 @@ This document tracks the project's progress, detailing what is working, what is 
     *   **Soil Analysis Feasibility Study:** Created a comprehensive feasibility document and kick-off meeting materials.
 
 *   **What's Left to Build (from a Data Science perspective):**
-    *   **Real-time IoT Pipeline (In Progress):** The immediate task is to get stakeholder approval on the data contract and architecture, then begin implementation.
+    *   **Soil Analysis Feature (In Progress):** The immediate task is to develop a baseline model for soil analysis.
+    *   **Real-time IoT Pipeline (On Hold):** This is de-prioritized pending the completion of the Soil Analysis MVP.
     *   **Public Data API Integration:** This will follow the implementation of the IoT pipeline.
     *   **Phase 2: Classical ML Model (Blocked):** This is blocked pending the acquisition of a real-world dataset from the new real-time pipeline.
     *   **Phase 3: Hybrid PIML Model:** (Future Goal) Develop an advanced PIML model, contingent on the performance and business case established in Phase 2.
@@ -35,8 +36,8 @@ This document tracks the project's progress, detailing what is working, what is 
 
 *   **Current Status:**
     *   The project is in the **Beta testing phase**.
-    *   The **Data Science Plan** is focused on **Task 1.2 (Data Acquisition)**.
-    *   The planning and specification stage for the real-time IoT pipeline is complete. The next step is stakeholder validation.
+    *   The **Data Science Plan** is now focused on the **Soil Analysis feature**.
+    *   The focus has shifted from the IoT data pipeline to delivering the Soil Analysis MVP.
 
 *   **Known Issues & Limitations:**
     *   **No Real-World Dataset:** The project currently lacks a real-world dataset for modeling, which has prompted the development of a new public API ETL.

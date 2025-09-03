@@ -3,7 +3,7 @@
 This document defines the core requirements and goals of the Hauska BIM project. It serves as the foundational source of truth for the project's scope and direction.
 
 *   **Project Name:** Hauska BIM Cognitive Tool
-*   **Objective:** To enrich Revit BIM models with contextual environmental data to enable predictive analytics. The core data science goal is to develop a system for early risk detection (e.g., condensation) and to support predictive maintenance and energy efficiency analysis. A key component is ensuring data reliability and traceability through decentralized storage (IPFS).
+*   **Objective:** To enrich Revit BIM models with contextual environmental and geotechnical data to enable predictive analytics. The core data science goal is to develop a system for early risk detection (e.g., condensation, soil instability) and to support predictive maintenance and energy efficiency analysis. A key component is ensuring data reliability and traceability through decentralized storage (IPFS).
 *   **Project Type:** Data Science project focused on environmental intelligence and predictive analytics
 *   **Development Approach:** Modern Python data science ecosystem with comprehensive documentation, development guidelines, and an integrated AI persona for enhanced collaboration.
 *   **Key Data-Driven Goals:**

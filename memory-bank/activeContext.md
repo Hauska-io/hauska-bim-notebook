@@ -2,22 +2,19 @@
 
 This document tracks the current state of work. It serves as a snapshot of ongoing activities, recent decisions, and immediate next steps.
 
-*   **Current Data Science Focus:** Finalizing the technical specifications for the real-time IoT data pipeline by gathering stakeholder feedback.
+*   **Current Data Science Focus:** Kicking off the development of the Soil Analysis feature, starting with data exploration and building a baseline model.
 
 *   **Recent Changes:**
-    *   **Action Plan Created:** Formulated a detailed action plan for the data acquisition phase, prioritizing stakeholder alignment.
-    *   **Defined Ingestion Architecture:** Outlined the plan for a real-time pipeline in `ETL_Real-Time_Upgrade_Plan.md`.
-    *   **Drafted Data Contract:** Created `IoT_Ingestion_Data_Contract_v1.md`.
-    *   **Organized Documentation:** Created a new `data-engineering` folder in `references/documentations/`.
-    *   **Pivoted to Data Acquisition:** Confirmed that building the real-time IoT pipeline is the top priority.
+    *   **Pivoted to Soil Analysis:** Confirmed that the Soil Analysis feature is the new top priority, shifting focus from the real-time IoT pipeline.
+    *   **Completed Feasibility Study:** Finalized the `Soil_Analysis_Feasibility_Study.md`.
+    *   **Reviewed Research:** Analyzed relevant research, including "Integrated machine learning for modeling bearing capacity of shallow foundations."
 
 *   **Immediate Next Steps: Action Plan for Tomorrow**
-    1.  **Finalize ETL Plan & Gain Stakeholder Alignment:**
-        *   Review key planning documents (`ETL_Real-Time_Upgrade_Plan.md`, `IoT_Ingestion_Data_Contract_v1.md`, and `infrastructure-diagram.md`).
-        *   Schedule a meeting with backend developers and the CTO.
-        *   Present the proposed plan and data contract to get feedback and official sign-off.
-    2.  **Plan New Documentation:**
-        *   Decide if a new Mermaid diagram for the proposed real-time flow is needed.
-    3.  **Professional Development (Ongoing):**
-        *   Continue self-study on Data Engineering principles.
-        *   Begin the AWS Data Engineering workshop, focusing on API Gateway, SQS, and Lambda.
+    1.  **Explore Soil Analysis Data:**
+        *   Locate and validate the dataset for the soil analysis task.
+        *   Perform initial Exploratory Data Analysis (EDA) to understand data characteristics.
+    2.  **Develop Baseline Model:**
+        *   Create a new notebook for the soil analysis workflow.
+        *   Implement a simple baseline model based on the findings from the feasibility study and research.
+    3.  **Update Project Documentation:**
+        *   Reflect the pivot to Soil Analysis across all relevant Memory Bank documents.
