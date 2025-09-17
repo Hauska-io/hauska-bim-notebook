@@ -24,9 +24,11 @@ This document tracks the project's progress, detailing what is working, what is 
     *   **Thermal Comfort Module (Phase 1 Complete):** Complete thermal comfort simulation module implemented with PMV/PPD calculations, data validation, visualization, and proper Cookiecutter naming conventions.
     *   **Package Dependencies Resolved:** Successfully resolved Python version constraints, package installation issues, and missing imports. Thermal comfort module now fully functional and ready for testing.
     *   **Marimo Notebook Testing Ready:** Fixed variable redefinition errors and implemented consistent function naming patterns. Data validation notebook ready for end-to-end testing in Marimo server.
+    *   **Data Standardization Implemented:** Column standardization function created to handle inconsistent CSV column names across all sensor files. Data processing pipeline enhanced to use correct temperature source (avg_value) and preserve all valuable sensor data.
+    *   **Compliance Documentation Added:** Thermal comfort assumptions display with ASHRAE-55:2023 standards and reference to complete compliance specification.
 
 *   **What's Left to Build (from a Data Science perspective):**
-    *   **Thermal Comfort Feature (Phase 2 - In Progress):** Currently testing data validation notebook in Marimo server, then will proceed to PMV/PPD calculation testing, scaling to multiple spaces, and preparing for backend integration. Phase 1 (Foundation & Architecture) is complete.
+    *   **Thermal Comfort Feature (Phase 2 - In Progress):** Currently testing data validation notebook with column standardization in Marimo server, then will proceed to PMV/PPD calculation testing, scaling to multiple spaces, and preparing for backend integration. Phase 1 (Foundation & Architecture) is complete.
     *   **Real-time IoT Pipeline (On Hold):** This remains de-prioritized pending the completion of the Thermal Comfort MVP.
     *   **Public Data API Integration:** This will follow the implementation of the IoT pipeline.
     *   **Phase 2: Classical ML Model (Blocked):** This is blocked pending the acquisition of a real-world dataset from the new real-time pipeline.
@@ -46,6 +48,7 @@ This document tracks the project's progress, detailing what is working, what is 
 *   **Known Issues & Limitations:**
     *   **Package Dependencies (RESOLVED):** Successfully installed missing packages (loguru, plotly) and resolved import issues. Package installation and dependency management now working correctly.
     *   **Marimo Variable Redefinition (RESOLVED):** Fixed variable redefinition errors in notebooks by implementing consistent function naming patterns and clear data flow.
+    *   **Column Standardization (RESOLVED):** Implemented column standardization function to handle inconsistent CSV column names across all sensor files. Data processing now uses correct temperature source and preserves all valuable sensor data.
     *   **Static Dataset for Thermal Comfort:** The House Temperature Dataset will be used for the Thermal Comfort feature, which provides adequate data for PMV-PPD calculations.
     *   **Limited Simulation Scope:** Currently only condensation risk simulation is available, with thermal comfort simulation in development.
     *   **Generic Data:** The environmental data used is generic and not site-specific, which is a key limitation for the accuracy of the analysis in real-world scenarios.

@@ -34,10 +34,25 @@ This document tracks the current state of work. It serves as a snapshot of ongoi
         *   Established clear data flow: raw_data → processed_data → cleaned_data.
         *   Notebook now ready for end-to-end testing in Marimo server.
 
+*   **Recent Accomplishments: Data Standardization & Pipeline Enhancement (COMPLETED)**
+    1.  **✅ Column Standardization Implemented:**
+        *   Created `standardize_column_names()` function to handle inconsistent CSV column names.
+        *   Maps all sensor-specific `{sensor}_avg_value` columns to standardized `avg_value`.
+        *   Preserves original CSV files while ensuring consistent data processing.
+    2.  **✅ Data Processing Pipeline Enhanced:**
+        *   Updated data loading to use `avg_value` as primary temperature source (based on Kaggle analysis).
+        *   Keeps `Temp` as secondary temperature (`t_air_secondary`) for reference.
+        *   Preserves `Pressure` column for thermal comfort calculations.
+        *   Only drops redundant `Time` column after timestamp conversion.
+    3.  **✅ Compliance Documentation Added:**
+        *   Added thermal comfort assumptions display with ASHRAE-55:2023 standards.
+        *   References `docs/thermal_comfort_assumptions_and_compliance.md` for complete specification.
+        *   Clear documentation of thermal comfort parameters and methods.
+
 *   **Immediate Next Steps: Complete Phase 2 - Core Algorithm Implementation**
     1.  **🔄 Currently Testing:**
         *   Testing 01-mj-Data_Validation_and_ETL_Checks.py notebook in Marimo server.
-        *   Validating end-to-end data loading and preprocessing pipeline.
+        *   Validating end-to-end data loading and preprocessing pipeline with column standardization.
         *   Next: Test PMV/PPD calculation notebook (02-mj-PMV_PPD_Calculation.py).
     2.  **Scale to Multiple Spaces:**
         *   Implement processing for ≥3 spaces with comprehensive validation.
