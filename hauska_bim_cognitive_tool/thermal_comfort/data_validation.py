@@ -13,6 +13,43 @@ from loguru import logger
 from .config import ThermalComfortConfig
 
 
+def standardize_column_names(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Standardize column names across different CSV files for consistency.
+    
+    Maps inconsistent column names to a standard schema:
+    - {sensor}_avg_value -> avg_value
+    - Maintains other columns as-is
+    
+    Args:
+        df: DataFrame with potentially inconsistent column names
+    
+    Returns:
+        DataFrame with standardized column names
+    """
+    standardized_df = df.copy()
+    
+    # Define column mapping for standardization
+    column_mapping = {
+        'GARG_avg_value': 'avg_value',
+        'KZNA_avg_value': 'avg_value', 
+        'OFFC_avg_value': 'avg_value',
+        'YARD_avg_value': 'avg_value',
+        'YPN_avg_value': 'avg_value',
+        'YPN2_avg_value': 'avg_value',
+        'YPN3_avg_value': 'avg_value',
+        'bath_avg_value': 'avg_value',  # In case it exists
+        'avg_value': 'avg_value'  # Already correct
+    }
+    
+    # Apply column mapping
+    standardized_df = standardized_df.rename(columns=column_mapping)
+    
+    logger.info(f"Standardized columns: {list(column_mapping.keys())} -> avg_value")
+    
+    return standardized_df
+
+
 def validate_thermal_data(df: pd.DataFrame,
                          required_columns: List[str] = None) -> Dict[str, any]:
     """

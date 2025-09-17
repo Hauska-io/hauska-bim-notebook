@@ -13,7 +13,7 @@ Main Components:
 """
 
 from .pmv_ppd import calculate_pmv, calculate_ppd, classify_comfort_band
-from .data_validation import validate_thermal_data, check_data_coverage, clean_thermal_data
+from .data_validation import validate_thermal_data, check_data_coverage, clean_thermal_data, standardize_column_names
 from .visualization import plot_comfort_analysis, plot_comfort_distribution
 from .config import ThermalComfortConfig, DEFAULT_ASSUMPTIONS
 
@@ -27,6 +27,7 @@ __all__ = [
     "validate_thermal_data",
     "check_data_coverage",
     "clean_thermal_data",
+    "standardize_column_names",
     "plot_comfort_analysis",
     "plot_comfort_distribution",
     "ThermalComfortConfig",
