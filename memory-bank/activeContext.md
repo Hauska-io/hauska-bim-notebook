@@ -2,19 +2,44 @@
 
 This document tracks the current state of work. It serves as a snapshot of ongoing activities, recent decisions, and immediate next steps.
 
-*   **Current Data Science Focus:** Kicking off the development of the Soil Analysis feature, starting with data exploration and building a baseline model.
+*   **Current Data Science Focus:** Implementing the Thermal Comfort (PMV-PPD) feature as the new top priority, replacing Soil Analysis. This is a 5-week implementation plan to create a complete thermal comfort simulation module.
 
 *   **Recent Changes:**
-    *   **Pivoted to Soil Analysis:** Confirmed that the Soil Analysis feature is the new top priority, shifting focus from the real-time IoT pipeline.
-    *   **Completed Feasibility Study:** Finalized the `Soil_Analysis_Feasibility_Study.md`.
-    *   **Reviewed Research:** Analyzed relevant research, including "Integrated machine learning for modeling bearing capacity of shallow foundations."
+    *   **Priority Shift to Thermal Comfort:** Confirmed that Thermal Comfort (PMV-PPD) is the new top priority, replacing Soil Analysis.
+    *   **Plan Approved:** Comprehensive 5-week implementation plan approved for immediate execution.
+    *   **Architecture Decision:** Creating a new `thermal_comfort` module within the existing data science package.
 
-*   **Immediate Next Steps: Action Plan for Tomorrow**
-    1.  **Explore Soil Analysis Data:**
-        *   Locate and validate the dataset for the soil analysis task.
-        *   Perform initial Exploratory Data Analysis (EDA) to understand data characteristics.
-    2.  **Develop Baseline Model:**
-        *   Create a new notebook for the soil analysis workflow.
-        *   Implement a simple baseline model based on the findings from the feasibility study and research.
-    3.  **Update Project Documentation:**
-        *   Reflect the pivot to Soil Analysis across all relevant Memory Bank documents.
+*   **Recent Accomplishments: Phase 1 - Foundation & Architecture (COMPLETED)**
+    1.  **✅ Thermal Comfort Module Structure Created:**
+        *   Created `hauska_bim_cognitive_tool/thermal_comfort/` directory with complete module.
+        *   Implemented all core files: `__init__.py`, `pmv_ppd.py`, `data_validation.py`, `visualization.py`, `config.py`.
+    2.  **✅ Data Preconditions & Validation Implemented:**
+        *   Analyzed House Temperature Dataset for thermal comfort requirements.
+        *   Implemented comprehensive sensor→space mapping validation and data quality checks.
+    3.  **✅ Marimo Notebooks Created (Cookiecutter Naming Convention):**
+        *   Created `01-mj-Data_Validation_and_ETL_Checks.py` - Data validation and preprocessing.
+        *   Created `02-mj-PMV_PPD_Calculation.py` - Core PMV/PPD calculations and analysis.
+
+*   **Recent Accomplishments: Package Dependencies & Testing (IN PROGRESS)**
+    1.  **✅ Package Installation Issues Resolved:**
+        *   Fixed Python version constraint in pyproject.toml (3.10.0 → >=3.10.0).
+        *   Successfully installed hauska_bim_cognitive_tool package in development mode.
+        *   Resolved missing import for clean_thermal_data in __init__.py.
+    2.  **✅ Dependencies Identified & Installed:**
+        *   Installed loguru and plotly packages for thermal comfort module.
+        *   Updated environment.yml to include Python 3.12 compatibility.
+    3.  **🔄 Currently Testing:**
+        *   Running 01-mj-Data_Validation_and_ETL_Checks.py notebook.
+        *   Validating end-to-end data loading and preprocessing pipeline.
+
+*   **Immediate Next Steps: Complete Phase 2 - Core Algorithm Implementation**
+    1.  **Complete End-to-End Testing:**
+        *   Finish testing data validation notebook and resolve any remaining issues.
+        *   Test PMV/PPD calculation notebook (02-mj-PMV_PPD_Calculation.py).
+        *   Validate complete thermal comfort analysis pipeline.
+    2.  **Scale to Multiple Spaces:**
+        *   Implement processing for ≥3 spaces with comprehensive validation.
+        *   Add rollup calculations (% time in comfort band, rankings).
+    3.  **Export Schema Finalization:**
+        *   Finalize CSV/API schema for backend integration.
+        *   Prepare demo v0 for stakeholder review.

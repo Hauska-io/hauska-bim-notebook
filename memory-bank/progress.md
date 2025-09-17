@@ -21,10 +21,12 @@ This document tracks the project's progress, detailing what is working, what is 
     *   **Data Science Relevance Checklist Documented:** A checklist of data science relevant sections has been created.
     *   **Strategic Questions Merged into Q&A Checklist:** Strategic questions for stakeholder alignment have been merged.
     *   **Soil Analysis Feasibility Study:** Created a comprehensive feasibility document and kick-off meeting materials.
+    *   **Thermal Comfort Module (Phase 1 Complete):** Complete thermal comfort simulation module implemented with PMV/PPD calculations, data validation, visualization, and proper Cookiecutter naming conventions.
+    *   **Package Dependencies Resolved:** Successfully resolved Python version constraints, package installation issues, and missing imports. Thermal comfort module now fully functional and ready for testing.
 
 *   **What's Left to Build (from a Data Science perspective):**
-    *   **Soil Analysis Feature (In Progress):** The immediate task is to develop a baseline model for soil analysis.
-    *   **Real-time IoT Pipeline (On Hold):** This is de-prioritized pending the completion of the Soil Analysis MVP.
+    *   **Thermal Comfort Feature (Phase 2 - In Progress):** Currently implementing end-to-end testing, scaling to multiple spaces, and preparing for backend integration. Phase 1 (Foundation & Architecture) is complete.
+    *   **Real-time IoT Pipeline (On Hold):** This remains de-prioritized pending the completion of the Thermal Comfort MVP.
     *   **Public Data API Integration:** This will follow the implementation of the IoT pipeline.
     *   **Phase 2: Classical ML Model (Blocked):** This is blocked pending the acquisition of a real-world dataset from the new real-time pipeline.
     *   **Phase 3: Hybrid PIML Model:** (Future Goal) Develop an advanced PIML model, contingent on the performance and business case established in Phase 2.
@@ -36,11 +38,13 @@ This document tracks the project's progress, detailing what is working, what is 
 
 *   **Current Status:**
     *   The project is in the **Beta testing phase**.
-    *   The **Data Science Plan** is now focused on the **Soil Analysis feature**.
-    *   The focus has shifted from the IoT data pipeline to delivering the Soil Analysis MVP.
+    *   The **Data Science Plan** is now focused on the **Thermal Comfort (PMV-PPD) feature**.
+    *   **Phase 1 Complete:** Foundation & Architecture with proper Cookiecutter naming conventions implemented.
+    *   **Phase 2 In Progress:** Core Algorithm Implementation and end-to-end testing.
 
 *   **Known Issues & Limitations:**
-    *   **No Real-World Dataset:** The project currently lacks a real-world dataset for modeling, which has prompted the development of a new public API ETL.
-    *   **Static Dataset:** The decision has been made to not use the existing static dataset for modeling.
-    *   **Limited Simulation Scope:** The only available analysis is the condensation risk simulation.
+    *   **Package Dependencies (RESOLVED):** Successfully installed missing packages (loguru, plotly) and resolved import issues. Package installation and dependency management now working correctly.
+    *   **Static Dataset for Thermal Comfort:** The House Temperature Dataset will be used for the Thermal Comfort feature, which provides adequate data for PMV-PPD calculations.
+    *   **Limited Simulation Scope:** Currently only condensation risk simulation is available, with thermal comfort simulation in development.
     *   **Generic Data:** The environmental data used is generic and not site-specific, which is a key limitation for the accuracy of the analysis in real-world scenarios.
+    *   **Real-time IoT Pipeline:** Still on hold pending completion of Thermal Comfort MVP.

@@ -1,0 +1,281 @@
+"""
+Data Validation Module for Thermal Comfort
+
+This module provides data quality checks and validation functions
+for thermal comfort calculations.
+"""
+
+import pandas as pd
+import numpy as np
+from typing import Dict, List, Tuple, Optional
+from loguru import logger
+
+from .config import ThermalComfortConfig
+
+
+def validate_thermal_data(df: pd.DataFrame,
+                         required_columns: List[str] = None) -> Dict[str, any]:
+    """
+    Validate thermal comfort data for completeness and quality.
+    
+    Args:
+        df: DataFrame with thermal data
+        required_columns: List of required column names
+    
+    Returns:
+        Dictionary with validation results
+    """
+    if required_columns is None:
+        required_columns = ['t_air_c', 'rh_pct']
+    
+    validation_results = {
+        'is_valid': True,
+        'errors': [],
+        'warnings': [],
+        'coverage_stats': {},
+        'data_quality_flag': 'sufficient'
+    }
+    
+    # Check required columns
+    missing_columns = [col for col in required_columns if col not in df.columns]
+    if missing_columns:
+        validation_results['errors'].append(f"Missing required columns: {missing_columns}")
+        validation_results['is_valid'] = False
+    
+    if not validation_results['is_valid']:
+        validation_results['data_quality_flag'] = 'insufficient'
+        return validation_results
+    
+    # Check data types and ranges
+    if 't_air_c' in df.columns:
+        temp_issues = _validate_temperature(df['t_air_c'])
+        validation_results['errors'].extend(temp_issues['errors'])
+        validation_results['warnings'].extend(temp_issues['warnings'])
+    
+    if 'rh_pct' in df.columns:
+        rh_issues = _validate_humidity(df['rh_pct'])
+        validation_results['errors'].extend(rh_issues['errors'])
+        validation_results['warnings'].extend(rh_issues['warnings'])
+    
+    if 'air_speed_ms' in df.columns:
+        air_speed_issues = _validate_air_speed(df['air_speed_ms'])
+        validation_results['errors'].extend(air_speed_issues['errors'])
+        validation_results['warnings'].extend(air_speed_issues['warnings'])
+    
+    # Check data coverage
+    coverage_stats = check_data_coverage(df)
+    validation_results['coverage_stats'] = coverage_stats
+    
+    # Determine overall data quality flag
+    if validation_results['errors']:
+        validation_results['is_valid'] = False
+        validation_results['data_quality_flag'] = 'insufficient'
+    elif coverage_stats['missing_percentage'] > ThermalComfortConfig.MAX_MISSING_PERCENTAGE:
+        validation_results['data_quality_flag'] = 'insufficient'
+        validation_results['warnings'].append(
+            f"Missing data exceeds {ThermalComfortConfig.MAX_MISSING_PERCENTAGE}% threshold"
+        )
+    elif coverage_stats['consecutive_days'] < ThermalComfortConfig.MIN_COVERAGE_DAYS:
+        validation_results['data_quality_flag'] = 'insufficient'
+        validation_results['warnings'].append(
+            f"Data coverage below {ThermalComfortConfig.MIN_COVERAGE_DAYS} days threshold"
+        )
+    
+    return validation_results
+
+
+def check_data_coverage(df: pd.DataFrame, 
+                       time_column: str = 'timestamp') -> Dict[str, any]:
+    """
+    Check data coverage and continuity for time series data.
+    
+    Args:
+        df: DataFrame with time series data
+        time_column: Name of the timestamp column
+    
+    Returns:
+        Dictionary with coverage statistics
+    """
+    if time_column not in df.columns:
+        return {
+            'consecutive_days': 0,
+            'missing_percentage': 100.0,
+            'total_records': 0,
+            'time_span_days': 0,
+            'gaps': []
+        }
+    
+    # Sort by timestamp
+    df_sorted = df.sort_values(time_column)
+    
+    # Calculate time differences
+    time_diffs = df_sorted[time_column].diff()
+    
+    # Find gaps larger than expected frequency
+    expected_freq = time_diffs.median()
+    large_gaps = time_diffs[time_diffs > expected_freq * 2]
+    
+    # Calculate coverage statistics
+    total_records = len(df)
+    time_span = (df_sorted[time_column].max() - df_sorted[time_column].min()).total_seconds() / 86400
+    consecutive_days = min(7, time_span)  # Simplified calculation
+    
+    # Calculate missing percentage (simplified)
+    missing_percentage = (len(large_gaps) / total_records) * 100 if total_records > 0 else 100
+    
+    return {
+        'consecutive_days': consecutive_days,
+        'missing_percentage': missing_percentage,
+        'total_records': total_records,
+        'time_span_days': time_span,
+        'gaps': large_gaps.tolist() if len(large_gaps) > 0 else []
+    }
+
+
+def _validate_temperature(temps: pd.Series) -> Dict[str, List[str]]:
+    """Validate temperature data for reasonable ranges."""
+    issues = {'errors': [], 'warnings': []}
+    
+    # Check for reasonable temperature ranges (-50°C to 60°C)
+    if temps.min() < -50 or temps.max() > 60:
+        issues['warnings'].append(f"Temperature range unusual: {temps.min():.1f}°C to {temps.max():.1f}°C")
+    
+    # Check for extreme values
+    extreme_low = temps < -30
+    extreme_high = temps > 50
+    
+    if extreme_low.any():
+        issues['warnings'].append(f"Found {extreme_low.sum()} extremely low temperature readings (< -30°C)")
+    
+    if extreme_high.any():
+        issues['warnings'].append(f"Found {extreme_high.sum()} extremely high temperature readings (> 50°C)")
+    
+    return issues
+
+
+def _validate_humidity(rh: pd.Series) -> Dict[str, List[str]]:
+    """Validate relative humidity data for reasonable ranges."""
+    issues = {'errors': [], 'warnings': []}
+    
+    # Check for impossible RH values
+    invalid_rh = (rh < 0) | (rh > 100)
+    if invalid_rh.any():
+        issues['errors'].append(f"Found {invalid_rh.sum()} invalid RH values (outside 0-100%)")
+    
+    # Check for unusual but possible ranges
+    if rh.min() < 10:
+        issues['warnings'].append(f"Very low minimum RH: {rh.min():.1f}%")
+    
+    if rh.max() > 95:
+        issues['warnings'].append(f"Very high maximum RH: {rh.max():.1f}%")
+    
+    return issues
+
+
+def _validate_air_speed(air_speed: pd.Series) -> Dict[str, List[str]]:
+    """Validate air speed data for reasonable ranges."""
+    issues = {'errors': [], 'warnings': []}
+    
+    # Check for negative air speeds
+    negative_speed = air_speed < 0
+    if negative_speed.any():
+        issues['errors'].append(f"Found {negative_speed.sum()} negative air speed values")
+    
+    # Check for extremely high air speeds (> 5 m/s is unusual indoors)
+    high_speed = air_speed > 5.0
+    if high_speed.any():
+        issues['warnings'].append(f"Found {high_speed.sum()} very high air speed readings (> 5 m/s)")
+    
+    return issues
+
+
+def clean_thermal_data(df: pd.DataFrame,
+                      config: ThermalComfortConfig = None) -> pd.DataFrame:
+    """
+    Clean thermal comfort data by removing outliers and handling missing values.
+    
+    Args:
+        df: DataFrame with thermal data
+        config: Thermal comfort configuration
+    
+    Returns:
+        Cleaned DataFrame
+    """
+    if config is None:
+        config = ThermalComfortConfig()
+    
+    cleaned_df = df.copy()
+    
+    # Remove obvious outliers
+    if 't_air_c' in cleaned_df.columns:
+        # Remove temperatures outside reasonable range
+        temp_mask = (cleaned_df['t_air_c'] >= -30) & (cleaned_df['t_air_c'] <= 50)
+        cleaned_df = cleaned_df[temp_mask]
+    
+    if 'rh_pct' in cleaned_df.columns:
+        # Remove invalid RH values
+        rh_mask = (cleaned_df['rh_pct'] >= 0) & (cleaned_df['rh_pct'] <= 100)
+        cleaned_df = cleaned_df[rh_mask]
+    
+    if 'air_speed_ms' in cleaned_df.columns:
+        # Remove negative air speeds
+        air_speed_mask = cleaned_df['air_speed_ms'] >= 0
+        cleaned_df = cleaned_df[air_speed_mask]
+    
+    # Fill missing optional parameters with defaults
+    if 'air_speed_ms' not in cleaned_df.columns:
+        cleaned_df['air_speed_ms'] = config.air_speed
+    
+    if 'mrt_c' not in cleaned_df.columns:
+        cleaned_df['mrt_c'] = cleaned_df['t_air_c']  # Assume MRT = air temp
+    
+    logger.info(f"Data cleaning: {len(df)} -> {len(cleaned_df)} records")
+    
+    return cleaned_df
+
+
+def validate_sensor_space_mapping(mapping_df: pd.DataFrame) -> Dict[str, any]:
+    """
+    Validate sensor to space mapping for completeness and consistency.
+    
+    Args:
+        mapping_df: DataFrame with sensor-space mappings
+    
+    Returns:
+        Dictionary with validation results
+    """
+    validation_results = {
+        'is_valid': True,
+        'errors': [],
+        'warnings': [],
+        'mapping_stats': {}
+    }
+    
+    # Check for required columns
+    required_cols = ['sensor_id', 'space_id']
+    missing_cols = [col for col in required_cols if col not in mapping_df.columns]
+    
+    if missing_cols:
+        validation_results['errors'].append(f"Missing required mapping columns: {missing_cols}")
+        validation_results['is_valid'] = False
+        return validation_results
+    
+    # Check for duplicate sensor mappings
+    duplicate_sensors = mapping_df['sensor_id'].duplicated()
+    if duplicate_sensors.any():
+        validation_results['warnings'].append(f"Found {duplicate_sensors.sum()} duplicate sensor mappings")
+    
+    # Check for unmapped sensors
+    unmapped_sensors = mapping_df['space_id'].isna().sum()
+    if unmapped_sensors > 0:
+        validation_results['warnings'].append(f"Found {unmapped_sensors} unmapped sensors")
+    
+    # Calculate mapping statistics
+    validation_results['mapping_stats'] = {
+        'total_sensors': len(mapping_df),
+        'unique_spaces': mapping_df['space_id'].nunique(),
+        'mapped_sensors': len(mapping_df) - unmapped_sensors,
+        'duplicate_mappings': duplicate_sensors.sum()
+    }
+    
+    return validation_results

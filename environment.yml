@@ -2,7 +2,7 @@ name: hauska-bim
 channels:
   - conda-forge
 dependencies:
-  - python=3.10
+  - python=3.12.0
   - pip
   - typer
   - loguru
@@ -14,6 +14,7 @@ dependencies:
   - numpy
   - pandas
   - scikit-learn
+  - plotly
   - black
   - flake8
   - isort

@@ -102,7 +102,7 @@ make test          # Run tests
 ├── .cursor/rules      <- Cursor Rules for development practices (project-wide)
 ├── memory-bank        <- Project memory and context management
 ├── data               <- **Data storage following data science best practices**
-│   ├── external       <- Data from third party sources (NOAA, OpenWeather, etc.)
+│   ├── external       <- Data from third party sources (NOAA, OpenWeather, Kaggle, etc.)
 │   ├── interim        <- Intermediate data that has been transformed
 │   ├── processed      <- The final, canonical data sets for modeling
 │   └── raw            <- The original, immutable data dump
