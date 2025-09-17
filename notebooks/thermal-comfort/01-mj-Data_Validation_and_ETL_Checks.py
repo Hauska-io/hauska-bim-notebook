@@ -76,6 +76,35 @@ def _():
 
 @app.cell
 def _(mo):
+    mo.md(r"""## 1.1. Thermal Comfort Assumptions""")
+    return
+
+
+@app.cell
+def _(config, mo):
+    mo.md(
+        f"""
+    Display thermal comfort assumptions being used.
+
+    config = ThermalComfortConfig()
+
+    **Thermal Comfort Configuration:**
+
+    - **Standard:** ASHRAE-55:2023
+    - **Method:** PMV/PPD Calculation
+    - **Clothing Level:** {config.clothing} clo
+    - **Metabolic Rate:** {config.metabolic_rate} met
+    - **Air Speed:** {config.air_speed} m/s
+    - **MRT Handling:** {config.mrt_handling}
+
+    **📋 Reference:** See `docs/thermal_comfort_assumptions_and_compliance.md` for complete specification and compliance requirements.
+    """
+    )
+    return
+
+
+@app.cell
+def _(mo):
     mo.md(r"""## 2. Load House Temperature Dataset""")
     return
 
@@ -161,6 +190,12 @@ def _(processed_data):
 
 
 @app.cell
+def _(processed_data):
+    processed_data.columns.to_list()
+    return
+
+
+@app.cell
 def _(mo, processed_data):
     mo.md(
         f"""
@@ -172,17 +207,6 @@ def _(mo, processed_data):
     * **Spaces:** {processed_data['space_id'].nunique()}
     """
     )
-    return
-
-
-@app.cell
-def _(mo, processed_data):
-    """Display summary of processed data."""
-
-    mo.md(f"**Data Shape:** {processed_data.shape}")
-    mo.md(f"**Date Range:** {processed_data['timestamp'].min()} to {processed_data['timestamp'].max()}")
-    mo.md(f"**Sensors:** {processed_data['sensor_id'].nunique()}")
-    mo.md(f"**Spaces:** {processed_data['space_id'].nunique()}")
     return
 
 
