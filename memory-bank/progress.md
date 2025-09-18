@@ -31,7 +31,7 @@ This document tracks the project's progress, detailing what is working, what is 
     *   **Marimo Variable Conflicts Resolved:** Fixed all Marimo variable redefinition errors using unique cell-specific variable naming convention. Notebook now fully functional and ready for end-to-end testing.
 
 *   **What's Left to Build (from a Data Science perspective):**
-    *   **Thermal Comfort Feature (Phase 2 - Ready for Testing):** Data validation notebook is now fully functional with per-sensor processing. Ready to proceed with PMV/PPD calculation testing, scaling to multiple spaces, and preparing for backend integration. Phase 1 (Foundation & Architecture) is complete.
+    *   **Thermal Comfort Feature (Phase 2 - In Progress):** Data validation notebook is now fully functional with per-sensor processing. **Next: Complete "6. Data Quality Summary" section** with comprehensive data quality assessment, temperature/humidity statistics, and final recommendations. Then proceed with PMV/PPD calculation testing, scaling to multiple spaces, and preparing for backend integration. Phase 1 (Foundation & Architecture) is complete.
     *   **Real-time IoT Pipeline (On Hold):** This remains de-prioritized pending the completion of the Thermal Comfort MVP.
     *   **Public Data API Integration:** This will follow the implementation of the IoT pipeline.
     *   **Phase 2: Classical ML Model (Blocked):** This is blocked pending the acquisition of a real-world dataset from the new real-time pipeline.
@@ -46,7 +46,7 @@ This document tracks the project's progress, detailing what is working, what is 
     *   The project is in the **Beta testing phase**.
     *   The **Data Science Plan** is now focused on the **Thermal Comfort (PMV-PPD) feature**.
     *   **Phase 1 Complete:** Foundation & Architecture with proper Cookiecutter naming conventions implemented.
-    *   **Phase 2 Ready for Testing:** Core Algorithm Implementation complete with per-sensor processing architecture. Ready for end-to-end testing.
+    *   **Phase 2 In Progress:** Core Algorithm Implementation with per-sensor processing architecture complete. **Next: Complete Data Quality Summary section** before proceeding to PMV/PPD calculation testing.
 
 *   **Known Issues & Limitations:**
     *   **Package Dependencies (RESOLVED):** Successfully installed missing packages (loguru, plotly) and resolved import issues. Package installation and dependency management now working correctly.
