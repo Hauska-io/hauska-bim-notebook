@@ -75,27 +75,30 @@ def _():
 
 
 @app.cell
+def _(ThermalComfortConfig):
+    """Initialize thermal comfort configuration."""
+    thermal_comfort_config = ThermalComfortConfig()
+    return (thermal_comfort_config,)
+
+
+@app.cell
 def _(mo):
     mo.md(r"""## 1.1. Thermal Comfort Assumptions""")
     return
 
 
 @app.cell
-def _(config, mo):
+def _(mo, thermal_comfort_config):
     mo.md(
         f"""
-    Display thermal comfort assumptions being used.
-
-    config = ThermalComfortConfig()
-
     **Thermal Comfort Configuration:**
 
     - **Standard:** ASHRAE-55:2023
     - **Method:** PMV/PPD Calculation
-    - **Clothing Level:** {config.clothing} clo
-    - **Metabolic Rate:** {config.metabolic_rate} met
-    - **Air Speed:** {config.air_speed} m/s
-    - **MRT Handling:** {config.mrt_handling}
+    - **Clothing Level:** {thermal_comfort_config.clothing} clo
+    - **Metabolic Rate:** {thermal_comfort_config.metabolic_rate} met
+    - **Air Speed:** {thermal_comfort_config.air_speed} m/s
+    - **MRT Handling:** {thermal_comfort_config.mrt_handling}
 
     **📋 Reference:** See `docs/thermal_comfort_assumptions_and_compliance.md` for complete specification and compliance requirements.
     """
@@ -111,11 +114,12 @@ def _(mo):
 
 @app.cell
 def load_dataset(Path, glob, pd, standardize_column_names):
-    """Load and combine House Temperature Dataset CSV files with column standardization."""
+    """Load House Temperature Dataset CSV files with per-sensor processing."""
     path = Path("data/external")
     csv_files = glob.glob(str(path / "*.csv"))
 
-    df_list = []
+    # Store individual sensor data instead of concatenating
+    sensor_data = {}
     for file in csv_files:
         df_temp = pd.read_csv(file)
 
@@ -126,19 +130,40 @@ def load_dataset(Path, glob, pd, standardize_column_names):
         source_name = Path(file).stem
         df_temp['sensor_id'] = source_name
         df_temp['space_id'] = f"space_{source_name}"  # Mock space mapping for now
-        df_list.append(df_temp)
 
-    raw_data = pd.concat(df_list, ignore_index=True)
-    return (raw_data,)
+        # Store each sensor's data separately
+        sensor_data[source_name] = df_temp
+
+    # For backward compatibility, also create concatenated version
+    raw_data = pd.concat(list(sensor_data.values()), ignore_index=True)
+    return raw_data, sensor_data
 
 
 @app.cell
-def _(mo, raw_data):
+def _(mo, raw_data, sensor_data):
+    # Display summary of loaded data
+    total_records = len(raw_data)
+    num_sensors = len(sensor_data)
+
+    # Show per-sensor record counts
+    sensor_summary = []
+    for summary_sensor_id, summary_sensor_df in sensor_data.items():
+        sensor_summary.append(f"- **{summary_sensor_id}**: {len(summary_sensor_df)} records")
+
+    sensor_summary_text = "\n".join(sensor_summary)
+
     mo.md(
         f"""
-    Display summary of loaded data.
+    **Data Loading Summary:**
 
-    Loaded a total of **{len(raw_data)}** records from **{raw_data['sensor_id'].nunique()}** sensors."
+    - **Total Records**: {total_records}
+    - **Number of Sensors**: {num_sensors}
+
+    **Per-Sensor Breakdown:**
+
+    {sensor_summary_text}
+
+    **Note**: Each sensor will be processed separately for proper gap detection and validation.
     """
     )
     return
@@ -151,8 +176,8 @@ def _(mo):
 
 
 @app.cell
-def _(pd, raw_data):
-    """Preprocess raw data for thermal comfort analysis."""
+def _(pd, raw_data, sensor_data):
+    """Preprocess data for thermal comfort analysis - per sensor and combined."""
     def preprocess_thermal_data(df):
         """Internal function to preprocess the data."""
         # Convert Time to datetime and set as index
@@ -178,21 +203,14 @@ def _(pd, raw_data):
 
         return df_processed
 
-    # Apply preprocessing
+    # Preprocess each sensor individually
+    processed_sensor_data = {}
+    for preprocess_sensor_id, preprocess_sensor_df in sensor_data.items():
+        processed_sensor_data[preprocess_sensor_id] = preprocess_thermal_data(preprocess_sensor_df)
+
+    # Also create combined processed data for backward compatibility
     processed_data = preprocess_thermal_data(raw_data)
-    return (processed_data,)
-
-
-@app.cell
-def _(processed_data):
-    processed_data.head()
-    return
-
-
-@app.cell
-def _(processed_data):
-    processed_data.columns.to_list()
-    return
+    return processed_data, processed_sensor_data
 
 
 @app.cell
@@ -217,16 +235,65 @@ def _(mo):
 
 
 @app.cell
-def _(ThermalComfortConfig, processed_data, validate_thermal_data):
-    """Validate processed data for thermal comfort analysis."""
-    # Initialize thermal comfort configuration
-    config = ThermalComfortConfig()
+def _(processed_sensor_data):
+    # Check the data for each sensor
+    processed_sensor_data
+    return
 
-    # Validate the data for thermal comfort requirements
-    validation_results = validate_thermal_data(processed_data)
 
-    validation_results
-    return (config,)
+@app.cell
+def _(processed_data, processed_sensor_data, validate_thermal_data):
+    """Validate processed data for thermal comfort analysis - per sensor and combined."""
+    # Validate each sensor individually (this is the correct approach)
+    sensor_validation_results = {}
+    for validate_sensor_id, validate_sensor_df in processed_sensor_data.items():
+        sensor_validation_results[validate_sensor_id] = validate_thermal_data(validate_sensor_df)
+
+    # Also validate combined data for comparison (shows the problem)
+    combined_validation_results = validate_thermal_data(processed_data)
+
+    # Display per-sensor results
+    print("=== PER-SENSOR VALIDATION RESULTS ===")
+    for display_sensor_id, display_validation_results in sensor_validation_results.items():
+        print(f"\n{display_sensor_id}:")
+        print(f"  - Valid: {display_validation_results['is_valid']}")
+        print(f"  - Data Quality: {display_validation_results['data_quality_flag']}")
+        print(f"  - Missing %: {display_validation_results['coverage_stats'].get('missing_percentage', 'N/A'):.2f}%")
+        print(f"  - Coverage Days: {display_validation_results['coverage_stats'].get('consecutive_days', 'N/A')}")
+        if display_validation_results['errors']:
+            print(f"  - Errors: {display_validation_results['errors']}")
+        if display_validation_results['warnings']:
+            print(f"  - Warnings: {display_validation_results['warnings']}")
+
+    print(f"\n=== COMBINED VALIDATION RESULTS (PROBLEMATIC) ===")
+    print(f"Valid: {combined_validation_results['is_valid']}")
+    print(f"Data Quality: {combined_validation_results['data_quality_flag']}")
+    print(f"Missing %: {combined_validation_results['coverage_stats'].get('missing_percentage', 'N/A'):.2f}%")
+    print(f"Coverage Days: {combined_validation_results['coverage_stats'].get('consecutive_days', 'N/A')}")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(
+        r"""
+    ## bath_EMY
+    ### 🩺 Diagnosis
+
+    * The **bathroom dataset (`bath_EMY.csv`)** contains **5 invalid relative humidity (RH) values** outside the physical 0–100% range.
+    * These anomalies are **not real environmental conditions** but stem from **sensor errors, unit mismatches, or parsing issues**.
+    * Bathrooms can approach 100% RH (showers), but they **cannot exceed 100% or fall below 0%**.
+
+    ### 🛠 Solution
+
+    * **Detect & flag** invalid RH values (`RH < 0` or `RH > 100`).
+    * **Remove or impute** flagged values before monthly mean aggregation (ISO 13788 compliance).
+    * **Document anomalies** in a data quality log (e.g., “5 RH readings discarded”).
+    * Proceed with **monthly mean condensation risk simulation** using only cleaned data.
+
+    """
+    )
+    return
 
 
 @app.cell
@@ -242,12 +309,32 @@ def _(mo):
 
 
 @app.cell
-def _(check_data_coverage, processed_data):
-    """Analyze data coverage and continuity."""
-    # Check data coverage for each sensor/space
-    coverage_stats = check_data_coverage(processed_data)
+def _(check_data_coverage, processed_data, processed_sensor_data):
+    """Analyze data coverage and continuity - per sensor and combined."""
+    # Check data coverage for each sensor individually (correct approach)
+    sensor_coverage_stats = {}
+    for coverage_sensor_id, coverage_sensor_df in processed_sensor_data.items():
+        sensor_coverage_stats[coverage_sensor_id] = check_data_coverage(coverage_sensor_df)
 
-    coverage_stats
+    # Also check combined data coverage (shows the problem)
+    combined_coverage_stats = check_data_coverage(processed_data)
+
+    # Display per-sensor coverage results
+    print("=== PER-SENSOR COVERAGE ANALYSIS ===")
+    for print_sensor_id, print_coverage_stats in sensor_coverage_stats.items():
+        print(f"\n{print_sensor_id}:")
+        print(f"  - Total Records: {print_coverage_stats['total_records']}")
+        print(f"  - Time Span: {print_coverage_stats['time_span_days']:.1f} days")
+        print(f"  - Missing %: {print_coverage_stats['missing_percentage']:.2f}%")
+        print(f"  - Consecutive Days: {print_coverage_stats['consecutive_days']}")
+        print(f"  - Gaps Found: {len(print_coverage_stats['gaps'])}")
+
+    print(f"\n=== COMBINED COVERAGE ANALYSIS (PROBLEMATIC) ===")
+    print(f"Total Records: {combined_coverage_stats['total_records']}")
+    print(f"Time Span: {combined_coverage_stats['time_span_days']:.1f} days")
+    print(f"Missing %: {combined_coverage_stats['missing_percentage']:.2f}%")
+    print(f"Consecutive Days: {combined_coverage_stats['consecutive_days']}")
+    print(f"Gaps Found: {len(combined_coverage_stats['gaps'])}")
     return
 
 
@@ -299,18 +386,50 @@ def _(mo):
 
 
 @app.cell
-def _(clean_thermal_data, config, mo, processed_data):
-    """Clean processed data using thermal comfort validation rules."""
-    # Clean the data using thermal comfort validation rules
-    cleaned_data = clean_thermal_data(processed_data, config)
+def _(
+    clean_thermal_data,
+    mo,
+    processed_data,
+    processed_sensor_data,
+    thermal_comfort_config,
+):
+    """Clean processed data using thermal comfort validation rules - per sensor and combined."""
+    # Clean each sensor individually (correct approach)
+    cleaned_sensor_data = {}
+    for clean_sensor_id, clean_sensor_df in processed_sensor_data.items():
+        cleaned_sensor_data[clean_sensor_id] = clean_thermal_data(clean_sensor_df, thermal_comfort_config)
 
-    mo.md(f"**Data Cleaning Results:**")
+    # Also clean combined data for comparison
+    cleaned_data = clean_thermal_data(processed_data, thermal_comfort_config)
+
+    # Display cleaning results
+    mo.md("**Per-Sensor Data Cleaning Results:**")
+    total_original = 0
+    total_cleaned = 0
+
+    for clean_display_sensor_id, clean_display_sensor_df in processed_sensor_data.items():
+        original_count = len(clean_display_sensor_df)
+        cleaned_count = len(cleaned_sensor_data[clean_display_sensor_id])
+        removed_count = original_count - cleaned_count
+
+        total_original += original_count
+        total_cleaned += cleaned_count
+
+        mo.md(f"- **{clean_display_sensor_id}**: {original_count} → {cleaned_count} records ({removed_count} removed)")
+
+    mo.md(f"\n**Combined Data Cleaning Results:**")
     mo.md(f"- Original records: {len(processed_data)}")
     mo.md(f"- Cleaned records: {len(cleaned_data)}")
     mo.md(f"- Records removed: {len(processed_data) - len(cleaned_data)}")
 
+    mo.md(f"\n**Total Per-Sensor Results:**")
+    mo.md(f"- Total original: {total_original}")
+    mo.md(f"- Total cleaned: {total_cleaned}")
+    mo.md(f"- Total removed: {total_original - total_cleaned}")
+
+    # Show sample of cleaned data
     cleaned_data.head()
-    return (cleaned_data,)
+    return (cleaned_sensor_data,)
 
 
 @app.cell
@@ -320,14 +439,51 @@ def _(mo):
 
 
 @app.cell
-def _(cleaned_data, mo):
-    """Export cleaned data for use in PMV/PPD calculations."""
-    # Export cleaned data for use in PMV/PPD calculations
-    output_path = "../../data/processed/thermal_comfort_cleaned_data.csv"
-    cleaned_data.to_csv(output_path, index=False)
+def _(cleaned_sensor_data, mo, pd):
+    """Export cleaned sensor data for PMV/PPD calculations."""
+    # Export each sensor's cleaned data separately
+    for export_sensor_id, export_sensor_df in cleaned_sensor_data.items():
+        output_path = f"../../data/processed/cleaned_{export_sensor_id}_data.csv"
+        export_sensor_df.to_csv(output_path, index=False)
+        mo.md(f"✅ **{export_sensor_id}** cleaned data exported to: `{output_path}`")
 
-    mo.md(f"✅ **Cleaned data exported to:** `{output_path}`")
-    mo.md(f"**Ready for PMV/PPD calculations in next notebook**")
+    # Also create combined cleaned data for backward compatibility
+    combined_cleaned_data = pd.concat(list(cleaned_sensor_data.values()), ignore_index=True)
+    combined_output_path = "../../data/processed/cleaned_combined_data.csv"
+    combined_cleaned_data.to_csv(combined_output_path, index=False)
+    mo.md(f"✅ **Combined** cleaned data exported to: `{combined_output_path}`")
+
+    mo.md(f"\n**Summary:**")
+    mo.md(f"- Individual sensor files: {len(cleaned_sensor_data)} files")
+    mo.md(f"- Combined file: 1 file")
+    mo.md(f"- Total records in combined file: {len(combined_cleaned_data)}")
+    return (combined_cleaned_data,)
+
+
+@app.cell
+def _(combined_cleaned_data, mo):
+    """Final summary and next steps."""
+    mo.md("## 9. Summary and Next Steps")
+    mo.md(f"""
+    **✅ Data Validation and Cleaning Complete!**
+
+    **Key Improvements Made:**
+    1. **Per-Sensor Processing**: Each sensor is now processed individually, eliminating artificial gap detection
+    2. **Proper Coverage Analysis**: Missing percentage now reflects actual data gaps within each sensor's time series
+    3. **Individual Sensor Validation**: Each sensor's data quality is assessed independently
+    4. **Clean Data Export**: Both individual and combined cleaned datasets are available
+
+    **Data Ready for PMV/PPD Calculations:**
+    - **Combined Dataset**: {len(combined_cleaned_data)} records across all sensors
+    - **Individual Sensor Files**: Available in `data/processed/` for detailed analysis
+    - **Data Quality**: All sensors validated and cleaned according to thermal comfort standards
+
+    **Next Steps:**
+    1. Run **02-mj-PMV_PPD_Calculation.py** notebook
+    2. Calculate thermal comfort metrics for each space
+    3. Generate space-level rollup analysis
+    4. Export results for Revit integration
+    """)
     return
 
 
