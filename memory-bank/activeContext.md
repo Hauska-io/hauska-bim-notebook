@@ -72,9 +72,14 @@ This document tracks the current state of work. It serves as a snapshot of ongoi
         *   Notebook 01-mj-Data_Validation_and_ETL_Checks.py is now fully functional with per-sensor processing.
         *   All Marimo variable conflicts resolved - ready for end-to-end testing.
         *   Next: Test PMV/PPD calculation notebook (02-mj-PMV_PPD_Calculation.py).
-    2.  **Scale to Multiple Spaces:**
+    2.  **📊 Data Quality Summary Section (Tomorrow's Focus):**
+        *   Complete "6. Data Quality Summary" section in 01-mj-Data_Validation_and_ETL_Checks.py.
+        *   Implement comprehensive data quality assessment and reporting.
+        *   Add temperature and humidity statistics analysis.
+        *   Create final data quality recommendations.
+    3.  **Scale to Multiple Spaces:**
         *   Implement processing for ≥3 spaces with comprehensive validation.
         *   Add rollup calculations (% time in comfort band, rankings).
-    3.  **Export Schema Finalization:**
+    4.  **Export Schema Finalization:**
         *   Finalize CSV/API schema for backend integration.
         *   Prepare demo v0 for stakeholder review.
