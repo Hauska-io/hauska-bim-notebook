@@ -5,6 +5,7 @@ This document describes the system architecture, key technical decisions, and de
 *   **Data Pipeline & Flow:**
     *   **File Ingestion:** Files are uploaded to AWS S3, which triggers an asynchronous process via SQS and AWS Lambda to pin the file to IPFS. The resulting Content Identifier (CID) is stored in the database, creating a traceable, decentralized reference to the file.
     *   **IoT Data Ingestion:** For the MVP, the system uses a static dataset. The production architecture is designed to trigger a project-specific ETL process to pull historical data from a designated Digital Twin provider upon project creation.
+    *   **Per-Sensor Processing Architecture:** Critical architectural decision to process each sensor's data independently rather than concatenating all sensors. This eliminates artificial gap detection issues and ensures accurate data quality metrics. Each sensor is treated as a separate space for thermal comfort analysis.
 
 *   **Data Storage Architecture:**
     *   **Hybrid Storage Model:** The system uses a combination of centralized and decentralized storage to manage different types of data.
@@ -32,3 +33,8 @@ This document describes the system architecture, key technical decisions, and de
     *   **Memory Bank Methodology:** Systematic approach to project knowledge management and continuity
     *   **Enhanced README.md:** Comprehensive getting started guide with data science focus and project organization
     *   **AI Persona:** A "Senior Data Scientist" AI persona has been defined and implemented in `.geminirules` and `.cursorrules` to provide context-aware, strategic, and collaborative development guidance.
+
+*   **Marimo Notebook Development Patterns:**
+    *   **Variable Naming Convention:** Unique cell-specific variable naming to prevent Marimo redefinition conflicts. Format: `{cell_purpose}_{variable_type}` (e.g., `validate_sensor_id`, `preprocess_sensor_df`).
+    *   **Reactive Programming Compliance:** Each variable defined in exactly one cell, with clear dependencies between cells.
+    *   **Per-Sensor Processing:** All data processing functions designed to handle individual sensors independently while maintaining backward compatibility with combined datasets.
