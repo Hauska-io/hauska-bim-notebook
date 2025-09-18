@@ -1,8 +1,7 @@
 """
 Data Validation Module for Thermal Comfort
 
-This module provides data quality checks and validation functions
-for thermal comfort calculations.
+This module provides data quality checks and validation functions for thermal comfort calculations.
 """
 
 import pandas as pd
