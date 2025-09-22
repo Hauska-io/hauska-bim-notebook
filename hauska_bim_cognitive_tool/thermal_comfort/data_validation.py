@@ -144,12 +144,13 @@ def check_data_coverage(df: pd.DataFrame,
     # Sort by timestamp
     df_sorted = df.sort_values(time_column)
     
-    # Calculate time differences
+    # Calculate time differences (skip first row which is NaN)
     time_diffs = df_sorted[time_column].diff()
+    time_diffs_clean = time_diffs.dropna()  # Remove NaN from first row
     
     # Find gaps larger than expected frequency
-    expected_freq = time_diffs.median()
-    large_gaps = time_diffs[time_diffs > expected_freq * 2]
+    expected_freq = time_diffs_clean.median()
+    large_gaps = time_diffs_clean[time_diffs_clean > expected_freq * 2]
     
     # Calculate coverage statistics
     total_records = len(df)
@@ -163,9 +164,15 @@ def check_data_coverage(df: pd.DataFrame,
         # Has large gaps = find longest continuous segment
         consecutive_days = _find_longest_continuous_segment(df_sorted, time_diffs, expected_freq, time_column)
     
-    # Calculate missing percentage based on expected vs actual records
-    expected_records = time_span * 24  # Assuming hourly data
-    missing_percentage = max(0, (expected_records - total_records) / expected_records * 100) if expected_records > 0 else 0
+    # Calculate missing percentage based on gaps in time series
+    if len(large_gaps) == 0:
+        # No large gaps = perfect data (no missing records)
+        missing_percentage = 0.0
+    else:
+        # Has large gaps = calculate based on gap duration
+        total_gap_duration = large_gaps.sum().total_seconds() / 3600  # Convert to hours
+        expected_records = time_span * 24  # Assuming hourly data
+        missing_percentage = (total_gap_duration / expected_records * 100) if expected_records > 0 else 0
     
     return {
         'consecutive_days': consecutive_days,

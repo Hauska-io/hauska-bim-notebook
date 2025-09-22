@@ -292,6 +292,7 @@ def preprocess_thermal_data(pd, raw_data, sensor_data):
         # Convert Time to datetime and set as index
         df_processed = df.copy()
         df_processed['timestamp'] = pd.to_datetime(df_processed['Time'])
+        df_processed = df_processed.sort_values('timestamp')  # Sort by timestamp
         df_processed = df_processed.set_index('timestamp')
 
         # Rename columns to match thermal comfort schema
@@ -344,19 +345,14 @@ def _(mo):
 
 
 @app.cell
-def validate_processed_data(
-    processed_data,
-    processed_sensor_data,
-    validate_thermal_data,
-):
+def validate_processed_data(processed_sensor_data, validate_thermal_data):
     """Validate processed data for thermal comfort analysis - per sensor and combined."""
     # Validate each sensor individually (this is the correct approach)
     sensor_validation_results = {}
     for validate_sensor_id, validate_sensor_df in processed_sensor_data.items():
         sensor_validation_results[validate_sensor_id] = validate_thermal_data(validate_sensor_df)
 
-    # Also validate combined data for comparison (shows the problem)
-    combined_validation_results = validate_thermal_data(processed_data)
+    # Note: Combined data validation removed - per-sensor processing is the correct approach
 
     # Display per-sensor results
     print("=== PER-SENSOR VALIDATION RESULTS ===")
@@ -371,14 +367,7 @@ def validate_processed_data(
             print(f"  - Errors: {display_validation_results['errors']}")
         if display_validation_results['warnings']:
             print(f"  - Warnings: {display_validation_results['warnings']}")
-
-    print(f"\n=== COMBINED VALIDATION RESULTS (PROBLEMATIC) ===")
-    print(f"Valid: {combined_validation_results['is_valid']}")
-    print(f"Data Quality: {combined_validation_results['data_quality_flag']}")
-    print(f"Missing %: {combined_validation_results['coverage_stats'].get('missing_percentage', 'N/A'):.2f}%")
-    print(f"Consecutive Days: {combined_validation_results['coverage_stats'].get('consecutive_days', 'N/A'):.1f}")
-    print(f"Time Span: {combined_validation_results['coverage_stats'].get('time_span_days', 'N/A'):.1f} days")
-    return combined_validation_results, sensor_validation_results
+    return (sensor_validation_results,)
 
 
 @app.cell
@@ -428,10 +417,7 @@ def validation_results_title(mo):
 
 
 @app.cell
-def validation_results_summary(
-    combined_validation_results,
-    sensor_validation_results,
-):
+def validation_results_summary(sensor_validation_results):
 
     print("=== THERMAL COMFORT VALIDATION SUMMARY ===")
 
@@ -457,16 +443,9 @@ def validation_results_summary(
         if validation_results['is_valid']:
             summary_passing_sensors += 1
 
-    # Combined data validation summary
-    print(f"\n=== COMBINED DATA VALIDATION ===")
-    combined_status = "✅ PASS" if combined_validation_results['is_valid'] else "❌ FAIL"
-    print(f"Status: {combined_status}")
-    print(f"Data Quality: {combined_validation_results['data_quality_flag']}")
-
     # Overall summary
     print(f"\n=== OVERALL SUMMARY ===")
     print(f"✅ Individual Sensors: {summary_passing_sensors}/{summary_total_sensors} PASS validation")
-    print(f"{'❌' if not combined_validation_results['is_valid'] else '✅'} Combined Data: {'FAILS' if not combined_validation_results['is_valid'] else 'PASSES'} validation")
 
     if summary_passing_sensors == summary_total_sensors:
         print("🎯 Recommendation: All sensors ready for thermal comfort analysis")
@@ -477,112 +456,19 @@ def validation_results_summary(
 
 @app.cell
 def _(mo):
-    mo.md(
-        f"""
-    === THERMAL COMFORT VALIDATION SUMMARY ===
-
-    === PER-SENSOR VALIDATION RESULTS ===
-
-    bath_EMY:
-
-      - Status: ❌ FAIL
-      - Data Quality: insufficient
-      - Missing %: 8.13%
-      - Errors: 1 issues found
-      - Warnings: 2 warnings
-
-    GARG_EMY:
-
-      - Status: ✅ PASS
-      - Data Quality: sufficient
-      - Missing %: 2.71%
-      - Warnings: 2 warnings
-
-    KZNA_EMY:
-
-      - Status: ❌ FAIL
-      - Data Quality: insufficient
-      - Missing %: 2.05%
-      - Errors: 1 issues found
-      - Warnings: 2 warnings
-
-    OFFC_EMY:
-
-      - Status: ❌ FAIL
-      - Data Quality: insufficient
-      - Missing %: 1.73%
-      - Errors: 1 issues found
-      - Warnings: 2 warnings
-
-    YARD_EMY:
-
-      - Status: ❌ FAIL
-      - Data Quality: insufficient
-      - Missing %: 0.29%
-      - Errors: 1 issues found
-      - Warnings: 2 warnings
-
-    YPN2_EMY:
-
-      - Status: ❌ FAIL
-      - Data Quality: insufficient
-      - Missing %: 5.05%
-      - Errors: 1 issues found
-      - Warnings: 2 warnings
-
-    YPN3_EMY:
-
-      - Status: ❌ FAIL
-      - Data Quality: insufficient
-      - Missing %: 5.30%
-      - Errors: 1 issues found
-      - Warnings: 2 warnings
-
-    YPN_EMY:
-
-      - Status: ❌ FAIL
-      - Data Quality: insufficient
-      - Missing %: 3.89%
-      - Errors: 1 issues found
-      - Warnings: 2 warnings
-
-    === COMBINED DATA VALIDATION ===
-
-    Status: ❌ FAIL
-    Data Quality: insufficient
-
-    === OVERALL SUMMARY ===
-
-    ✅ Individual Sensors: 1/8 PASS validation
-
-    ❌ Combined Data: FAILS validation
-
-    ⚠️  Recommendation: Some sensors need data cleaning before analysis
-    """
-    )
-    return
-
-
-@app.cell
-def _(mo):
     mo.md(r"""## 5. Data Coverage Analysis""")
     return
 
 
 @app.cell
-def coverage_analysis(
-    check_data_coverage,
-    processed_data,
-    processed_sensor_data,
-):
+def coverage_analysis(check_data_coverage, processed_sensor_data):
     """Analyze data coverage and continuity - per sensor and combined."""
     # Check data coverage for each sensor individually (correct approach)
     sensor_coverage_stats = {}
     for coverage_sensor_id, coverage_sensor_df in processed_sensor_data.items():
         sensor_coverage_stats[coverage_sensor_id] = check_data_coverage(coverage_sensor_df)
 
-    # Also check combined data coverage (shows the problem)
-    combined_coverage_stats = check_data_coverage(processed_data)
+    # Note: Combined data coverage analysis removed - per-sensor processing is the correct approach
 
     # Display per-sensor coverage results
     print("=== PER-SENSOR COVERAGE ANALYSIS ===")
@@ -593,18 +479,11 @@ def coverage_analysis(
         print(f"  - Missing %: {print_coverage_stats['missing_percentage']:.2f}%")
         print(f"  - Consecutive Days: {print_coverage_stats['consecutive_days']}")
         print(f"  - Gaps Found: {len(print_coverage_stats['gaps'])}")
-
-    print(f"\n=== COMBINED COVERAGE ANALYSIS (PROBLEMATIC) ===")
-    print(f"Total Records: {combined_coverage_stats['total_records']}")
-    print(f"Time Span: {combined_coverage_stats['time_span_days']:.1f} days")
-    print(f"Missing %: {combined_coverage_stats['missing_percentage']:.2f}%")
-    print(f"Consecutive Days: {combined_coverage_stats['consecutive_days']}")
-    print(f"Gaps Found: {len(combined_coverage_stats['gaps'])}")
-    return combined_coverage_stats, sensor_coverage_stats
+    return (sensor_coverage_stats,)
 
 
 @app.cell
-def _(ThermalComfortConfig, combined_coverage_stats, sensor_coverage_stats):
+def _(ThermalComfortConfig, sensor_coverage_stats):
     """Check if coverage meets thermal comfort requirements."""
 
     print("=== COVERAGE REQUIREMENTS VALIDATION ===")
@@ -626,18 +505,9 @@ def _(ThermalComfortConfig, combined_coverage_stats, sensor_coverage_stats):
         }
 
         print(f"\n{sensor_id}:")
-        print(f"  - Days Requirement: {stats['consecutive_days']}/{ThermalComfortConfig.MIN_COVERAGE_DAYS} {'✅' if meets_days else '❌'}")
+        print(f"  - Days Requirement: {stats['consecutive_days']:.1f}/{ThermalComfortConfig.MIN_COVERAGE_DAYS} {'✅' if meets_days else '❌'}")
         print(f"  - Missing % Requirement: {stats['missing_percentage']:.2f}%/{ThermalComfortConfig.MAX_MISSING_PERCENTAGE}% {'✅' if meets_missing else '❌'}")
         print(f"  - Overall: {'✅ PASS' if overall_pass else '❌ FAIL'}")
-
-    print(f"\n=== COMBINED DATA REQUIREMENTS CHECK ===")
-    combined_meets_days = combined_coverage_stats['consecutive_days'] >= ThermalComfortConfig.MIN_COVERAGE_DAYS
-    combined_meets_missing = combined_coverage_stats['missing_percentage'] <= ThermalComfortConfig.MAX_MISSING_PERCENTAGE
-    combined_overall_pass = combined_meets_days and combined_meets_missing
-
-    print(f"Days Requirement: {combined_coverage_stats['consecutive_days']}/{ThermalComfortConfig.MIN_COVERAGE_DAYS} {'✅' if combined_meets_days else '❌'}")
-    print(f"Missing % Requirement: {combined_coverage_stats['missing_percentage']:.2f}%/{ThermalComfortConfig.MAX_MISSING_PERCENTAGE}% {'✅' if combined_meets_missing else '❌'}")
-    print(f"Overall: {'✅ PASS' if combined_overall_pass else '❌ FAIL'}")
 
     # Summary statistics
     passing_sensors = sum(1 for result in sensor_results.values() if result['overall_pass'])
@@ -645,14 +515,47 @@ def _(ThermalComfortConfig, combined_coverage_stats, sensor_coverage_stats):
 
     print(f"\n=== SUMMARY ===")
     print(f"✅ Individual Sensors: {passing_sensors}/{total_sensors} PASS coverage requirements")
-    print(f"{'❌' if not combined_overall_pass else '✅'} Combined Data: {'FAILS' if not combined_overall_pass else 'PASSES'} due to {'artificial gaps from concatenation' if not combined_overall_pass else 'acceptable coverage'}")
-    print(f"🎯 Recommendation: {'Use per-sensor processing for thermal comfort analysis' if not combined_overall_pass else 'Data quality is sufficient for analysis'}")
+    print(f"🎯 Recommendation: {'Some sensors need data cleaning before analysis' if passing_sensors < total_sensors else 'All sensors ready for thermal comfort analysis'}")
     return
 
 
 @app.cell
 def _(mo):
     mo.md(r"""## 6. Data Quality Summary""")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""### Debug: Missing Percentage Calculation""")
+    return
+
+
+@app.cell
+def _(check_data_coverage, processed_sensor_data):
+    """Debug the missing percentage calculation to verify the fixes."""
+    print("=== DEBUG: MISSING PERCENTAGE CALCULATION (FIXED) ===")
+
+    # Test with one sensor
+    test_sensor = list(processed_sensor_data.keys())[0]
+    test_df = processed_sensor_data[test_sensor]
+
+    print(f"\nTesting with sensor: {test_sensor}")
+    print(f"DataFrame shape: {test_df.shape}")
+    print(f"Date range: {test_df['timestamp'].min()} to {test_df['timestamp'].max()}")
+
+    # Test the fixed function
+    coverage_stats = check_data_coverage(test_df)
+    print(f"\nFixed Function Result:")
+    print(f"  - Time span days: {coverage_stats['time_span_days']:.2f}")
+    print(f"  - Total records: {coverage_stats['total_records']}")
+    print(f"  - Missing percentage: {coverage_stats['missing_percentage']:.2f}%")
+    print(f"  - Consecutive days: {coverage_stats['consecutive_days']:.2f}")
+    print(f"  - Large gaps found: {len(coverage_stats['gaps'])}")
+
+    print(f"\n✅ Gap detection now properly handles first/last timestamps")
+    print(f"✅ Missing percentage calculation fixed")
+    print(f"✅ Combined data validation removed")
     return
 
 

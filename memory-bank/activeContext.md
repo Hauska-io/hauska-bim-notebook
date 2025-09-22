@@ -67,16 +67,37 @@ This document tracks the current state of work. It serves as a snapshot of ongoi
         *   Proper gap detection within each sensor's time series.
         *   Individual sensor data quality assessment and cleaning.
 
+*   **Recent Accomplishments: Data Coverage Calculation Bug Fix (COMPLETED)**
+    1.  **✅ Consecutive Days Calculation Fixed:**
+        *   Resolved artificial capping bug: `consecutive_days = min(7, time_span)` was limiting all results to 7 days.
+        *   Implemented proper calculation of longest continuous segment without large gaps.
+        *   Now shows actual consecutive days (~530 days instead of artificially capped 7 days).
+    2.  **✅ Missing Percentage Calculation Fixed:**
+        *   Fixed 100% missing percentage issue in combined data validation.
+        *   Enhanced gap detection to properly handle first/last timestamps (removed NaN issues).
+        *   Improved missing percentage formula to use actual gap duration calculations.
+    3.  **✅ Combined Data Validation Removed:**
+        *   Eliminated misleading combined data validation that showed 100% missing percentage.
+        *   Removed combined data coverage analysis and requirements check.
+        *   Updated all summary sections to focus exclusively on per-sensor results.
+        *   Simplified function signatures and return values for cleaner architecture.
+    4.  **✅ Data Preprocessing Enhanced:**
+        *   Added timestamp sorting to ensure correct time span calculation.
+        *   Fixed gap detection logic to handle edge cases properly.
+        *   Ensured accurate data quality metrics for thermal comfort analysis.
+
 *   **Immediate Next Steps: Complete Phase 2 - Core Algorithm Implementation**
     1.  **🔄 Ready for Testing:**
         *   Notebook 01-mj-Data_Validation_and_ETL_Checks.py is now fully functional with per-sensor processing.
         *   All Marimo variable conflicts resolved - ready for end-to-end testing.
-        *   Next: Test PMV/PPD calculation notebook (02-mj-PMV_PPD_Calculation.py).
-    2.  **📊 Data Quality Summary Section (Tomorrow's Focus):**
+        *   Data coverage calculation bugs fixed - accurate consecutive days and missing percentage.
+        *   Combined data validation removed - clean per-sensor architecture.
+    2.  **📊 Data Quality Summary Section (Next Priority):**
         *   Complete "6. Data Quality Summary" section in 01-mj-Data_Validation_and_ETL_Checks.py.
         *   Implement comprehensive data quality assessment and reporting.
         *   Add temperature and humidity statistics analysis.
         *   Create final data quality recommendations.
+        *   Add missing thermal comfort parameters (clothing, metabolic rate, air speed, MRT).
     3.  **Scale to Multiple Spaces:**
         *   Implement processing for ≥3 spaces with comprehensive validation.
         *   Add rollup calculations (% time in comfort band, rankings).

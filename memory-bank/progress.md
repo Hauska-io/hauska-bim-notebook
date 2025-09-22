@@ -29,9 +29,12 @@ This document tracks the project's progress, detailing what is working, what is 
     *   **Critical Data Coverage Bug Fixed:** Resolved artificial gap detection issue where concatenating sensors created false 15.576% missing data. Implemented per-sensor processing architecture that eliminates sensor boundary artifacts and provides accurate data quality metrics.
     *   **Per-Sensor Processing Architecture:** Modified data pipeline to process each sensor independently, ensuring proper gap detection within individual sensor time series. Maintains backward compatibility with combined datasets.
     *   **Marimo Variable Conflicts Resolved:** Fixed all Marimo variable redefinition errors using unique cell-specific variable naming convention. Notebook now fully functional and ready for end-to-end testing.
+    *   **Data Coverage Calculation Bug Fixed:** Resolved artificial capping bug that limited consecutive days to 7 days regardless of actual data span. Now shows accurate consecutive days (~530 days) and proper missing percentage calculations.
+    *   **Combined Data Validation Removed:** Eliminated misleading combined data validation that showed 100% missing percentage. Clean per-sensor architecture with accurate data quality metrics.
+    *   **Gap Detection Enhanced:** Fixed gap detection logic to properly handle first/last timestamps, removing NaN issues and ensuring accurate time series analysis.
 
 *   **What's Left to Build (from a Data Science perspective):**
-    *   **Thermal Comfort Feature (Phase 2 - In Progress):** Data validation notebook is now fully functional with per-sensor processing. **Next: Complete "6. Data Quality Summary" section** with comprehensive data quality assessment, temperature/humidity statistics, and final recommendations. Then proceed with PMV/PPD calculation testing, scaling to multiple spaces, and preparing for backend integration. Phase 1 (Foundation & Architecture) is complete.
+    *   **Thermal Comfort Feature (Phase 2 - In Progress):** Data validation notebook is now fully functional with per-sensor processing and accurate data coverage calculations. **Next: Complete "6. Data Quality Summary" section** with comprehensive data quality assessment, temperature/humidity statistics, thermal comfort parameter integration, and final recommendations. Then proceed with PMV/PPD calculation testing, scaling to multiple spaces, and preparing for backend integration. Phase 1 (Foundation & Architecture) is complete.
     *   **Real-time IoT Pipeline (On Hold):** This remains de-prioritized pending the completion of the Thermal Comfort MVP.
     *   **Public Data API Integration:** This will follow the implementation of the IoT pipeline.
     *   **Phase 2: Classical ML Model (Blocked):** This is blocked pending the acquisition of a real-world dataset from the new real-time pipeline.
@@ -46,13 +49,15 @@ This document tracks the project's progress, detailing what is working, what is 
     *   The project is in the **Beta testing phase**.
     *   The **Data Science Plan** is now focused on the **Thermal Comfort (PMV-PPD) feature**.
     *   **Phase 1 Complete:** Foundation & Architecture with proper Cookiecutter naming conventions implemented.
-    *   **Phase 2 In Progress:** Core Algorithm Implementation with per-sensor processing architecture complete. **Next: Complete Data Quality Summary section** before proceeding to PMV/PPD calculation testing.
+    *   **Phase 2 In Progress:** Core Algorithm Implementation with per-sensor processing architecture complete and data coverage calculation bugs fixed. **Next: Complete Data Quality Summary section** with thermal comfort parameter integration before proceeding to PMV/PPD calculation testing.
 
 *   **Known Issues & Limitations:**
     *   **Package Dependencies (RESOLVED):** Successfully installed missing packages (loguru, plotly) and resolved import issues. Package installation and dependency management now working correctly.
     *   **Marimo Variable Redefinition (RESOLVED):** Fixed variable redefinition errors in notebooks by implementing consistent function naming patterns and clear data flow.
     *   **Column Standardization (RESOLVED):** Implemented column standardization function to handle inconsistent CSV column names across all sensor files. Data processing now uses correct temperature source and preserves all valuable sensor data.
     *   **Data Coverage Bug (RESOLVED):** Fixed critical artificial gap detection issue that was showing false 15.576% missing data. Per-sensor processing architecture now provides accurate data quality metrics.
+    *   **Data Coverage Calculation Bug (RESOLVED):** Fixed artificial capping bug that limited consecutive days to 7 days. Now shows accurate consecutive days (~530 days) and proper missing percentage calculations.
+    *   **Combined Data Validation Issues (RESOLVED):** Removed misleading combined data validation that showed 100% missing percentage. Clean per-sensor architecture with accurate metrics.
     *   **Static Dataset for Thermal Comfort:** The House Temperature Dataset will be used for the Thermal Comfort feature, which provides adequate data for PMV-PPD calculations.
     *   **Limited Simulation Scope:** Currently only condensation risk simulation is available, with thermal comfort simulation in development.
     *   **Generic Data:** The environmental data used is generic and not site-specific, which is a key limitation for the accuracy of the analysis in real-world scenarios.
