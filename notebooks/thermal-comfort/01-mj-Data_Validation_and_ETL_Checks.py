@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.15.5"
+__generated_with = "0.16.0"
 app = marimo.App()
 
 
@@ -108,6 +108,103 @@ def _(mo, thermal_comfort_config):
 
 @app.cell
 def _(mo):
+    mo.md(r"""## 1.2. Thermal Comfort Definitions & Terminology""")
+    return
+
+
+@app.cell
+def definitions_terminology(mo):
+    mo.md(
+        r"""
+    ### What is Thermal Comfort?
+
+    **Thermal Comfort** is the condition of mind that expresses satisfaction with the thermal environment. It is influenced by:
+
+    - **Air Temperature** (°C)
+    - **Relative Humidity** (%)
+    - **Air Speed** (m/s)
+    - **Mean Radiant Temperature** (°C)
+    - **Clothing Insulation** (clo)
+    - **Metabolic Rate** (met)
+
+    ### Key Metrics:
+    - **PMV (Predicted Mean Vote)**: Index that predicts the mean value of thermal sensation votes on a 7-point scale (-3 to +3)
+    - **PPD (Predicted Percentage Dissatisfied)**: Percentage of people likely to be dissatisfied with the thermal environment
+
+    ### ASHRAE 55-2023 Standards:
+    - **Comfort Zone**: PMV between -0.5 and +0.5
+    - **Acceptable Range**: PPD ≤ 10%
+    - **Operative Temperature**: Combined effect of air temperature and mean radiant temperature
+
+    ### Data Requirements:
+    - **Minimum Coverage**: ≥7 consecutive days
+    - **Maximum Missing Data**: ≤10% of time series
+    - **Sampling Frequency**: Hourly or better
+    - **Data Quality**: Valid temperature (0-50°C) and humidity (0-100%) ranges
+    """
+    )
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""## 1.3 Data Dictionary""")
+    return
+
+
+@app.cell
+def data_dictionary(mo):
+    mo.md(
+        r"""
+    ### House Temperature Dataset Schema
+
+    **Source Files:** `data/external/*.csv`
+
+            | Column Name | Data Type | Description | Units | Validation Rules |
+            |-------------|-----------|-------------|-------|------------------|
+            | `Time` | datetime | Timestamp of measurement | - | Required, valid datetime |
+            | `avg_value` | float | Primary temperature reading | °C | 0-50°C range |
+            | `Temp` | float | Secondary temperature reading | °C | 0-50°C range |
+            | `Humid` | float | Relative humidity | % | 0-100% range |
+            | `Pressure` | float | Atmospheric pressure | Pa | >0 range |
+
+    ### Processed Data Schema
+
+            **After Preprocessing:**
+
+            | Column Name | Data Type | Description | Units | Source |
+            |-------------|-----------|-------------|-------|--------|
+            | `timestamp` | datetime | Standardized timestamp | - | `Time` column |
+            | `t_air_c` | float | Primary air temperature | °C | `avg_value` column |
+            | `t_air_secondary` | float | Secondary air temperature | °C | `Temp` column |
+            | `rh_pct` | float | Relative humidity percentage | % | `Humid` column |
+            | `pressure` | float | Atmospheric pressure | Pa | `Pressure` column |
+            | `sensor_id` | string | Sensor identifier | - | Filename |
+            | `space_id` | string | Space identifier | - | Generated mapping |
+
+    ### Data Quality Flags
+
+            | Flag | Value | Description |
+            |------|-------|-------------|
+            | `data_quality_flag` | `sufficient` | Meets all requirements (≥7 days, ≤10% missing) |
+            | `data_quality_flag` | `insufficient` | Fails one or more requirements |
+            | `is_valid` | `True/False` | Overall validation status |
+
+    ### Coverage Statistics
+
+            | Metric | Description | Threshold |
+            |--------|-------------|-----------|
+            | `consecutive_days` | Days of continuous data | ≥7 days |
+            | `missing_percentage` | % of missing data points | ≤10% |
+            | `total_records` | Total number of records | - |
+            | `time_span_days` | Total time span | - |
+    """
+    )
+    return
+
+
+@app.cell
+def _(mo):
     mo.md(r"""## 2. Load House Temperature Dataset""")
     return
 
@@ -166,6 +263,18 @@ def unprocessed_data_summary(mo, raw_data, sensor_data):
     **Note**: Each sensor will be processed separately for proper gap detection and validation.
     """
     )
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""### Visual Check of Each Dataset""")
+    return
+
+
+@app.cell
+def visual_check_dataset(sensor_data):
+    sensor_data
     return
 
 
@@ -256,7 +365,8 @@ def validate_processed_data(
         print(f"  - Valid: {display_validation_results['is_valid']}")
         print(f"  - Data Quality: {display_validation_results['data_quality_flag']}")
         print(f"  - Missing %: {display_validation_results['coverage_stats'].get('missing_percentage', 'N/A'):.2f}%")
-        print(f"  - Coverage Days: {display_validation_results['coverage_stats'].get('consecutive_days', 'N/A')}")
+        print(f"  - Consecutive Days: {display_validation_results['coverage_stats'].get('consecutive_days', 'N/A'):.1f}")
+        print(f"  - Time Span: {display_validation_results['coverage_stats'].get('time_span_days', 'N/A'):.1f} days")
         if display_validation_results['errors']:
             print(f"  - Errors: {display_validation_results['errors']}")
         if display_validation_results['warnings']:
@@ -266,7 +376,8 @@ def validate_processed_data(
     print(f"Valid: {combined_validation_results['is_valid']}")
     print(f"Data Quality: {combined_validation_results['data_quality_flag']}")
     print(f"Missing %: {combined_validation_results['coverage_stats'].get('missing_percentage', 'N/A'):.2f}%")
-    print(f"Coverage Days: {combined_validation_results['coverage_stats'].get('consecutive_days', 'N/A')}")
+    print(f"Consecutive Days: {combined_validation_results['coverage_stats'].get('consecutive_days', 'N/A'):.1f}")
+    print(f"Time Span: {combined_validation_results['coverage_stats'].get('time_span_days', 'N/A'):.1f} days")
     return combined_validation_results, sensor_validation_results
 
 
