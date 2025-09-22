@@ -154,10 +154,18 @@ def check_data_coverage(df: pd.DataFrame,
     # Calculate coverage statistics
     total_records = len(df)
     time_span = (df_sorted[time_column].max() - df_sorted[time_column].min()).total_seconds() / 86400
-    consecutive_days = min(7, time_span)  # Simplified calculation
     
-    # Calculate missing percentage (simplified)
-    missing_percentage = (len(large_gaps) / total_records) * 100 if total_records > 0 else 100
+    # Calculate consecutive days properly
+    if len(large_gaps) == 0:
+        # No large gaps = continuous data
+        consecutive_days = time_span
+    else:
+        # Has large gaps = find longest continuous segment
+        consecutive_days = _find_longest_continuous_segment(df_sorted, time_diffs, expected_freq, time_column)
+    
+    # Calculate missing percentage based on expected vs actual records
+    expected_records = time_span * 24  # Assuming hourly data
+    missing_percentage = max(0, (expected_records - total_records) / expected_records * 100) if expected_records > 0 else 0
     
     return {
         'consecutive_days': consecutive_days,
@@ -166,6 +174,56 @@ def check_data_coverage(df: pd.DataFrame,
         'time_span_days': time_span,
         'gaps': large_gaps.tolist() if len(large_gaps) > 0 else []
     }
+
+
+def _find_longest_continuous_segment(df_sorted: pd.DataFrame, 
+                                   time_diffs: pd.Series, 
+                                   expected_freq: pd.Timedelta,
+                                   time_column: str = 'timestamp') -> float:
+    """
+    Find the longest continuous segment without large gaps.
+    
+    Args:
+        df_sorted: DataFrame sorted by timestamp
+        time_diffs: Time differences between consecutive records
+        expected_freq: Expected frequency between records
+        time_column: Name of the timestamp column
+    
+    Returns:
+        Length of longest continuous segment in days
+    """
+    if len(df_sorted) <= 1:
+        return 0
+    
+    # Find large gaps (> 2x expected frequency)
+    large_gap_indices = time_diffs[time_diffs > expected_freq * 2].index
+    
+    if len(large_gap_indices) == 0:
+        # No gaps = entire dataset is continuous
+        return (df_sorted[time_column].max() - df_sorted[time_column].min()).total_seconds() / 86400
+    
+    # Find longest segment between gaps
+    max_segment_days = 0
+    start_idx = 0
+    
+    for gap_idx in large_gap_indices:
+        # Calculate segment length from start to gap
+        segment_end = df_sorted.loc[gap_idx - 1, time_column] if gap_idx > 0 else df_sorted.iloc[0][time_column]
+        segment_start = df_sorted.iloc[start_idx][time_column]
+        segment_days = (segment_end - segment_start).total_seconds() / 86400
+        max_segment_days = max(max_segment_days, segment_days)
+        
+        # Start next segment after the gap
+        start_idx = gap_idx
+    
+    # Check final segment (from last gap to end)
+    if len(large_gap_indices) > 0:
+        final_segment_start = df_sorted.loc[large_gap_indices[-1], time_column]
+        final_segment_end = df_sorted[time_column].max()
+        final_segment_days = (final_segment_end - final_segment_start).total_seconds() / 86400
+        max_segment_days = max(max_segment_days, final_segment_days)
+    
+    return max_segment_days
 
 
 def _validate_temperature(temps: pd.Series) -> Dict[str, List[str]]:
