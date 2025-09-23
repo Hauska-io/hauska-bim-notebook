@@ -332,6 +332,12 @@ def clean_time_gaps(df: pd.DataFrame,
     
     # Calculate expected frequency
     expected_freq = time_diffs_clean.median()
+    
+    # Handle edge cases where expected_freq might be 0 or very small
+    if pd.isna(expected_freq) or expected_freq.total_seconds() < 1:
+        logger.warning("Cannot determine expected frequency. Skipping time gap cleaning.")
+        return cleaned_df, []
+    
     gap_threshold = expected_freq * 2  # Gaps > 2x expected frequency
     
     # Find gaps larger than threshold
@@ -354,12 +360,29 @@ def clean_time_gaps(df: pd.DataFrame,
             before_timestamp = cleaned_df.loc[gap_idx - 1, time_column]
             after_timestamp = cleaned_df.loc[gap_idx, time_column]
             
+            # Validate timestamps
+            if pd.isna(before_timestamp) or pd.isna(after_timestamp):
+                logger.warning(f"Invalid timestamps for gap at index {gap_idx}. Skipping interpolation.")
+                continue
+            
             # Create new timestamps for the gap
-            new_timestamps = pd.date_range(
-                start=before_timestamp + expected_freq,
-                end=after_timestamp - expected_freq,
-                freq=expected_freq
-            )
+            start_time = before_timestamp + expected_freq
+            end_time = after_timestamp - expected_freq
+            
+            # Validate that we have a valid range
+            if start_time >= end_time:
+                logger.warning(f"Invalid time range for gap at {before_timestamp}. Skipping interpolation.")
+                continue
+                
+            try:
+                new_timestamps = pd.date_range(
+                    start=start_time,
+                    end=end_time,
+                    freq=expected_freq
+                )
+            except (ValueError, ZeroDivisionError) as e:
+                logger.warning(f"Error creating date range for gap at {before_timestamp}: {e}. Skipping interpolation.")
+                continue
             
             # Create new records for interpolated timestamps
             new_records = []
@@ -369,23 +392,34 @@ def clean_time_gaps(df: pd.DataFrame,
                 # Interpolate sensor values for new timestamp
                 for col in cleaned_df.columns:
                     if col != time_column:
-                        # Use linear interpolation for sensor values
-                        before_value = cleaned_df.loc[gap_idx - 1, col]
-                        after_value = cleaned_df.loc[gap_idx, col]
-                        
-                        # Simple linear interpolation
-                        time_ratio = (new_ts - before_timestamp) / (after_timestamp - before_timestamp)
-                        interpolated_value = before_value + (after_value - before_value) * time_ratio
-                        new_record[col] = interpolated_value
+                        # Only interpolate numeric columns
+                        if pd.api.types.is_numeric_dtype(cleaned_df[col]):
+                            # Use linear interpolation for numeric sensor values
+                            before_value = cleaned_df.loc[gap_idx - 1, col]
+                            after_value = cleaned_df.loc[gap_idx, col]
+                            
+                            # Simple linear interpolation
+                            time_ratio = (new_ts - before_timestamp) / (after_timestamp - before_timestamp)
+                            interpolated_value = before_value + (after_value - before_value) * time_ratio
+                            new_record[col] = interpolated_value
+                        else:
+                            # For non-numeric columns, use forward fill (use before value)
+                            new_record[col] = cleaned_df.loc[gap_idx - 1, col]
                 
                 new_records.append(new_record)
                 
-                # Log interpolation in DQL
+                # Log interpolation in DQL (log first numeric column as example)
+                example_value = None
+                for col in new_record:
+                    if col != time_column and pd.api.types.is_numeric_dtype(cleaned_df[col]):
+                        example_value = new_record[col]
+                        break
+                
                 dql_entries.append({
                     'timestamp': new_ts,
                     'feature': 'time_gap_interpolation',
                     'original_value': None,
-                    'cleaned_value': interpolated_value if 't_air_c' in new_record else None,
+                    'cleaned_value': example_value,
                     'issue_type': 'interpolated_time_gap',
                     'gap_duration_hours': gap_hours,
                     'interpolation_method': 'linear'

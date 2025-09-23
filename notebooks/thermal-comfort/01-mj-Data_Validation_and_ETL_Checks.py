@@ -585,19 +585,33 @@ def _(
     mo.md(f"- Total removed: {total_original - total_cleaned}")
 
     # Display Data Quality Log (DQL) entries
-    mo.md("\n**Data Quality Log (DQL) - Tier 1 RH Physics Bounds Cleaning:**")
+    mo.md("\n**Data Quality Log (DQL) - Tier 1 Data Cleaning (Time Gaps + RH Physics Bounds):**")
     total_dql_entries = 0
     for dql_sensor_id, dql_entries in sensor_dql_entries.items():
         if dql_entries:
             mo.md(f"\n**{dql_sensor_id}:** {len(dql_entries)} changes made")
             for entry in dql_entries[:3]:  # Show first 3 entries as examples
-                mo.md(f"- {entry['issue_type']}: {entry['original_value']:.2f}% → {entry['cleaned_value']:.2f}%")
+                # Handle different types of DQL entries
+                if entry['issue_type'] in ['capped_high_rh', 'clipped_low_rh']:
+                    # RH physics bounds entries
+                    mo.md(f"- {entry['issue_type']}: {entry['original_value']:.2f}% → {entry['cleaned_value']:.2f}%")
+                elif entry['issue_type'] == 'interpolated_time_gap':
+                    # Time gap interpolation entries
+                    gap_hours = entry.get('gap_duration_hours', 'unknown')
+                    mo.md(f"- {entry['issue_type']}: {gap_hours:.1f}h gap interpolated")
+                elif entry['issue_type'] == 'flagged_large_gap':
+                    # Large gap flagging entries
+                    gap_hours = entry.get('gap_duration_hours', 'unknown')
+                    mo.md(f"- {entry['issue_type']}: {gap_hours:.1f}h gap flagged (exceeds limit)")
+                else:
+                    # Generic entries
+                    mo.md(f"- {entry['issue_type']}: {entry.get('original_value', 'N/A')} → {entry.get('cleaned_value', 'N/A')}")
             if len(dql_entries) > 3:
                 mo.md(f"- ... and {len(dql_entries) - 3} more changes")
             total_dql_entries += len(dql_entries)
 
     if total_dql_entries == 0:
-        mo.md("✅ No RH physics bounds issues found - all values within 0-100% range")
+        mo.md("✅ No data cleaning issues found - all data within acceptable ranges")
     else:
         mo.md(f"\n**Total DQL entries across all sensors:** {total_dql_entries}")
 

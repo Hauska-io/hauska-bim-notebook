@@ -47,8 +47,10 @@ This document describes the system architecture, key technical decisions, and de
     *   **Tier 1 Data Cleaning Playbook:** Structured approach to data cleaning with specific bullet points implemented as separate, focused functions. Each cleaning operation includes comprehensive Data Quality Log (DQL) tracking for full audit trails.
     *   **Data Quality Log (DQL) Structure:** Complete DQL entry structure with timestamp, feature, original_value, cleaned_value, and issue_type. Provides full traceability for all data cleaning operations.
     *   **Function Signature Standardization:** All cleaning functions return tuple: (cleaned_df, dql_entries) for consistent data quality tracking across the pipeline.
-    *   **Issue Type Classification:** Standardized issue types (e.g., 'capped_high_rh', 'clipped_low_rh') for consistent categorization and reporting of data quality issues.
+    *   **Issue Type Classification:** Standardized issue types (e.g., 'capped_high_rh', 'clipped_low_rh', 'interpolated_time_gap', 'flagged_large_gap') for consistent categorization and reporting of data quality issues.
     *   **Logging Integration:** Production-ready logging with loguru for comprehensive data quality tracking and monitoring.
+    *   **Time Gap Cleaning System:** Per-sensor time gap detection and interpolation with linear interpolation for gaps ≤24 hours, large gap flagging for gaps >24 hours, smart handling of numeric vs non-numeric columns, and robust error handling for edge cases.
+    *   **Error Handling & Robustness:** Comprehensive validation for timestamps, frequencies, and gap ranges with graceful degradation for problematic data. Type-safe operations and format string handling for DQL display.
 
 *   **Project Timeline Adherence:**
     *   **Original Timeline Structure:** All project documentation and implementation must adhere to the original 5-week timeline structure (Week 1-5) with specific deliverables and exit criteria for each week.
