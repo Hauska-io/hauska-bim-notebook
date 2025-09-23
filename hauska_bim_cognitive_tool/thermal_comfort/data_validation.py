@@ -6,6 +6,8 @@ This module provides data quality checks and validation functions for thermal co
 
 import pandas as pd
 import numpy as np
+import json
+from pathlib import Path
 from typing import Dict, List, Tuple, Optional
 from loguru import logger
 
@@ -593,3 +595,114 @@ def validate_sensor_space_mapping(mapping_df: pd.DataFrame) -> Dict[str, any]:
     }
     
     return validation_results
+
+
+# =============================================================================
+# DQL (Data Quality Log) Management Functions
+# =============================================================================
+
+def save_dql_entries(dql_entries: list, filepath: str) -> None:
+    """
+    Save DQL entries to JSON file for persistence.
+    
+    Args:
+        dql_entries: List of DQL entry dictionaries
+        filepath: Path to save the JSON file
+    """
+    try:
+        # Ensure directory exists
+        Path(filepath).parent.mkdir(parents=True, exist_ok=True)
+        
+        # Convert timestamps to strings for JSON serialization
+        serializable_entries = []
+        for entry in dql_entries:
+            serializable_entry = entry.copy()
+            if 'timestamp' in serializable_entry and serializable_entry['timestamp'] is not None:
+                # Convert timestamp to string if it's a datetime object
+                if hasattr(serializable_entry['timestamp'], 'isoformat'):
+                    serializable_entry['timestamp'] = serializable_entry['timestamp'].isoformat()
+            serializable_entries.append(serializable_entry)
+        
+        # Save to JSON file
+        with open(filepath, 'w') as f:
+            json.dump(serializable_entries, f, indent=2)
+        
+        logger.info(f"Saved {len(dql_entries)} DQL entries to {filepath}")
+        
+    except Exception as e:
+        logger.error(f"Failed to save DQL entries to {filepath}: {e}")
+        raise
+
+
+def load_dql_entries(filepath: str) -> list:
+    """
+    Load DQL entries from JSON file.
+    
+    Args:
+        filepath: Path to the JSON file
+        
+    Returns:
+        List of DQL entry dictionaries
+    """
+    try:
+        if not Path(filepath).exists():
+            logger.warning(f"DQL file {filepath} does not exist. Returning empty list.")
+            return []
+        
+        with open(filepath, 'r') as f:
+            dql_entries = json.load(f)
+        
+        logger.info(f"Loaded {len(dql_entries)} DQL entries from {filepath}")
+        return dql_entries
+        
+    except Exception as e:
+        logger.error(f"Failed to load DQL entries from {filepath}: {e}")
+        raise
+
+
+def export_dql_summary(dql_entries: list, format: str = 'json') -> dict:
+    """
+    Export DQL summary statistics.
+    
+    Args:
+        dql_entries: List of DQL entry dictionaries
+        format: Output format ('json' or 'dict')
+        
+    Returns:
+        Dictionary with DQL summary statistics
+    """
+    if not dql_entries:
+        return {
+            'total_entries': 0,
+            'issue_types': {},
+            'sensors_affected': 0,
+            'summary': 'No DQL entries found'
+        }
+    
+    # Count issue types
+    issue_types = {}
+    sensors_affected = set()
+    
+    for entry in dql_entries:
+        issue_type = entry.get('issue_type', 'unknown')
+        issue_types[issue_type] = issue_types.get(issue_type, 0) + 1
+        
+        # Extract sensor info if available (from feature or other fields)
+        if 'feature' in entry and entry['feature']:
+            # Try to extract sensor info from feature name
+            feature = entry['feature']
+            if '_' in feature:
+                potential_sensor = feature.split('_')[0]
+                if potential_sensor in ['bath', 'GARG', 'KZNA', 'OFFC', 'YARD', 'YPN', 'YPN2', 'YPN3']:
+                    sensors_affected.add(potential_sensor)
+    
+    summary = {
+        'total_entries': len(dql_entries),
+        'issue_types': issue_types,
+        'sensors_affected': len(sensors_affected),
+        'sensor_list': list(sensors_affected),
+        'summary': f"Found {len(dql_entries)} data quality issues across {len(sensors_affected)} sensors"
+    }
+    
+    logger.info(f"DQL Summary: {summary['summary']}")
+    return summary

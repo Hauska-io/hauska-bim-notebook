@@ -1,0 +1,5276 @@
+[
+  {
+    "timestamp": "2019-03-22T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.528571428571425,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-22T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.557142857142853,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-04-23T09:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 32.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-05-10T17:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 44.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-05-13T18:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 75.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-06-01T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.083333333333336,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 7.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-06-01T22:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.066666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 7.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-06-10T09:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 38.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-06-21T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.833333333333332,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 6.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-06-21T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.766666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 6.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-13T03:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 39.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-07-15T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.925000000000004,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-15T22:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.900000000000006,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-15T23:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.875000000000004,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-16T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.405555555555555,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-16T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.377777777777776,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-18T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.71333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-18T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.69333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-18T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.673333333333336,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-18T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.653333333333336,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-18T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.683333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-18T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.666666666666664,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-19T00:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.605000000000004,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-19T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.57,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-19T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.535,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-27T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.810000000000002,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-27T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.78,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-02T07:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 125.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-08-12T12:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 29.1,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 17.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-12T13:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 29.150000000000002,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 17.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-12T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 29.200000000000003,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 17.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-12T15:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 29.25,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 17.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-12T16:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 29.3,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 17.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-18T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 27.388888888888886,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-18T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 27.344444444444445,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-20T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 27.133333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-20T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 27.166666666666668,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-24T03:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 39.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-08-30T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 27.04444444444444,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-30T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 27.055555555555554,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-01T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.804761904761907,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-01T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.85238095238095,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-01T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.804444444444446,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-01T22:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.76888888888889,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-03T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.7,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-03T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.650000000000002,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-04T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.523333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-04T12:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.586666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-05T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.233333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 7.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-05T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.216666666666665,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 7.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-10T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.516666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 20.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-10T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.483333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 20.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-11T13:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.622222222222224,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-11T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.64444444444445,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-13T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.448333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-13T15:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.430000000000003,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-13T16:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.41166666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-13T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.393333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-13T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.375,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-13T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.35666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-13T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.338333333333335,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-13T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.32,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-13T22:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.30166666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-13T23:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.283333333333335,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-14T00:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.265,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-14T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.24666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-14T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.228333333333335,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-14T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.21,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-14T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.19166666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-14T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.173333333333336,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-14T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.155,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-14T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.136666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-14T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.118333333333336,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-15T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.866666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-15T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.833333333333332,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-17T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.011111111111113,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-17T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.055555555555557,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-18T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.366666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-18T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.383333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-20T00:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 48.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-09-27T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.054545454545455,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-27T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.05909090909091,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-27T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.063636363636366,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-27T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.06818181818182,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-27T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.072727272727274,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-27T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.077272727272728,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-27T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.081818181818182,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-27T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.086363636363636,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-27T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.090909090909093,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-27T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.095454545454547,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-28T00:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.105555555555558,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 8.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-28T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.07777777777778,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 8.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-28T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.0,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-28T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.0,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-28T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.0,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-30T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.320833333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-30T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.291666666666664,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-30T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.2625,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-30T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.383333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-30T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.416666666666668,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-04T16:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.333333333333332,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-04T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.46666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-06T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.6,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-06T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.566666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-06T13:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.633333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-06T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.616666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-15T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.783333333333335,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-15T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.766666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-17T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.77777777777778,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-17T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.755555555555553,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-18T05:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 34.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-10-25T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.15,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-25T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.15,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-27T22:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.675,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 8.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-27T23:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.65,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 8.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-28T00:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.625,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 8.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-29T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.925,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-29T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.9,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-29T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.875,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-08T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.145714285714284,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-08T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.151428571428568,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-12T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.311904761904763,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-12T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.28095238095238,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-17T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.666666666666668,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-17T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.633333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-18T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.883333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-18T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.866666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-19T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.049999999999997,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-19T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.03333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-19T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.016666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-20T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.02857142857143,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-20T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.00714285714286,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-20T12:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.985714285714288,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-20T13:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.96428571428572,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-21T08:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 25.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-12-09T13:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 82.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-12-09T23:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.02,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-10T00:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.04,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-10T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.060000000000002,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-10T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.080000000000002,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-15T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.105555555555558,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-15T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.07777777777778,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-16T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.18719512195122,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-16T12:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.174390243902437,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-16T13:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.161585365853657,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-16T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.148780487804878,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-16T15:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.1359756097561,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-16T16:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.123170731707315,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-16T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.110365853658536,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-16T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.097560975609756,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-16T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.084756097560973,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-16T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.071951219512194,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-16T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.059146341463414,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-16T22:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.046341463414635,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-16T23:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.03353658536585,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T00:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.020731707317072,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.007926829268293,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.995121951219513,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.98231707317073,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.96951219512195,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.95670731707317,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.943902439024388,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.93109756097561,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.91829268292683,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.90548780487805,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.892682926829266,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.879878048780487,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T12:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.867073170731707,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T13:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.854268292682924,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.841463414634145,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T15:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.828658536585365,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T16:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.815853658536586,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.803048780487803,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.790243902439023,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.777439024390244,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.76463414634146,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.75182926829268,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T22:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.7390243902439,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T23:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.726219512195122,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T00:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.71341463414634,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.70060975609756,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.68780487804878,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.674999999999997,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.662195121951218,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.649390243902438,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.63658536585366,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.623780487804876,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.610975609756096,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.598170731707317,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.585365853658537,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.572560975609754,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T12:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.559756097560975,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T13:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.546951219512195,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.534146341463412,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T15:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.521341463414632,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T16:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.508536585365853,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.495731707317074,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.48292682926829,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.47012195121951,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.45731707317073,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.44451219512195,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T22:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.43170731707317,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-18T23:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.41890243902439,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T00:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.40609756097561,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.393292682926827,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.380487804878047,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.367682926829268,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.354878048780485,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.342073170731705,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.329268292682926,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.316463414634146,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.303658536585363,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.290853658536584,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.278048780487804,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.265243902439025,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T12:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.25243902439024,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T13:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.239634146341462,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.226829268292683,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T15:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.2140243902439,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T16:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.20121951219512,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.18841463414634,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.17560975609756,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-19T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.162804878048778,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-17T21:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 67.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-12-21T21:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 79.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-12-26T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.666666666666668,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-26T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.633333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-18T02:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 48.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-01-28T13:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 48.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-02-27T20:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 64.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-03-06T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.751190476190477,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-06T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.745238095238093,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-06T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.739285714285714,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-06T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.677777777777777,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-06T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.605555555555554,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-14T08:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 51.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-03-16T14:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 96.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-03-18T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.05,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-18T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.0,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-25T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.22222222222222,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-25T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.244444444444444,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-30T11:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 46.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-04-04T16:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.94,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-04T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.919999999999998,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-10T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.517777777777777,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-10T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.502222222222223,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-10T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.486666666666665,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-10T22:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.47111111111111,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-10T23:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.455555555555556,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-14T22:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 36.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-04-15T00:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.0,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-15T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.95,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-18T23:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.78333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-19T00:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.766666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-19T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.75,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-20T05:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 158.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-04-25T00:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 25.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-05-01T20:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 26.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-05-02T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.060000000000002,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-02T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.07,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-02T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.080000000000002,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-02T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.09,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-02T09:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 839.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-05-23T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.383333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-23T15:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.366666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-23T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.288888888888884,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 6.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-23T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.244444444444444,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 6.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-07-06T23:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 25.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-07-08T08:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 37.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-07-18T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.306349206349203,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-07-18T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.346031746031745,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-08-04T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 28.97222222222222,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 7.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-08-04T22:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 28.91111111111111,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 7.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-08-10T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.975,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-08-10T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.0,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-08-10T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.025,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-08-15T22:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 49.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-03-21T22:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 18.616666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-21T23:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 18.633333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-13T07:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 39.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-08-03T10:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 127.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-08-12T12:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 28.02,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-12T13:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 28.04,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-12T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 28.060000000000002,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-12T15:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 28.080000000000002,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-12T16:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 28.1,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-29T13:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 254.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-12-12T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 16.628,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 7.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-12T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 16.596,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 7.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-12T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 16.563999999999997,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 7.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-12T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 16.531999999999996,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 7.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-13T19:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 611.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-12-13T22:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 1505.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-03-13T02:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 73.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-03-27T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 17.133333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-27T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 17.166666666666664,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-05T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 15.533333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-05T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 15.566666666666665,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-05T05:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 155.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-05-26T19:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 823.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-07-28T02:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 205.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-03-22T13:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.883333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-22T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.866666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-13T07:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 39.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-08-03T12:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 125.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-12-22T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.775,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 8.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-22T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.8,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 8.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-22T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.825000000000003,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 8.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-30T04:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 31.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-01-11T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.307936507936507,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 19.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-11T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.287301587301588,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 19.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-11T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.438888888888886,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-11T12:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.61111111111111,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-14T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.133333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-14T15:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.116666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.604999999999997,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.56,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.515,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.47,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.424999999999997,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.38,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.335,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.29,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.244999999999997,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T12:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.2,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T13:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.154999999999998,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.11,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T15:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.064999999999998,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T16:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.02,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.975,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.93,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.884999999999998,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.84,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-03T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.795,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-04T08:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 154.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-05-23T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.988888888888887,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-23T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.944444444444443,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-25T17:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 824.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-07-25T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 27.400000000000002,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-07-25T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 27.45,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-07-27T05:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 205.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-03-22T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.016710758377428,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 18.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-22T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.655643738977073,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 18.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-22T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.29457671957672,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 18.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-22T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.93350970017637,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 18.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-22T22:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.572442680776017,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 18.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-22T23:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.211375661375662,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 18.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-23T00:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.85030864197531,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 18.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-23T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.48924162257496,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 18.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-23T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.128174603174607,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 18.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-23T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.76710758377425,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 18.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-23T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.4060405643739,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 18.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-23T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.044973544973548,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 18.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-23T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.683906525573192,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 18.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-23T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.32283950617284,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 18.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-23T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.96177248677249,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 18.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-23T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.600705467372137,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 18.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-23T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.23963844797178,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 18.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-24T18:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 102.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-03-24T20:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 543.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-06-15T19:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 34.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-07-12T14:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 39.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-07-27T08:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 112.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-08-02T20:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 125.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-12-29T04:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 42.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-04-19T16:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.552380952380958,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-19T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.54920634920635,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-19T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.546031746031748,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-27T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.15238095238095,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-27T15:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.149206349206345,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-27T16:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.146031746031746,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-04T23:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 154.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-05-26T09:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 825.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-05-27T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.683333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-27T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.716666666666665,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-31T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 4.608641975308641,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 9.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-31T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 6.342283950617283,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 9.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-31T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 8.075925925925922,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 9.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-31T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 9.809567901234566,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 9.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-31T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 11.543209876543207,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 9.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-31T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 13.276851851851847,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 9.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-31T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 15.010493827160488,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 9.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-31T12:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 16.74413580246913,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 9.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-13T02:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 38.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-08-03T06:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 125.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-10-31T23:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 124.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-12-30T01:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 31.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-05-05T15:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 154.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-05-27T03:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 823.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-03-24T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.12,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-24T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.14,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-24T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.16,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-24T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.18,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-27T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.650000000000002,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-27T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.666666666666668,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-27T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.683333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-05-04T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.81111111111111,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-05-04T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.772222222222222,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-05-09T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.95,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-05-09T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.0,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-12T20:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 39.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-08-03T02:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 125.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-08-17T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 27.07777777777778,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-17T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 27.055555555555554,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-07T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.126666666666665,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-07T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.10333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-07T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.08,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-07T22:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.056666666666665,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-24T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.766666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-24T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.783333333333335,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-10T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.674999999999997,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-10T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.7,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-10T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.725,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-13T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.025,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-13T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.0,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-13T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.975,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-26T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.85,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-26T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.85,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-26T12:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.85,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-01T13:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.216666666666665,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-01T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.233333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-04T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.72083333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-04T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.691666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-04T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.6625,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-06T00:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.424999999999997,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-06T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.45,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-06T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.475,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-23T13:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.820833333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-23T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.141666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-28T02:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 43.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-12-31T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.044444444444444,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-31T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.038888888888888,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-25T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.1375,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-25T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.125,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-25T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.1125,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-30T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.175,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-30T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.15,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-30T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.125,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-03T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.1575,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-03T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.155,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-03T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.1525,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-06T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.325000000000003,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-06T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.3,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-06T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.275,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-07T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.414285714285715,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-07T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.428571428571427,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-07T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.442857142857143,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-07T12:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.457142857142856,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-07T13:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.47142857142857,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-07T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.485714285714284,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-19T12:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.723333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-19T13:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.78666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-20T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.95,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-20T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.900000000000002,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-01T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.075000000000003,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-01T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.05,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-01T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.025,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-07T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.011111111111113,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-07T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.055555555555557,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-25T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.083333333333336,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-25T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.066666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-25T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.049999999999997,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-30T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.580000000000002,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-30T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.560000000000002,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-30T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.54,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-30T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.52,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-01T13:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 154.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-05-23T10:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 825.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-07-25T06:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 205.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-08-30T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 27.266666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-08-30T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 27.283333333333335,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-22T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.383333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-22T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.366666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-05-07T12:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.633333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-05-07T13:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.666666666666668,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-13T03:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 40.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-08-03T10:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 125.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-08-15T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 28.4625,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-15T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 28.475,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-15T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 28.4875,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-21T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.81111111111111,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-21T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.822222222222223,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-21T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.833333333333332,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-21T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.84444444444444,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-21T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.855555555555554,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-18T15:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.511111111111113,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-18T16:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.572222222222223,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-10T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.166666666666664,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-10T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.183333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-27T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.133333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-27T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.166666666666668,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-20T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.66111111111111,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-20T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.655555555555555,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-21T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.188888888888886,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-21T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.227777777777778,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-25T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.39,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-25T22:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.38,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-25T23:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.37,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-26T00:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.36,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-29T00:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 28.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-01-01T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 18.733333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-01T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 18.766666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-04T23:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.133333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-05T00:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.166666666666668,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-08T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.41333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-08T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.426666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-08T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.439999999999998,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-08T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.453333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-08T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.766666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-08T22:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.733333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-11T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 18.8125,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-11T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 18.825000000000003,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-11T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 18.837500000000002,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-19T13:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.966666666666665,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-19T14:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.983333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-25T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 18.566666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-25T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 18.433333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-31T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.38,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 6.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-31T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.31,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 6.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-31T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.240000000000002,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 6.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-31T11:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.17,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 6.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-03T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.75,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-03T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.75,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-03T08:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.75,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-03T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.75,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-03T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.75,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 5.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-10T16:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.533333333333335,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-10T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.566666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-16T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.955555555555556,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-16T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.96111111111111,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-20T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.38888888888889,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-20T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.327777777777776,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-29T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.086666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-29T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.073333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-29T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.06,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-29T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.046666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-04T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.866666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-04T07:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.833333333333332,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-26T16:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.416666666666664,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-26T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.433333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-29T23:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.333333333333332,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 20.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-04-30T00:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 23.366666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 20.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-01T09:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 154.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-05-23T22:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 823.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-05-24T19:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.166666666666668,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-24T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 24.133333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-07-25T09:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 230.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-08-18T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 28.416666666666664,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-08-18T18:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 28.433333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-24T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.8,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-03-24T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.849999999999998,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-04-29T16:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.85,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-04-29T17:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.9,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-05-07T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.433333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-05-07T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 22.416666666666664,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-06-08T20:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.5,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-06-08T21:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.5,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-06-28T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.933333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-06-28T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.966666666666665,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-07-12T21:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 39.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-08-03T01:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 125.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2019-08-30T09:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.755555555555553,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-08-30T10:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 25.77777777777778,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-03T00:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.466666666666665,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-09-03T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 26.433333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-08T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.686666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-08T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.673333333333336,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-08T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.66,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-10-08T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.64666666666667,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-01T00:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.733333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-11-01T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.766666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-20T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.766666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-20T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.783333333333335,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-20T03:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.8,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-20T04:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.816666666666666,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-20T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 19.833333333333336,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2019-12-29T03:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 32.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-01-06T01:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.913333333333334,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-01-06T02:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 20.876666666666665,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-15T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.666666666666668,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-02-15T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.633333333333333,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 4.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-07T05:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.622222222222224,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-03-07T06:00:00",
+    "feature": "time_gap_interpolation",
+    "original_value": null,
+    "cleaned_value": 21.544444444444444,
+    "issue_type": "interpolated_time_gap",
+    "gap_duration_hours": 3.0,
+    "interpolation_method": "linear"
+  },
+  {
+    "timestamp": "2020-05-04T12:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 154.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-05-25T23:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 823.0,
+    "interpolation_method": "none"
+  },
+  {
+    "timestamp": "2020-07-27T05:00:00",
+    "feature": "time_gap_flag",
+    "original_value": null,
+    "cleaned_value": null,
+    "issue_type": "flagged_large_gap",
+    "gap_duration_hours": 205.0,
+    "interpolation_method": "none"
+  }
+]

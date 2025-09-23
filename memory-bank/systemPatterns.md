@@ -53,6 +53,8 @@ This document describes the system architecture, key technical decisions, and de
     *   **Time Gap Cleaning System:** Per-sensor time gap detection and interpolation with linear interpolation for gaps ≤24 hours, large gap flagging for gaps >24 hours, smart handling of numeric vs non-numeric columns, and robust error handling for edge cases.
     *   **Error Handling & Robustness:** Comprehensive validation for timestamps, frequencies, and gap ranges with graceful degradation for problematic data. Type-safe operations and format string handling for DQL display.
     *   **Display Consolidation:** Multiple markdown display calls consolidated into single, well-formatted blocks to prevent fragmented output and ensure complete results visibility.
+    *   **Complete DQL Structure:** Simple, focused DQL management system with 3 essential functions (save_dql_entries, load_dql_entries, export_dql_summary) using JSON-based persistence, timestamp serialization, and error handling. Avoids over-engineering while providing complete audit trail capabilities.
+    *   **Content Restoration & Documentation:** Comprehensive thermal comfort definitions, assumptions, data dictionary, and standards compliance information integrated directly into notebooks. Provides complete context for thermal comfort calculations with ASHRAE 55-2023 standards and terminology.
 
 *   **Project Timeline Adherence:**
     *   **Original Timeline Structure:** All project documentation and implementation must adhere to the original 5-week timeline structure (Week 1-5) with specific deliverables and exit criteria for each week.
