@@ -290,13 +290,148 @@ def _validate_air_speed(air_speed: pd.Series) -> Dict[str, List[str]]:
     return issues
 
 
+def clean_time_gaps(df: pd.DataFrame,
+                   config: ThermalComfortConfig = None,
+                   time_column: str = 'timestamp',
+                   max_gap_hours: float = 24.0) -> tuple[pd.DataFrame, list]:
+    """
+    Clean time gaps in thermal comfort data according to Tier 1 Data Cleaning Playbook.
+    
+    This function implements the second bullet point:
+    "Time gaps: interpolate or flag; log every change"
+    
+    Args:
+        df: DataFrame with thermal data
+        config: Thermal comfort configuration
+        time_column: Name of the timestamp column
+        max_gap_hours: Maximum gap size to interpolate (hours)
+    
+    Returns:
+        Tuple of (cleaned_df, dql_entries) where dql_entries is Data Quality Log
+    """
+    if config is None:
+        config = ThermalComfortConfig()
+    
+    if time_column not in df.columns:
+        logger.warning(f"Time column '{time_column}' not found. Skipping time gap cleaning.")
+        return df.copy(), []
+    
+    cleaned_df = df.copy()
+    dql_entries = []  # Data Quality Log entries
+    
+    # Sort by timestamp to ensure proper gap detection
+    cleaned_df = cleaned_df.sort_values(time_column).reset_index(drop=True)
+    
+    # Calculate time differences
+    time_diffs = cleaned_df[time_column].diff()
+    time_diffs_clean = time_diffs.dropna()  # Remove NaN from first row
+    
+    if len(time_diffs_clean) == 0:
+        logger.info("No time differences found. Skipping time gap cleaning.")
+        return cleaned_df, dql_entries
+    
+    # Calculate expected frequency
+    expected_freq = time_diffs_clean.median()
+    gap_threshold = expected_freq * 2  # Gaps > 2x expected frequency
+    
+    # Find gaps larger than threshold
+    large_gaps = time_diffs_clean[time_diffs_clean > gap_threshold]
+    
+    if len(large_gaps) == 0:
+        logger.info("No time gaps found. Data is continuous.")
+        return cleaned_df, dql_entries
+    
+    # Process each gap
+    total_interpolated_records = 0
+    
+    for gap_idx in large_gaps.index:
+        gap_duration = large_gaps[gap_idx]
+        gap_hours = gap_duration.total_seconds() / 3600
+        
+        # Only interpolate gaps within max_gap_hours limit
+        if gap_hours <= max_gap_hours:
+            # Get timestamps before and after gap
+            before_timestamp = cleaned_df.loc[gap_idx - 1, time_column]
+            after_timestamp = cleaned_df.loc[gap_idx, time_column]
+            
+            # Create new timestamps for the gap
+            new_timestamps = pd.date_range(
+                start=before_timestamp + expected_freq,
+                end=after_timestamp - expected_freq,
+                freq=expected_freq
+            )
+            
+            # Create new records for interpolated timestamps
+            new_records = []
+            for new_ts in new_timestamps:
+                new_record = {time_column: new_ts}
+                
+                # Interpolate sensor values for new timestamp
+                for col in cleaned_df.columns:
+                    if col != time_column:
+                        # Use linear interpolation for sensor values
+                        before_value = cleaned_df.loc[gap_idx - 1, col]
+                        after_value = cleaned_df.loc[gap_idx, col]
+                        
+                        # Simple linear interpolation
+                        time_ratio = (new_ts - before_timestamp) / (after_timestamp - before_timestamp)
+                        interpolated_value = before_value + (after_value - before_value) * time_ratio
+                        new_record[col] = interpolated_value
+                
+                new_records.append(new_record)
+                
+                # Log interpolation in DQL
+                dql_entries.append({
+                    'timestamp': new_ts,
+                    'feature': 'time_gap_interpolation',
+                    'original_value': None,
+                    'cleaned_value': interpolated_value if 't_air_c' in new_record else None,
+                    'issue_type': 'interpolated_time_gap',
+                    'gap_duration_hours': gap_hours,
+                    'interpolation_method': 'linear'
+                })
+            
+            # Insert new records into DataFrame
+            if new_records:
+                new_df = pd.DataFrame(new_records)
+                # Insert at the correct position
+                cleaned_df = pd.concat([
+                    cleaned_df.iloc[:gap_idx],
+                    new_df,
+                    cleaned_df.iloc[gap_idx:]
+                ]).reset_index(drop=True)
+                
+                total_interpolated_records += len(new_records)
+                
+                logger.info(f"Interpolated {len(new_records)} records for {gap_hours:.1f}h gap at {before_timestamp}")
+        else:
+            # Flag large gaps that exceed max_gap_hours
+            dql_entries.append({
+                'timestamp': cleaned_df.loc[gap_idx, time_column],
+                'feature': 'time_gap_flag',
+                'original_value': None,
+                'cleaned_value': None,
+                'issue_type': 'flagged_large_gap',
+                'gap_duration_hours': gap_hours,
+                'interpolation_method': 'none'
+            })
+            
+            logger.warning(f"Flagged large gap of {gap_hours:.1f}h at {cleaned_df.loc[gap_idx, time_column]} (exceeds {max_gap_hours}h limit)")
+    
+    # Log summary
+    logger.info(f"Time gap cleaning: {total_interpolated_records} records interpolated, {len(dql_entries)} DQL entries created")
+    
+    return cleaned_df, dql_entries
+
+
 def clean_thermal_data(df: pd.DataFrame,
                       config: ThermalComfortConfig = None) -> tuple[pd.DataFrame, list]:
     """
-    Clean thermal comfort data according to Tier 1 Data Cleaning Playbook - RH Physics Bounds Only.
+    Clean thermal comfort data according to Tier 1 Data Cleaning Playbook.
     
-    This function implements ONLY the first bullet point:
-    "RH physics bounds: keep 0–100%; cap >100 → 100; fix/clip or interpolate <0; log every change"
+    This function implements the complete Tier 1 cleaning pipeline:
+    1. Time gaps: interpolate or flag; log every change
+    2. RH physics bounds: keep 0–100%; cap >100 → 100; fix/clip or interpolate <0; log every change
     
     Args:
         df: DataFrame with thermal data
@@ -308,10 +443,39 @@ def clean_thermal_data(df: pd.DataFrame,
     if config is None:
         config = ThermalComfortConfig()
     
+    # Step 1: Clean time gaps first
+    cleaned_df, time_gap_dql = clean_time_gaps(df, config)
+    
+    # Step 2: Clean RH physics bounds
+    rh_cleaned_df, rh_dql = _clean_rh_physics_bounds(cleaned_df, config)
+    
+    # Combine all DQL entries
+    all_dql_entries = time_gap_dql + rh_dql
+    
+    logger.info(f"Complete data cleaning: {len(df)} -> {len(rh_cleaned_df)} records, {len(all_dql_entries)} DQL entries")
+    
+    return rh_cleaned_df, all_dql_entries
+
+
+def _clean_rh_physics_bounds(df: pd.DataFrame,
+                           config: ThermalComfortConfig) -> tuple[pd.DataFrame, list]:
+    """
+    Clean RH physics bounds according to Tier 1 Data Cleaning Playbook.
+    
+    This function implements the first bullet point:
+    "RH physics bounds: keep 0–100%; cap >100 → 100; fix/clip or interpolate <0; log every change"
+    
+    Args:
+        df: DataFrame with thermal data
+        config: Thermal comfort configuration
+    
+    Returns:
+        Tuple of (cleaned_df, dql_entries) where dql_entries is Data Quality Log
+    """
     cleaned_df = df.copy()
     dql_entries = []  # Data Quality Log entries
     
-    # Tier 1, Bullet Point 1: RH Physics Bounds Cleaning ONLY
+    # RH Physics Bounds Cleaning
     if 'rh_pct' in cleaned_df.columns:
         # 1. Cap values > 100% to 100%
         high_rh_mask = cleaned_df['rh_pct'] > 100
@@ -328,7 +492,7 @@ def clean_thermal_data(df: pd.DataFrame,
                     'issue_type': 'capped_high_rh'
                 })
         
-        # 2. Handle negative values (clip to 0 for now, could be interpolated)
+        # 2. Handle negative values (clip to 0 for now, could be interpolated later)
         low_rh_mask = cleaned_df['rh_pct'] < 0
         if low_rh_mask.any():
             low_rh_indices = cleaned_df[low_rh_mask].index
@@ -346,8 +510,6 @@ def clean_thermal_data(df: pd.DataFrame,
         # Log RH cleaning summary
         rh_changes = len([entry for entry in dql_entries if entry['feature'] == 'rh_pct'])
         logger.info(f"RH physics bounds cleaning: {rh_changes} changes made")
-    
-    logger.info(f"RH physics bounds cleaning: {len(df)} -> {len(cleaned_df)} records")
     
     return cleaned_df, dql_entries
 
