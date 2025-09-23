@@ -540,91 +540,111 @@ def _(mo):
 
 
 @app.cell
-def _(
-    clean_thermal_data,
-    mo,
-    processed_data,
-    processed_sensor_data,
-    thermal_comfort_config,
-):
-    """Clean processed data using thermal comfort validation rules - per sensor and combined."""
+def _(clean_thermal_data, processed_sensor_data, thermal_comfort_config):
+    """Clean each sensor individually using thermal comfort validation rules."""
     # Clean each sensor individually (correct approach)
-    cleaned_sensor_data = {}
-    sensor_dql_entries = {}
-    for clean_sensor_id, clean_sensor_df in processed_sensor_data.items():
-        cleaned_df, dql_entries = clean_thermal_data(clean_sensor_df, thermal_comfort_config)
-        cleaned_sensor_data[clean_sensor_id] = cleaned_df
-        sensor_dql_entries[clean_sensor_id] = dql_entries
-
-    # Also clean combined data for comparison
-    cleaned_data, combined_dql_entries = clean_thermal_data(processed_data, thermal_comfort_config)
-
-    # Display cleaning results
-    mo.md("**Per-Sensor Data Cleaning Results:**")
-    total_original = 0
-    total_cleaned = 0
-
-    for clean_display_sensor_id, clean_display_sensor_df in processed_sensor_data.items():
-        original_count = len(clean_display_sensor_df)
-        cleaned_count = len(cleaned_sensor_data[clean_display_sensor_id])
-        removed_count = original_count - cleaned_count
-
-        total_original += original_count
-        total_cleaned += cleaned_count
-
-        mo.md(f"- **{clean_display_sensor_id}**: {original_count} → {cleaned_count} records ({removed_count} removed)")
-
-    mo.md(f"\n**Combined Data Cleaning Results:**")
-    mo.md(f"- Original records: {len(processed_data)}")
-    mo.md(f"- Cleaned records: {len(cleaned_data)}")
-    mo.md(f"- Records removed: {len(processed_data) - len(cleaned_data)}")
-
-    mo.md(f"\n**Total Per-Sensor Results:**")
-    mo.md(f"- Total original: {total_original}")
-    mo.md(f"- Total cleaned: {total_cleaned}")
-    mo.md(f"- Total removed: {total_original - total_cleaned}")
-
-    # Display Data Quality Log (DQL) entries
-    mo.md("\n**Data Quality Log (DQL) - Tier 1 Data Cleaning (Time Gaps + RH Physics Bounds):**")
-    total_dql_entries = 0
-    for dql_sensor_id, dql_entries in sensor_dql_entries.items():
-        if dql_entries:
-            mo.md(f"\n**{dql_sensor_id}:** {len(dql_entries)} changes made")
-            for entry in dql_entries[:3]:  # Show first 3 entries as examples
-                # Handle different types of DQL entries
-                if entry['issue_type'] in ['capped_high_rh', 'clipped_low_rh']:
-                    # RH physics bounds entries
-                    mo.md(f"- {entry['issue_type']}: {entry['original_value']:.2f}% → {entry['cleaned_value']:.2f}%")
-                elif entry['issue_type'] == 'interpolated_time_gap':
-                    # Time gap interpolation entries
-                    gap_hours = entry.get('gap_duration_hours', 'unknown')
-                    mo.md(f"- {entry['issue_type']}: {gap_hours:.1f}h gap interpolated")
-                elif entry['issue_type'] == 'flagged_large_gap':
-                    # Large gap flagging entries
-                    gap_hours = entry.get('gap_duration_hours', 'unknown')
-                    mo.md(f"- {entry['issue_type']}: {gap_hours:.1f}h gap flagged (exceeds limit)")
-                else:
-                    # Generic entries
-                    mo.md(f"- {entry['issue_type']}: {entry.get('original_value', 'N/A')} → {entry.get('cleaned_value', 'N/A')}")
-            if len(dql_entries) > 3:
-                mo.md(f"- ... and {len(dql_entries) - 3} more changes")
-            total_dql_entries += len(dql_entries)
-
-    if total_dql_entries == 0:
-        mo.md("✅ No data cleaning issues found - all data within acceptable ranges")
-    else:
-        mo.md(f"\n**Total DQL entries across all sensors:** {total_dql_entries}")
-
-    # Show sample of cleaned data
-    cleaned_data
-    return (cleaned_sensor_data,)
+    clean_per_sensor_cleaned_data = {}
+    clean_per_sensor_dql_entries = {}
+    for clean_per_sensor_sensor_id, clean_per_sensor_sensor_df in processed_sensor_data.items():
+        clean_per_sensor_cleaned_df, clean_per_sensor_dql_entries_sensor = clean_thermal_data(clean_per_sensor_sensor_df, thermal_comfort_config)
+        clean_per_sensor_cleaned_data[clean_per_sensor_sensor_id] = clean_per_sensor_cleaned_df
+        clean_per_sensor_dql_entries[clean_per_sensor_sensor_id] = clean_per_sensor_dql_entries_sensor
+    return clean_per_sensor_cleaned_data, clean_per_sensor_dql_entries
 
 
 @app.cell
-def _(cleaned_sensor_data):
-    # Visual checking of each dataset
+def _(clean_thermal_data, processed_data, thermal_comfort_config):
+    """Clean combined data for comparison."""
+    # Also clean combined data for comparison
+    clean_combined_cleaned_data, clean_combined_dql_entries = clean_thermal_data(processed_data, thermal_comfort_config)
+    return (clean_combined_cleaned_data,)
 
-    cleaned_sensor_data
+
+@app.cell
+def _(clean_per_sensor_cleaned_data, mo, processed_sensor_data):
+    """Display per-sensor data cleaning results."""
+    # Calculate totals
+    display_per_sensor_total_original = 0
+    display_per_sensor_total_cleaned = 0
+    display_per_sensor_results_text = "**Per-Sensor Data Cleaning Results:**\n\n"
+
+    for display_per_sensor_sensor_id, display_per_sensor_sensor_df in processed_sensor_data.items():
+        display_per_sensor_original_count = len(display_per_sensor_sensor_df)
+        display_per_sensor_cleaned_count = len(clean_per_sensor_cleaned_data[display_per_sensor_sensor_id])
+        display_per_sensor_removed_count = display_per_sensor_original_count - display_per_sensor_cleaned_count
+
+        display_per_sensor_total_original += display_per_sensor_original_count
+        display_per_sensor_total_cleaned += display_per_sensor_cleaned_count
+
+        display_per_sensor_results_text += f"- **{display_per_sensor_sensor_id}**: {display_per_sensor_original_count} → {display_per_sensor_cleaned_count} records ({display_per_sensor_removed_count} removed)\n"
+
+    # Add totals to the same markdown block
+    display_per_sensor_results_text += f"\n**Total Per-Sensor Results:**\n"
+    display_per_sensor_results_text += f"- Total original: {display_per_sensor_total_original}\n"
+    display_per_sensor_results_text += f"- Total cleaned: {display_per_sensor_total_cleaned}\n"
+    display_per_sensor_results_text += f"- Total removed: {display_per_sensor_total_original - display_per_sensor_total_cleaned}\n"
+
+    # Display as single markdown block
+    mo.md(display_per_sensor_results_text)
+    return
+
+
+@app.cell
+def _(clean_combined_cleaned_data, mo, processed_data):
+    """Display combined data cleaning results."""
+    # Build complete markdown text
+    display_combined_results_text = "**Combined Data Cleaning Results:**\n\n"
+    display_combined_results_text += f"- Original records: {len(processed_data)}\n"
+    display_combined_results_text += f"- Cleaned records: {len(clean_combined_cleaned_data)}\n"
+    display_combined_results_text += f"- Records removed: {len(processed_data) - len(clean_combined_cleaned_data)}\n"
+
+    # Display as single markdown block
+    mo.md(display_combined_results_text)
+    return
+
+
+@app.cell
+def _(clean_per_sensor_dql_entries, mo):
+    """Display Data Quality Log (DQL) entries for all sensors."""
+    # Build complete markdown text
+    display_dql_results_text = "**Data Quality Log (DQL) - Tier 1 Data Cleaning (Time Gaps + RH Physics Bounds):**\n\n"
+    display_dql_total_entries = 0
+
+    for display_dql_sensor_id, display_dql_entries in clean_per_sensor_dql_entries.items():
+        if display_dql_entries:
+            display_dql_results_text += f"**{display_dql_sensor_id}:** {len(display_dql_entries)} changes made\n\n"
+
+            for display_dql_entry in display_dql_entries[:3]:  # Show first 3 entries as examples
+                # Handle different types of DQL entries
+                if display_dql_entry['issue_type'] in ['capped_high_rh', 'clipped_low_rh']:
+                    # RH physics bounds entries
+                    display_dql_results_text += f"- {display_dql_entry['issue_type']}: {display_dql_entry['original_value']:.2f}% → {display_dql_entry['cleaned_value']:.2f}%\n"
+                elif display_dql_entry['issue_type'] == 'interpolated_time_gap':
+                    # Time gap interpolation entries
+                    display_dql_gap_hours = display_dql_entry.get('gap_duration_hours', 'unknown')
+                    display_dql_results_text += f"- {display_dql_entry['issue_type']}: {display_dql_gap_hours:.1f}h gap interpolated\n"
+                elif display_dql_entry['issue_type'] == 'flagged_large_gap':
+                    # Large gap flagging entries
+                    display_dql_gap_hours = display_dql_entry.get('gap_duration_hours', 'unknown')
+                    display_dql_results_text += f"- {display_dql_entry['issue_type']}: {display_dql_gap_hours:.1f}h gap flagged (exceeds limit)\n"
+                else:
+                    # Generic entries
+                    display_dql_results_text += f"- {display_dql_entry['issue_type']}: {display_dql_entry.get('original_value', 'N/A')} → {display_dql_entry.get('cleaned_value', 'N/A')}\n"
+
+            if len(display_dql_entries) > 3:
+                display_dql_results_text += f"- ... and {len(display_dql_entries) - 3} more changes\n"
+
+            display_dql_total_entries += len(display_dql_entries)
+            display_dql_results_text += "\n"  # Add spacing between sensors
+
+    # Add summary
+    if display_dql_total_entries == 0:
+        display_dql_results_text += "✅ No data cleaning issues found - all data within acceptable ranges\n"
+    else:
+        display_dql_results_text += f"**Total DQL entries across all sensors:** {display_dql_total_entries}\n"
+
+    # Display as single markdown block
+    mo.md(display_dql_results_text)
     return
 
 
