@@ -6,6 +6,7 @@ This document describes the system architecture, key technical decisions, and de
     *   **File Ingestion:** Files are uploaded to AWS S3, which triggers an asynchronous process via SQS and AWS Lambda to pin the file to IPFS. The resulting Content Identifier (CID) is stored in the database, creating a traceable, decentralized reference to the file.
     *   **IoT Data Ingestion:** For the MVP, the system uses a static dataset. The production architecture is designed to trigger a project-specific ETL process to pull historical data from a designated Digital Twin provider upon project creation.
     *   **Per-Sensor Processing Architecture:** Critical architectural decision to process each sensor's data independently rather than concatenating all sensors. This eliminates artificial gap detection issues and ensures accurate data quality metrics. Each sensor is treated as a separate space for thermal comfort analysis.
+    *   **Research-Driven Development:** Implementation follows a research-first approach with comprehensive literature review, technical tutorials, Python library exploration, and standards compliance study before coding begins. This ensures proper understanding of thermal comfort standards (ASHRAE 55-2023, ISO 7730) and algorithm implementation strategies.
 
 *   **Data Storage Architecture:**
     *   **Hybrid Storage Model:** The system uses a combination of centralized and decentralized storage to manage different types of data.
@@ -38,3 +39,5 @@ This document describes the system architecture, key technical decisions, and de
     *   **Variable Naming Convention:** Unique cell-specific variable naming to prevent Marimo redefinition conflicts. Format: `{cell_purpose}_{variable_type}` (e.g., `validate_sensor_id`, `preprocess_sensor_df`).
     *   **Reactive Programming Compliance:** Each variable defined in exactly one cell, with clear dependencies between cells.
     *   **Per-Sensor Processing:** All data processing functions designed to handle individual sensors independently while maintaining backward compatibility with combined datasets.
+    *   **Research Integration:** Notebooks incorporate research findings and standards compliance directly into the implementation, with clear documentation of thermal comfort assumptions, ASHRAE 55-2023 standards, and algorithm choices.
+    *   **Data Quality Focus:** Comprehensive data validation, coverage analysis, and quality assessment with detailed logging and traceability for all cleaning operations.

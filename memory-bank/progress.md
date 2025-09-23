@@ -21,7 +21,8 @@ This document tracks the project's progress, detailing what is working, what is 
     *   **Data Science Relevance Checklist Documented:** A checklist of data science relevant sections has been created.
     *   **Strategic Questions Merged into Q&A Checklist:** Strategic questions for stakeholder alignment have been merged.
     *   **Soil Analysis Feasibility Study:** Created a comprehensive feasibility document and kick-off meeting materials.
-    *   **Thermal Comfort Module (Phase 1 Complete):** Complete thermal comfort simulation module implemented with PMV/PPD calculations, data validation, visualization, and proper Cookiecutter naming conventions.
+    *   **Research & Literature Review Phase (Week 1) Complete:** Comprehensive research on thermal comfort standards (ASHRAE 55-2023, ISO 7730), technical tutorials via YouTube videos, Python library exploration for PMV/PPD calculations, and algorithm research. Technical approach and implementation strategy defined.
+    *   **Thermal Comfort Module (Phase 1 Complete):** Complete thermal comfort simulation module implemented with data validation, visualization, and proper Cookiecutter naming conventions. PMV/PPD calculations pending implementation.
     *   **Package Dependencies Resolved:** Successfully resolved Python version constraints, package installation issues, and missing imports. Thermal comfort module now fully functional and ready for testing.
     *   **Marimo Notebook Testing Ready:** Fixed variable redefinition errors and implemented consistent function naming patterns. Data validation notebook ready for end-to-end testing in Marimo server.
     *   **Data Standardization Implemented:** Column standardization function created to handle inconsistent CSV column names across all sensor files. Data processing pipeline enhanced to use correct temperature source (avg_value) and preserve all valuable sensor data.
@@ -33,10 +34,10 @@ This document tracks the project's progress, detailing what is working, what is 
     *   **Combined Data Validation Removed:** Eliminated misleading combined data validation that showed 100% missing percentage. Clean per-sensor architecture with accurate data quality metrics.
     *   **Gap Detection Enhanced:** Fixed gap detection logic to properly handle first/last timestamps, removing NaN issues and ensuring accurate time series analysis.
     *   **Data Quality Summary Consolidation Complete:** Successfully consolidated Sections 4 & 5 into comprehensive Section 4: Data Quality Summary. Eliminated all redundancy and created unified quality assessment with quality scoring, detailed metrics, and actionable recommendations.
-    *   **Marimo Variable Conflicts Resolved:** Fixed all variable redefinition conflicts using unique cell-specific naming convention. Notebook now fully functional without Marimo errors and ready for end-to-end testing.
+    *   **Data Cleaning Phase In Progress:** Basic outlier removal implemented (temperature, humidity bounds). Missing value handling strategies, data quality logging, and cleaned data export pending completion.
 
 *   **What's Left to Build (from a Data Science perspective):**
-    *   **Thermal Comfort Feature (Phase 2 - In Progress):** Data validation notebook is now fully functional with per-sensor processing, accurate data coverage calculations, and comprehensive Data Quality Summary section. **Next: Feature Engineering phase** to add thermal comfort parameters (clothing, metabolic rate, air speed, MRT) to the data pipeline. Then proceed with PMV/PPD calculation testing, scaling to multiple spaces, and preparing for backend integration. Phase 1 (Foundation & Architecture) is complete.
+    *   **Thermal Comfort Feature (Phase 2 - In Progress):** Research & Literature Review Phase (Week 1) and Data Foundation Phase (Week 1-2) complete. Currently in Data Cleaning Phase (Week 3) with basic outlier removal implemented. **Next: Complete missing value handling strategies, data quality logging, and cleaned data export.** Then proceed to Feature Engineering phase to add thermal comfort parameters (clothing, metabolic rate, air speed, MRT) to the data pipeline. Finally implement PMV/PPD calculations, scale to multiple spaces, and prepare for backend integration. Overall progress: 35% complete.
     *   **Real-time IoT Pipeline (On Hold):** This remains de-prioritized pending the completion of the Thermal Comfort MVP.
     *   **Public Data API Integration:** This will follow the implementation of the IoT pipeline.
     *   **Phase 2: Classical ML Model (Blocked):** This is blocked pending the acquisition of a real-world dataset from the new real-time pipeline.
@@ -50,8 +51,9 @@ This document tracks the project's progress, detailing what is working, what is 
 *   **Current Status:**
     *   The project is in the **Beta testing phase**.
     *   The **Data Science Plan** is now focused on the **Thermal Comfort (PMV-PPD) feature**.
-    *   **Phase 1 Complete:** Foundation & Architecture with proper Cookiecutter naming conventions implemented.
-    *   **Phase 2 In Progress:** Core Algorithm Implementation with per-sensor processing architecture complete, data coverage calculation bugs fixed, and comprehensive Data Quality Summary section implemented. **Next: Feature Engineering phase** for thermal comfort parameter integration before proceeding to PMV/PPD calculation testing.
+    *   **Research & Literature Review Phase (Week 1) Complete:** Comprehensive research on thermal comfort standards, technical tutorials, Python library exploration, and algorithm research completed.
+    *   **Data Foundation Phase (Week 1-2) Complete:** Foundation & Architecture with proper Cookiecutter naming conventions, per-sensor processing architecture, data coverage calculation bugs fixed, and comprehensive Data Quality Summary section implemented.
+    *   **Data Cleaning Phase (Week 3) In Progress:** Basic outlier removal implemented. Missing value handling strategies, data quality logging, and cleaned data export pending completion. **Next: Complete data cleaning phase** before proceeding to Feature Engineering and PMV/PPD calculation testing. Overall progress: 35% complete.
 
 *   **Known Issues & Limitations:**
     *   **Package Dependencies (RESOLVED):** Successfully installed missing packages (loguru, plotly) and resolved import issues. Package installation and dependency management now working correctly.

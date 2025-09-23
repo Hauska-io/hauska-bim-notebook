@@ -9,6 +9,7 @@ dependencies:
   - tqdm
   - ipython
   - jupyterlab
+  - marimo>=0.16.0
   - matplotlib
   - notebook
   - numpy
