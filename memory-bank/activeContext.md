@@ -109,7 +109,26 @@ This document tracks the current state of work. It serves as a snapshot of ongoi
         *   Section 6: Export Cleaned Data
         *   Section 7: Summary and Next Steps
 
-*   **Current Status: Week 1 — Data Preconditions & Prototype Skeleton (IN PROGRESS) - 60% Complete**
+*   **Recent Accomplishments: Tier 1 Data Cleaning Playbook Implementation (COMPLETED)**
+    1.  **✅ RH Physics Bounds Cleaning (Tier 1, Bullet Point 1) - COMPLETED:**
+        *   Implemented RH physics bounds cleaning according to Tier 1 Data Cleaning Playbook.
+        *   Cap values >100% to 100% with full DQL (Data Quality Log) tracking.
+        *   Clip values <0% to 0% with complete change logging.
+        *   Preserve all data records (no removal) - fix invalid values instead.
+        *   Comprehensive DQL structure with timestamp, feature, original/cleaned values, and issue type.
+        *   Refactored `clean_thermal_data()` function to focus ONLY on RH physics bounds (removed mixed temperature/air speed logic).
+    2.  **✅ Data Quality Log (DQL) Structure Implemented:**
+        *   Complete DQL entry structure: timestamp, feature, original_value, cleaned_value, issue_type.
+        *   Issue types: 'capped_high_rh' and 'clipped_low_rh' for full traceability.
+        *   Function returns tuple: (cleaned_df, dql_entries) for comprehensive audit trail.
+        *   Logging integration with loguru for production-ready data quality tracking.
+    3.  **✅ Marimo Integration Enhanced:**
+        *   Updated notebook to handle new function signature with DQL entries.
+        *   Added DQL display showing changes made per sensor with examples.
+        *   Comprehensive before/after comparison for RH cleaning results.
+        *   Fixed all Marimo variable redefinition conflicts with unique naming convention.
+
+*   **Current Status: Week 1 — Data Preconditions & Prototype Skeleton (IN PROGRESS) - 70% Complete**
     1.  **✅ Research & Literature Review (Week 1) - COMPLETED:**
         *   Literature review on thermal comfort standards (ASHRAE 55-2023, ISO 7730)
         *   Technical research via YouTube videos and tutorials on PMV/PPD calculations
@@ -124,28 +143,41 @@ This document tracks the current state of work. It serves as a snapshot of ongoi
         *   ✅ Data coverage calculation bugs fixed - accurate consecutive days and missing percentage
         *   ✅ Combined data validation removed - clean per-sensor architecture
         *   ✅ Comprehensive Data Quality Summary section implemented
-    3.  **🔄 Marimo Skeleton (Week 1) - IN PROGRESS:**
+    3.  **🔄 Data Cleaning (Week 1) - IN PROGRESS:**
+        *   ✅ RH physics bounds cleaning (Tier 1, Bullet Point 1) - COMPLETED
+        *   🔄 Time gaps cleaning (Tier 1, Bullet Point 2) - NEXT
+        *   🔄 Temperature bounds cleaning (Tier 1, Bullet Point 3) - PENDING
+        *   🔄 Air speed bounds cleaning (Tier 1, Bullet Point 4) - PENDING
+        *   🔄 Complete DQL structure (Tier 1, Bullet Point 5) - PENDING
+    4.  **🔄 Marimo Skeleton (Week 1) - IN PROGRESS:**
         *   ✅ Data loading & validation complete
         *   ❌ PMV/PPD calculations for 1–2 spaces - PENDING implementation
         *   ❌ Basic plots - PENDING PMV/PPD calculations
         *   🔄 Initial CSV schema draft - IN PROGRESS
 
 *   **Immediate Next Steps: Complete Week 1 Exit Criteria**
-    1.  **🔧 PMV/PPD Calculations (Current Priority - Week 1 Exit Criteria):**
+    1.  **🔧 Data Cleaning Completion (Current Priority - Week 1):**
+        *   Implement time gaps cleaning (Tier 1, Bullet Point 2): interpolate or flag; log every change
+        *   Implement temperature bounds cleaning (Tier 1, Bullet Point 3): keep reasonable range; log every change
+        *   Implement air speed bounds cleaning (Tier 1, Bullet Point 4): keep ≥0; log every change
+        *   Complete DQL structure with storage, persistence, and management functions
+    2.  **🔧 PMV/PPD Calculations (Week 1 Exit Criteria):**
         *   Implement ASHRAE 55-2023 PMV/PPD calculation algorithms for 1-2 spaces
         *   Add thermal comfort parameters to data pipeline (clothing, metabolic rate, air speed, MRT)
         *   Create basic plots showing PMV/PPD results
         *   Complete initial CSV schema draft with PMV/PPD fields
-    2.  **📊 Week 1 Exit Criteria Completion:**
+    3.  **📊 Week 1 Exit Criteria Completion:**
         *   ✅ Data preconditions met (COMPLETED)
+        *   ✅ RH physics bounds cleaning (COMPLETED)
+        *   🔄 Complete data cleaning (IN PROGRESS)
         *   ❌ First PMV/PPD values computed (PENDING)
         *   🔄 Initial CSV schema draft (IN PROGRESS)
-    3.  **📈 Week 2 Preparation (Next Priority):**
+    4.  **📈 Week 2 Preparation (Next Priority):**
         *   Scale to ≥3 spaces with comprehensive validation
         *   Add rollups: % time in comfort band, rankings; tag data-quality flags
         *   Finalize CSV/API schema skeleton (IDs, timestamps, metrics, flags, run_id)
         *   Prepare Demo v0 for stakeholders
-    4.  **📋 Week 3-5 Roadmap:**
+    5.  **📋 Week 3-5 Roadmap:**
         *   Week 3: Handoff prep & backlog with Jeremiah
         *   Week 4: Backend & Revit integration
         *   Week 5: Integration test, QA, and sign-off

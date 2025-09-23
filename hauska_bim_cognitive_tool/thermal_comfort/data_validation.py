@@ -291,48 +291,65 @@ def _validate_air_speed(air_speed: pd.Series) -> Dict[str, List[str]]:
 
 
 def clean_thermal_data(df: pd.DataFrame,
-                      config: ThermalComfortConfig = None) -> pd.DataFrame:
+                      config: ThermalComfortConfig = None) -> tuple[pd.DataFrame, list]:
     """
-    Clean thermal comfort data by removing outliers and handling missing values.
+    Clean thermal comfort data according to Tier 1 Data Cleaning Playbook - RH Physics Bounds Only.
+    
+    This function implements ONLY the first bullet point:
+    "RH physics bounds: keep 0–100%; cap >100 → 100; fix/clip or interpolate <0; log every change"
     
     Args:
         df: DataFrame with thermal data
         config: Thermal comfort configuration
     
     Returns:
-        Cleaned DataFrame
+        Tuple of (cleaned_df, dql_entries) where dql_entries is Data Quality Log
     """
     if config is None:
         config = ThermalComfortConfig()
     
     cleaned_df = df.copy()
+    dql_entries = []  # Data Quality Log entries
     
-    # Remove obvious outliers
-    if 't_air_c' in cleaned_df.columns:
-        # Remove temperatures outside reasonable range
-        temp_mask = (cleaned_df['t_air_c'] >= -30) & (cleaned_df['t_air_c'] <= 50)
-        cleaned_df = cleaned_df[temp_mask]
-    
+    # Tier 1, Bullet Point 1: RH Physics Bounds Cleaning ONLY
     if 'rh_pct' in cleaned_df.columns:
-        # Remove invalid RH values
-        rh_mask = (cleaned_df['rh_pct'] >= 0) & (cleaned_df['rh_pct'] <= 100)
-        cleaned_df = cleaned_df[rh_mask]
+        # 1. Cap values > 100% to 100%
+        high_rh_mask = cleaned_df['rh_pct'] > 100
+        if high_rh_mask.any():
+            high_rh_indices = cleaned_df[high_rh_mask].index
+            for idx in high_rh_indices:
+                original_value = cleaned_df.loc[idx, 'rh_pct']
+                cleaned_df.loc[idx, 'rh_pct'] = 100.0
+                dql_entries.append({
+                    'timestamp': cleaned_df.loc[idx, 'timestamp'] if 'timestamp' in cleaned_df.columns else None,
+                    'feature': 'rh_pct',
+                    'original_value': original_value,
+                    'cleaned_value': 100.0,
+                    'issue_type': 'capped_high_rh'
+                })
+        
+        # 2. Handle negative values (clip to 0 for now, could be interpolated)
+        low_rh_mask = cleaned_df['rh_pct'] < 0
+        if low_rh_mask.any():
+            low_rh_indices = cleaned_df[low_rh_mask].index
+            for idx in low_rh_indices:
+                original_value = cleaned_df.loc[idx, 'rh_pct']
+                cleaned_df.loc[idx, 'rh_pct'] = 0.0
+                dql_entries.append({
+                    'timestamp': cleaned_df.loc[idx, 'timestamp'] if 'timestamp' in cleaned_df.columns else None,
+                    'feature': 'rh_pct',
+                    'original_value': original_value,
+                    'cleaned_value': 0.0,
+                    'issue_type': 'clipped_low_rh'
+                })
+        
+        # Log RH cleaning summary
+        rh_changes = len([entry for entry in dql_entries if entry['feature'] == 'rh_pct'])
+        logger.info(f"RH physics bounds cleaning: {rh_changes} changes made")
     
-    if 'air_speed_ms' in cleaned_df.columns:
-        # Remove negative air speeds
-        air_speed_mask = cleaned_df['air_speed_ms'] >= 0
-        cleaned_df = cleaned_df[air_speed_mask]
+    logger.info(f"RH physics bounds cleaning: {len(df)} -> {len(cleaned_df)} records")
     
-    # Fill missing optional parameters with defaults
-    if 'air_speed_ms' not in cleaned_df.columns:
-        cleaned_df['air_speed_ms'] = config.air_speed
-    
-    if 'mrt_c' not in cleaned_df.columns:
-        cleaned_df['mrt_c'] = cleaned_df['t_air_c']  # Assume MRT = air temp
-    
-    logger.info(f"Data cleaning: {len(df)} -> {len(cleaned_df)} records")
-    
-    return cleaned_df
+    return cleaned_df, dql_entries
 
 
 def validate_sensor_space_mapping(mapping_df: pd.DataFrame) -> Dict[str, any]:

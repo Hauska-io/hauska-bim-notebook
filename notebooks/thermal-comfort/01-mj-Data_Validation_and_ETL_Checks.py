@@ -550,11 +550,14 @@ def _(
     """Clean processed data using thermal comfort validation rules - per sensor and combined."""
     # Clean each sensor individually (correct approach)
     cleaned_sensor_data = {}
+    sensor_dql_entries = {}
     for clean_sensor_id, clean_sensor_df in processed_sensor_data.items():
-        cleaned_sensor_data[clean_sensor_id] = clean_thermal_data(clean_sensor_df, thermal_comfort_config)
+        cleaned_df, dql_entries = clean_thermal_data(clean_sensor_df, thermal_comfort_config)
+        cleaned_sensor_data[clean_sensor_id] = cleaned_df
+        sensor_dql_entries[clean_sensor_id] = dql_entries
 
     # Also clean combined data for comparison
-    cleaned_data = clean_thermal_data(processed_data, thermal_comfort_config)
+    cleaned_data, combined_dql_entries = clean_thermal_data(processed_data, thermal_comfort_config)
 
     # Display cleaning results
     mo.md("**Per-Sensor Data Cleaning Results:**")
@@ -581,9 +584,34 @@ def _(
     mo.md(f"- Total cleaned: {total_cleaned}")
     mo.md(f"- Total removed: {total_original - total_cleaned}")
 
+    # Display Data Quality Log (DQL) entries
+    mo.md("\n**Data Quality Log (DQL) - Tier 1 RH Physics Bounds Cleaning:**")
+    total_dql_entries = 0
+    for dql_sensor_id, dql_entries in sensor_dql_entries.items():
+        if dql_entries:
+            mo.md(f"\n**{dql_sensor_id}:** {len(dql_entries)} changes made")
+            for entry in dql_entries[:3]:  # Show first 3 entries as examples
+                mo.md(f"- {entry['issue_type']}: {entry['original_value']:.2f}% → {entry['cleaned_value']:.2f}%")
+            if len(dql_entries) > 3:
+                mo.md(f"- ... and {len(dql_entries) - 3} more changes")
+            total_dql_entries += len(dql_entries)
+
+    if total_dql_entries == 0:
+        mo.md("✅ No RH physics bounds issues found - all values within 0-100% range")
+    else:
+        mo.md(f"\n**Total DQL entries across all sensors:** {total_dql_entries}")
+
     # Show sample of cleaned data
-    cleaned_data.head()
+    cleaned_data
     return (cleaned_sensor_data,)
+
+
+@app.cell
+def _(cleaned_sensor_data):
+    # Visual checking of each dataset
+
+    cleaned_sensor_data
+    return
 
 
 @app.cell

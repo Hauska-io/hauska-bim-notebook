@@ -7,6 +7,7 @@ This document describes the system architecture, key technical decisions, and de
     *   **IoT Data Ingestion:** For the MVP, the system uses a static dataset. The production architecture is designed to trigger a project-specific ETL process to pull historical data from a designated Digital Twin provider upon project creation.
     *   **Per-Sensor Processing Architecture:** Critical architectural decision to process each sensor's data independently rather than concatenating all sensors. This eliminates artificial gap detection issues and ensures accurate data quality metrics. Each sensor is treated as a separate space for thermal comfort analysis.
     *   **Research-Driven Development:** Implementation follows a research-first approach with comprehensive literature review, technical tutorials, Python library exploration, and standards compliance study before coding begins. This ensures proper understanding of thermal comfort standards (ASHRAE 55-2023, ISO 7730) and algorithm implementation strategies.
+    *   **Tier 1 Data Cleaning Playbook:** Systematic approach to data cleaning following a structured playbook with specific bullet points: RH physics bounds, time gaps, temperature bounds, air speed bounds, and complete DQL structure. Each bullet point implemented as separate, focused functions with comprehensive Data Quality Log (DQL) tracking.
 
 *   **Data Storage Architecture:**
     *   **Hybrid Storage Model:** The system uses a combination of centralized and decentralized storage to manage different types of data.
@@ -41,6 +42,13 @@ This document describes the system architecture, key technical decisions, and de
     *   **Per-Sensor Processing:** All data processing functions designed to handle individual sensors independently while maintaining backward compatibility with combined datasets.
     *   **Research Integration:** Notebooks incorporate research findings and standards compliance directly into the implementation, with clear documentation of thermal comfort assumptions, ASHRAE 55-2023 standards, and algorithm choices.
     *   **Data Quality Focus:** Comprehensive data validation, coverage analysis, and quality assessment with detailed logging and traceability for all cleaning operations.
+
+*   **Data Cleaning & Quality Management:**
+    *   **Tier 1 Data Cleaning Playbook:** Structured approach to data cleaning with specific bullet points implemented as separate, focused functions. Each cleaning operation includes comprehensive Data Quality Log (DQL) tracking for full audit trails.
+    *   **Data Quality Log (DQL) Structure:** Complete DQL entry structure with timestamp, feature, original_value, cleaned_value, and issue_type. Provides full traceability for all data cleaning operations.
+    *   **Function Signature Standardization:** All cleaning functions return tuple: (cleaned_df, dql_entries) for consistent data quality tracking across the pipeline.
+    *   **Issue Type Classification:** Standardized issue types (e.g., 'capped_high_rh', 'clipped_low_rh') for consistent categorization and reporting of data quality issues.
+    *   **Logging Integration:** Production-ready logging with loguru for comprehensive data quality tracking and monitoring.
 
 *   **Project Timeline Adherence:**
     *   **Original Timeline Structure:** All project documentation and implementation must adhere to the original 5-week timeline structure (Week 1-5) with specific deliverables and exit criteria for each week.

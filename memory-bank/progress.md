@@ -34,10 +34,11 @@ This document tracks the project's progress, detailing what is working, what is 
     *   **Combined Data Validation Removed:** Eliminated misleading combined data validation that showed 100% missing percentage. Clean per-sensor architecture with accurate data quality metrics.
     *   **Gap Detection Enhanced:** Fixed gap detection logic to properly handle first/last timestamps, removing NaN issues and ensuring accurate time series analysis.
     *   **Data Quality Summary Consolidation Complete:** Successfully consolidated Sections 4 & 5 into comprehensive Section 4: Data Quality Summary. Eliminated all redundancy and created unified quality assessment with quality scoring, detailed metrics, and actionable recommendations.
-    *   **Data Cleaning Phase In Progress:** Basic outlier removal implemented (temperature, humidity bounds). Missing value handling strategies, data quality logging, and cleaned data export pending completion.
+    *   **Tier 1 Data Cleaning Playbook Implementation Started:** RH physics bounds cleaning (first bullet point) fully implemented with comprehensive DQL (Data Quality Log) structure. Cap >100% to 100%, clip <0% to 0%, log every change with full traceability. Function refactored to focus only on RH cleaning, removing mixed temperature/air speed logic.
 
 *   **What's Left to Build (from a Data Science perspective):**
-    *   **Thermal Comfort Feature (Week 1 - In Progress):** Research & Literature Review and Data Preconditions complete. Currently in Week 1 — Data Preconditions & Prototype Skeleton with data loading & validation complete. **Next: Implement PMV/PPD calculations for 1-2 spaces and create basic plots to meet Week 1 exit criteria.** Then proceed to Week 2 (E2E Marimo Prototype), Week 3 (Handoff Prep), Week 4 (Backend Integration), and Week 5 (Integration Test & Sign-off). Overall progress: 60% of Week 1 complete.
+    *   **Thermal Comfort Feature (Week 1 - In Progress):** Research & Literature Review and Data Preconditions complete. Currently in Week 1 — Data Preconditions & Prototype Skeleton with data loading & validation complete. **RH physics bounds cleaning (Tier 1, Bullet Point 1) complete. Next: Implement remaining Tier 1 data cleaning bullet points (time gaps, temperature bounds, air speed bounds, complete DQL structure), then implement PMV/PPD calculations for 1-2 spaces and create basic plots to meet Week 1 exit criteria.** Then proceed to Week 2 (E2E Marimo Prototype), Week 3 (Handoff Prep), Week 4 (Backend Integration), and Week 5 (Integration Test & Sign-off). Overall progress: 70% of Week 1 complete.
+    *   **Tier 1 Data Cleaning Playbook Completion (Week 1 - In Progress):** RH physics bounds cleaning complete. **Next: Implement time gaps cleaning (interpolate or flag; log every change), temperature bounds cleaning (keep reasonable range; log every change), air speed bounds cleaning (keep ≥0; log every change), and complete DQL structure with storage, persistence, and management functions.**
     *   **Real-time IoT Pipeline (On Hold):** This remains de-prioritized pending the completion of the Thermal Comfort MVP.
     *   **Public Data API Integration:** This will follow the implementation of the IoT pipeline.
     *   **Phase 2: Classical ML Model (Blocked):** This is blocked pending the acquisition of a real-world dataset from the new real-time pipeline.
@@ -51,8 +52,8 @@ This document tracks the project's progress, detailing what is working, what is 
 *   **Current Status:**
     *   The project is in the **Beta testing phase**.
     *   The **Data Science Plan** is now focused on the **Thermal Comfort (PMV-PPD) feature**.
-    *   **Week 1 — Data Preconditions & Prototype Skeleton (IN PROGRESS):** Research & Literature Review and Data Preconditions complete. Data loading & validation complete. **Next: Implement PMV/PPD calculations for 1-2 spaces and create basic plots to meet Week 1 exit criteria.** Overall progress: 60% of Week 1 complete.
-    *   **Week 2-5 (PENDING):** All subsequent weeks are pending completion of Week 1's PMV/PPD calculations and exit criteria.
+    *   **Week 1 — Data Preconditions & Prototype Skeleton (IN PROGRESS):** Research & Literature Review and Data Preconditions complete. Data loading & validation complete. **RH physics bounds cleaning (Tier 1, Bullet Point 1) complete. Next: Complete remaining Tier 1 data cleaning bullet points, then implement PMV/PPD calculations for 1-2 spaces and create basic plots to meet Week 1 exit criteria.** Overall progress: 70% of Week 1 complete.
+    *   **Week 2-5 (PENDING):** All subsequent weeks are pending completion of Week 1's data cleaning and PMV/PPD calculations and exit criteria.
 
 *   **Known Issues & Limitations:**
     *   **Package Dependencies (RESOLVED):** Successfully installed missing packages (loguru, plotly) and resolved import issues. Package installation and dependency management now working correctly.
