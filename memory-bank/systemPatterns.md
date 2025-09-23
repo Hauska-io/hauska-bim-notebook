@@ -41,3 +41,9 @@ This document describes the system architecture, key technical decisions, and de
     *   **Per-Sensor Processing:** All data processing functions designed to handle individual sensors independently while maintaining backward compatibility with combined datasets.
     *   **Research Integration:** Notebooks incorporate research findings and standards compliance directly into the implementation, with clear documentation of thermal comfort assumptions, ASHRAE 55-2023 standards, and algorithm choices.
     *   **Data Quality Focus:** Comprehensive data validation, coverage analysis, and quality assessment with detailed logging and traceability for all cleaning operations.
+
+*   **Project Timeline Adherence:**
+    *   **Original Timeline Structure:** All project documentation and implementation must adhere to the original 5-week timeline structure (Week 1-5) with specific deliverables and exit criteria for each week.
+    *   **Exit Criteria Compliance:** Each week's exit criteria must be fully met before proceeding to the next week. No custom phases or timeline modifications without stakeholder approval.
+    *   **Documentation Consistency:** Memory bank files, DoR/DoD documents, and implementation status must all reflect the same timeline structure and progress assessment.
+    *   **Progress Tracking:** Progress percentages and status indicators must accurately reflect position within the original timeline structure, not custom phases or alternative progress metrics.

@@ -37,7 +37,7 @@ This document tracks the project's progress, detailing what is working, what is 
     *   **Data Cleaning Phase In Progress:** Basic outlier removal implemented (temperature, humidity bounds). Missing value handling strategies, data quality logging, and cleaned data export pending completion.
 
 *   **What's Left to Build (from a Data Science perspective):**
-    *   **Thermal Comfort Feature (Phase 2 - In Progress):** Research & Literature Review Phase (Week 1) and Data Foundation Phase (Week 1-2) complete. Currently in Data Cleaning Phase (Week 3) with basic outlier removal implemented. **Next: Complete missing value handling strategies, data quality logging, and cleaned data export.** Then proceed to Feature Engineering phase to add thermal comfort parameters (clothing, metabolic rate, air speed, MRT) to the data pipeline. Finally implement PMV/PPD calculations, scale to multiple spaces, and prepare for backend integration. Overall progress: 35% complete.
+    *   **Thermal Comfort Feature (Week 1 - In Progress):** Research & Literature Review and Data Preconditions complete. Currently in Week 1 — Data Preconditions & Prototype Skeleton with data loading & validation complete. **Next: Implement PMV/PPD calculations for 1-2 spaces and create basic plots to meet Week 1 exit criteria.** Then proceed to Week 2 (E2E Marimo Prototype), Week 3 (Handoff Prep), Week 4 (Backend Integration), and Week 5 (Integration Test & Sign-off). Overall progress: 60% of Week 1 complete.
     *   **Real-time IoT Pipeline (On Hold):** This remains de-prioritized pending the completion of the Thermal Comfort MVP.
     *   **Public Data API Integration:** This will follow the implementation of the IoT pipeline.
     *   **Phase 2: Classical ML Model (Blocked):** This is blocked pending the acquisition of a real-world dataset from the new real-time pipeline.
@@ -51,9 +51,8 @@ This document tracks the project's progress, detailing what is working, what is 
 *   **Current Status:**
     *   The project is in the **Beta testing phase**.
     *   The **Data Science Plan** is now focused on the **Thermal Comfort (PMV-PPD) feature**.
-    *   **Research & Literature Review Phase (Week 1) Complete:** Comprehensive research on thermal comfort standards, technical tutorials, Python library exploration, and algorithm research completed.
-    *   **Data Foundation Phase (Week 1-2) Complete:** Foundation & Architecture with proper Cookiecutter naming conventions, per-sensor processing architecture, data coverage calculation bugs fixed, and comprehensive Data Quality Summary section implemented.
-    *   **Data Cleaning Phase (Week 3) In Progress:** Basic outlier removal implemented. Missing value handling strategies, data quality logging, and cleaned data export pending completion. **Next: Complete data cleaning phase** before proceeding to Feature Engineering and PMV/PPD calculation testing. Overall progress: 35% complete.
+    *   **Week 1 — Data Preconditions & Prototype Skeleton (IN PROGRESS):** Research & Literature Review and Data Preconditions complete. Data loading & validation complete. **Next: Implement PMV/PPD calculations for 1-2 spaces and create basic plots to meet Week 1 exit criteria.** Overall progress: 60% of Week 1 complete.
+    *   **Week 2-5 (PENDING):** All subsequent weeks are pending completion of Week 1's PMV/PPD calculations and exit criteria.
 
 *   **Known Issues & Limitations:**
     *   **Package Dependencies (RESOLVED):** Successfully installed missing packages (loguru, plotly) and resolved import issues. Package installation and dependency management now working correctly.

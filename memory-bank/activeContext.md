@@ -109,44 +109,43 @@ This document tracks the current state of work. It serves as a snapshot of ongoi
         *   Section 6: Export Cleaned Data
         *   Section 7: Summary and Next Steps
 
-*   **Current Status: Data Cleaning Phase (Week 3) - 35% Complete**
-    1.  **✅ Research & Literature Review Phase (Week 1) - COMPLETED:**
+*   **Current Status: Week 1 — Data Preconditions & Prototype Skeleton (IN PROGRESS) - 60% Complete**
+    1.  **✅ Research & Literature Review (Week 1) - COMPLETED:**
         *   Literature review on thermal comfort standards (ASHRAE 55-2023, ISO 7730)
         *   Technical research via YouTube videos and tutorials on PMV/PPD calculations
         *   Python library exploration for thermal comfort calculations
         *   Standards compliance study and algorithm research
         *   Technical approach definition and implementation strategy
-    2.  **✅ Data Foundation Phase (Week 1-2) - COMPLETED:**
-        *   Notebook 01-mj-Data_Validation_and_ETL_Checks.py fully functional with per-sensor processing
-        *   All Marimo variable conflicts resolved - ready for end-to-end testing
-        *   Data coverage calculation bugs fixed - accurate consecutive days and missing percentage
-        *   Combined data validation removed - clean per-sensor architecture
-        *   Comprehensive Data Quality Summary section implemented
-    3.  **🔄 Data Cleaning Phase (Week 3) - IN PROGRESS:**
-        *   Basic outlier removal implemented (temperature, humidity bounds)
-        *   Missing value handling strategies - PENDING implementation
-        *   Data quality logging for traceability - PENDING implementation
-        *   Cleaned data export - PENDING completion of cleaning phase
+    2.  **✅ Data Preconditions (Week 1) - COMPLETED:**
+        *   ✅ Confirm sensor→space mapping (stable GUIDs) and data coverage (≥7 consecutive days/space; ≤10% gaps after resampling)
+        *   ✅ Lock assumption pack v0 (clo, met; MRT handling plan) and document versioning fields
+        *   ✅ Notebook 01-mj-Data_Validation_and_ETL_Checks.py fully functional with per-sensor processing
+        *   ✅ All Marimo variable conflicts resolved - ready for end-to-end testing
+        *   ✅ Data coverage calculation bugs fixed - accurate consecutive days and missing percentage
+        *   ✅ Combined data validation removed - clean per-sensor architecture
+        *   ✅ Comprehensive Data Quality Summary section implemented
+    3.  **🔄 Marimo Skeleton (Week 1) - IN PROGRESS:**
+        *   ✅ Data loading & validation complete
+        *   ❌ PMV/PPD calculations for 1–2 spaces - PENDING implementation
+        *   ❌ Basic plots - PENDING PMV/PPD calculations
+        *   🔄 Initial CSV schema draft - IN PROGRESS
 
-*   **Immediate Next Steps: Complete Data Cleaning Phase**
-    1.  **🔧 Missing Value Handling (Current Priority):**
-        *   Implement interpolation strategies for data gaps (forward-fill, backward-fill, statistical imputation)
-        *   Add data quality logging to track all cleaning operations
-        *   Flag imputed values for traceability and audit purposes
-        *   Complete the data cleaning phase before moving to feature engineering
-    2.  **📊 Data Export (Next Priority):**
-        *   Export cleaned data to CSV files for next phase
-        *   Create both individual sensor files and combined dataset
-        *   Add data quality metadata and cleaning operation logs
-    3.  **🔧 Feature Engineering (Week 3-4):**
-        *   Add missing thermal comfort parameters to data pipeline (clothing, metabolic rate, air speed, MRT)
-        *   Enhance `clean_thermal_data()` function with thermal comfort parameter integration
-        *   Create complete dataset ready for PMV/PPD calculations
-        *   Implement parameter validation and default value handling
-    4.  **📈 PMV/PPD Implementation (Week 4):**
-        *   Implement ASHRAE 55-2023 PMV/PPD calculation algorithms
-        *   Scale to multiple spaces with comprehensive validation
-        *   Add rollup calculations (% time in comfort band, rankings)
-    5.  **📋 Export Schema Finalization (Week 5):**
-        *   Finalize CSV/API schema for backend integration
-        *   Prepare demo v0 for stakeholder review
+*   **Immediate Next Steps: Complete Week 1 Exit Criteria**
+    1.  **🔧 PMV/PPD Calculations (Current Priority - Week 1 Exit Criteria):**
+        *   Implement ASHRAE 55-2023 PMV/PPD calculation algorithms for 1-2 spaces
+        *   Add thermal comfort parameters to data pipeline (clothing, metabolic rate, air speed, MRT)
+        *   Create basic plots showing PMV/PPD results
+        *   Complete initial CSV schema draft with PMV/PPD fields
+    2.  **📊 Week 1 Exit Criteria Completion:**
+        *   ✅ Data preconditions met (COMPLETED)
+        *   ❌ First PMV/PPD values computed (PENDING)
+        *   🔄 Initial CSV schema draft (IN PROGRESS)
+    3.  **📈 Week 2 Preparation (Next Priority):**
+        *   Scale to ≥3 spaces with comprehensive validation
+        *   Add rollups: % time in comfort band, rankings; tag data-quality flags
+        *   Finalize CSV/API schema skeleton (IDs, timestamps, metrics, flags, run_id)
+        *   Prepare Demo v0 for stakeholders
+    4.  **📋 Week 3-5 Roadmap:**
+        *   Week 3: Handoff prep & backlog with Jeremiah
+        *   Week 4: Backend & Revit integration
+        *   Week 5: Integration test, QA, and sign-off

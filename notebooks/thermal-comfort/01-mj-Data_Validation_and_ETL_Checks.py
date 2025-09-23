@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.16.0"
+__generated_with = "0.16.1"
 app = marimo.App()
 
 
@@ -513,20 +513,20 @@ def _(mo):
 def _(mo):
     mo.md(
         r"""
-    # MVP Thermal Comfort — Data Cleaning Playbook
+    ### Data Cleaning Playbook
 
-    ## Tier 1 — Basic (do this now)
+    #### Tier 1 — Basic (do this now)
 
     * **RH physics bounds:** keep 0–100%; cap `>100 → 100`; fix/clip or interpolate `<0`; **log every change**.
     * **Time gaps:** reindex to hourly (if you need hourly views), interpolate short gaps, **flag imputed** rows.
     * **Data Quality Log (DQL):** one row per change/flag: `timestamp, feature, original_value, cleaned_value, issue_type`. <sub>Why: Matches our DS preprocessing/anomaly removal scope and MVP validation & traceability requirements.</sub>
 
-    ## Tier 2 — Comfort-aware (add when ready)
+    #### Tier 2 — Comfort-aware (add when ready)
 
     * **Humidity-ratio guardrail:** compute `w`; if outside ASHRAE-55 envelope for your method, reduce RH just enough to bring it inside; **log** (flag-only is acceptable).
     * **PMV/Adaptive flags for temperature:** **don’t cap** temperature; **flag** readings outside your chosen ASHRAE-55 comfort zone (given met/clo/air speed). Keep raw values for audit. <sub>Why: Comfort checks layered on top of Tier 1 without overcomplicating MVP.</sub>
 
-    ### Quick checklist
+    ##### Quick checklist
 
     * [ ] RH clipped to $0,100$ with logs
     * [ ] Interpolate isolated RH < 0; cap edge/long runs to 0; log
