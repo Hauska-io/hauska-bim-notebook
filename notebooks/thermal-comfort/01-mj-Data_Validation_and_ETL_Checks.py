@@ -13,6 +13,86 @@ def _():
 @app.cell
 def _(mo):
     mo.md(
+        r"""
+    # 📝 Thermal Comfort (PMV/PPD) — Project Overview
+
+    ## Overall Objective
+
+    The objective of this project is to **quantify and communicate thermal comfort conditions** in mechanically conditioned spaces using the **ISO 7730 PMV/PPD model (adopted by ASHRAE 55-2023)**.
+
+    We aim to:
+
+    1. **Compute thermal comfort metrics (PMV, PPD)** per room and zone based on IoT/sensor data and standard assumptions (clothing, activity, air speed).
+    2. **Aggregate results at the zone level**, enabling project teams to identify spaces with the highest risk of discomfort.
+    3. **Visualize results in Revit** (color-coded overlays, comfort charts) for architects and engineers.
+    4. **Export standardized reports** (PDF/CSV templates) for project managers and clients, ensuring consistency across projects (Richland and future Green Initiative rollouts).
+
+    This provides a **practical, auditable, and repeatable workflow** to integrate comfort analysis into the Hauska BIM Cognitive Tool.
+
+    ---
+
+    ## Desired Output
+
+    ### Phase 1 — Prototype in Marimo (current stage)
+
+    * **Zone-level comfort tables** generated from cleaned sensor data and PMV/PPD calculations.
+    * **Sample zone reports** in tabular form (e.g., % hours in comfort band, average PMV, top drivers, flags).
+    * **Draft report templates** (PDF/CSV) that summarize results in a consistent, shareable format for PMs and clients.
+    * Validation of assumptions (clo, met, MRT method) and data quality thresholds.
+
+    ### Phase 2 — Integration into Revit (future stage)
+
+    * **Color-coded overlays in Revit**: rooms/zones shaded by comfort bands.
+    * **Interactive charts** (e.g., Hours of Discomfort, Zone Scorecards) embedded in the Analyze > Simulations panel.
+    * **Direct export from Revit**: standardized PDF/CSV reports generated from simulation runs.
+
+    ---
+
+    ## Example Zone Report (Sample Table)
+
+    | Zone         | % Hours within 80% PPD | Avg PMV        | Top Driver    | Flag |
+    | ------------ | ---------------------- | -------------- | ------------- | ---- |
+    | South Wing   | 62%                    | +0.8 (warm)    | High RH       | 🔴   |
+    | North Wing   | 88%                    | -0.3 (neutral) | —             | 🟢   |
+    | East Offices | 74%                    | +0.6 (warm)    | Low air speed | 🟠   |
+
+    **Legend:**
+
+    * 🟢 ≥ 80% acceptability (meets ASHRAE 55-2023 80% criterion)
+    * 🟠 70–80% borderline
+    * 🔴 < 70% poor comfort
+
+    ---
+
+    ## Report Template (Export PDF/CSV)
+
+    **Cover Page**
+
+    * Project name, run date, assumption pack (clo, met, MRT method), data coverage
+
+    **Executive Summary (1 page)**
+
+    * Overall project comfort score (% hours within 80% and 90% bands)
+    * Top 5 problem zones with drivers
+
+    **Zone-level Results (tables & charts)**
+
+    * Table: zone-by-zone compliance (% hours, avg PMV, driver, flag)
+    * Chart: “Hours of Discomfort” histogram per zone
+    * Revit snapshot: color-coded zones
+
+    **Appendix**
+
+    * Raw PMV/PPD timeseries (CSV)
+    * Metadata: sensor coverage, assumption pack details, run ID
+    """
+    )
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(
         """
     # Thermal Comfort Data Validation and ETL Checks
 
@@ -120,30 +200,53 @@ def _(mo):
 
     ### Input Data Schema
 
-    | Field | Unit | Source | Required | Notes |
-    |-------|------|--------|----------|-------|
-    | `t_air_c` | °C | Sensor | ✅ PMV/PPD | Air temperature at occupant level |
-    | `rh_pct` | % | Sensor | ✅ PMV/PPD | Relative humidity (0-100%) |
-    | `pressure` | Pa | Sensor/Site | 🔶 Psychrometrics | Barometric pressure or altitude-derived |
-    | `mrt_c` | °C | Sensor/Assumed | ✅ PMV/PPD | Mean radiant temp (assumed = t_air_c) |
-    | `air_speed_ms` | m/s | Sensor/Assumed | ✅ PMV/PPD | Air velocity (default 0.1 m/s) |
-    | `clo` | clo | Assumption | ✅ PMV/PPD | Clothing insulation (default 0.5) |
-    | `met` | met | Assumption | ✅ PMV/PPD | Metabolic rate (default 1.0) |
-    | `timestamp` | — | Sensor | ✅ Traceability | ISO format timestamp |
-    | `sensor_id` | — | System | ✅ Lineage | Unique sensor identifier |
+    | Field                 | Unit | Source         | Required     | Notes                                                   |
+    | --------------------- | ---- | -------------- | ------------ | ------------------------------------------------------- |
+    | `project_id`          | —    | System         | ✅            | UUID for tenancy & joins                                |
+    | `sensor_id`           | —    | System         | ✅            | UUID; mapped to Revit elements                          |
+    | `timestamp`           | —    | Sensor         | ✅            | ISO-8601 with timezone                                  |
+    | `room_id`             | —    | Mapping        | ✅ (for zone) | From Revit mapping                                      |
+    | `zone_id`             | —    | Mapping        | ✅ (for zone) | HVAC/thermal zone id                                    |
+    | `t_air_c`             | °C   | Sensor         | ✅            | Air temperature                                         |
+    | `rh_pct`              | %    | Sensor         | ✅            | Relative humidity (0–100)                               |
+    | `mrt_c`               | °C   | Sensor/Assumed | ✅            | With `mrt_method` to document how set                   |
+    | `mrt_method`          | —    | System         | ✅            | `assume_equal_air` / `globe_sensor` / `envelope_deltaT` |
+    | `air_speed_ms`        | m/s  | Sensor/Assumed | ✅            | Default 0.1 if missing                                  |
+    | `clo`                 | clo  | Assumption     | ✅            | From assumption pack or schedule                        |
+    | `met`                 | met  | Assumption     | ✅            | From assumption pack or schedule                        |
+    | `source`              | —    | System         | ✅            | `sensor`/`derived`/`default` per field                  |
+    | `qc_flag`             | —    | System         | ✅            | `ok`/`missing`/`outlier`/`gap_fill`                     |
+    | `data_coverage_pct`   | %    | System         | 🔶           | Per sensor per window                                   |
+    | `pressure_pa`         | Pa   | Sensor/Site    | 🔶           | Optional; psychrometrics                                |
+    | `operative_temp_c`    | °C   | Derived        | 🔶           | (Ta+Tr)/2 for ASHRAE checks                             |
+    | `sampling_interval_s` | s    | System         | 🔶           | Expected cadence                                        |
+    | `sensor_height_m`     | m    | Sensor         | 🔶           | Placement at occupant level                             |
+
 
     ### Standards & Compliance
 
-    **Primary Standard:** ASHRAE 55-2023 (Thermal Environmental Conditions for Human Occupancy)
+    **Primary Standard Reference:**
+
+    * **ASHRAE 55-2023 (Thermal Environmental Conditions for Human Occupancy)**
+    * **ISO 7730 - Ergonomics of the Thermal Environment**
+
+    **Implementation Note:**
+
+    For mechanically conditioned spaces, this project computes **PMV/PPD** using the **ISO 7730 model**, which is formally adopted within **ASHRAE 55-2023** as the method of compliance. This ensures results are both internationally recognized (ISO) and aligned with US practice (ASHRAE).
 
     **Compliance Levels:**
 
-    - **80% Acceptability**: PPD < 20% (PMV: -0.5 to +0.5)
-    - **90% Acceptability**: PPD < 10% (PMV: -0.2 to +0.2)
+    - **80% Acceptability**: PMV between -0.5 and +0.5 (≈ PPD < 20%)
+    - **90% Acceptability**: PMV between -0.2 and +0.2 (≈ PPD < 10%)
 
-    **Current Scope:** PMV/PPD screening in mechanically conditioned spaces using sensor data and assumptions.
+    **Current Scope:** 
 
-    **Out of Scope:** Local discomfort factors (draft, radiant asymmetry, vertical temperature gradient, floor temperature), Adaptive comfort model.
+    * PMV/PPD screening in **mechanically conditioned spaces**, using sensor data and standard assumptions (clothing, metabolic rate, air speed, mean radiant temp).
+    * Supports zone-level aggregation for reporting (consistent with Hauska BIM Cognitive Tool scope).
+
+    **Out of Scope:** 
+    * Adaptive comfort model (outdoor climate + mixed-mode buildings).
+    * Local discomfort factors (draft, radiant asymmetry, vertical temperature gradient, floor temperature), Adaptive comfort model.
     """
     )
     return
