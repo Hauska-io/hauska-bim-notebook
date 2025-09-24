@@ -606,7 +606,7 @@ def _(clean_per_sensor_dql_entries, export_dql_summary, mo, save_dql_entries):
     dql_summary = export_dql_summary(all_dql_entries)
 
     # Save DQL entries to file
-    dql_filepath = "data/processed/dql_entries.json"
+    dql_filepath = "data/interim/dql_entries.json"
     save_dql_entries(all_dql_entries, dql_filepath)
 
     # Display DQL management results
@@ -645,7 +645,7 @@ def _(mo):
 @app.cell
 def _(Path, clean_combined_cleaned_data, clean_per_sensor_cleaned_data, mo):
     # Export cleaned data
-    output_dir = Path("data/processed")
+    output_dir = Path("data/interim")
     output_dir.mkdir(exist_ok=True)
 
     # Export individual sensor files
