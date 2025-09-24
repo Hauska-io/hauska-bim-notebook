@@ -129,7 +129,7 @@ def _():
     # Import thermal comfort module
     from hauska_bim_cognitive_tool.thermal_comfort import (
         validate_thermal_data, 
-        check_data_coverage, 
+        check_data_coverage,
         clean_thermal_data,
         standardize_column_names,
         save_dql_entries,
@@ -643,32 +643,30 @@ def _(mo):
 
 
 @app.cell
-def _(Path, clean_combined_cleaned_data, clean_per_sensor_cleaned_data, mo):
-    # Export cleaned data
+def _(Path, clean_per_sensor_cleaned_data, mo):
+    # Export cleaned data (individual sensor files only - per-sensor approach)
     output_dir = Path("data/interim")
     output_dir.mkdir(exist_ok=True)
 
-    # Export individual sensor files
+    # Export individual sensor files only
     for export_sensor_id, export_sensor_df in clean_per_sensor_cleaned_data.items():
         output_path = output_dir / f"{export_sensor_id}_cleaned.csv"
         export_sensor_df.to_csv(output_path, index=False)
 
-    # Export combined file
-    combined_output_path = output_dir / "all_sensors_cleaned.csv"
-    clean_combined_cleaned_data.to_csv(combined_output_path, index=False)
-
-    mo.md(f"✅ **Individual** sensor files exported to: `{output_dir}/`")
-    mo.md(f"✅ **Combined** cleaned data exported to: `{combined_output_path}`")
+    mo.md(f"✅ **Individual sensor files exported to:** `{output_dir}/`")
 
     mo.md(f"\n**Summary:**")
     mo.md(f"- Individual sensor files: {len(clean_per_sensor_cleaned_data)} files")
-    mo.md(f"- Combined file: 1 file")
-    mo.md(f"- Total records in combined file: {len(clean_combined_cleaned_data)}")
+    mo.md(f"- Total records across all sensors: {sum(len(df) for df in clean_per_sensor_cleaned_data.values())}")
+    mo.md(f"- Per-sensor approach: Avoids artificial gap detection issues")
     return
 
 
 @app.cell
-def _(clean_combined_cleaned_data, mo):
+def _(clean_per_sensor_cleaned_data, mo):
+    # Calculate total records across all sensors
+    total_records = sum(len(df) for df in clean_per_sensor_cleaned_data.values())
+    
     mo.md(f"""
     ## 9. Summary and Next Steps
 
@@ -683,15 +681,16 @@ def _(clean_combined_cleaned_data, mo):
     5. **Individual Sensor Validation**: Each sensor's data quality assessed independently
     6. **Tier 1 Data Cleaning**: RH physics bounds and time gaps cleaning with complete DQL tracking
     7. **Complete DQL Structure**: Data Quality Log system with save/load/export capabilities
-    8. **Clean Data Export**: Both individual and combined cleaned datasets available in `data/interim/`
+    8. **Clean Data Export**: Individual sensor files available in `data/interim/` (per-sensor approach)
 
-    **Current Status: Week 1 - 90% Complete**
+    **Current Status: Week 1 - 95% Complete**
 
-    - **Combined Dataset**: {len(clean_combined_cleaned_data)} records across all sensors
-    - **Individual Sensor Files**: Available in `data/interim/` for detailed analysis
+    - **Individual Sensor Files**: {len(clean_per_sensor_cleaned_data)} files in `data/interim/`
+    - **Total Records**: {total_records} records across all sensors
     - **Data Quality**: All sensors validated and cleaned according to thermal comfort standards
     - **DQL Audit Trail**: Complete data quality log saved for compliance and reporting
     - **Missing Fields Identified**: mrt_c, clo, met, room_id, zone_id need Feature Engineering
+    - **Per-Sensor Architecture**: Maintains data integrity and avoids artificial gap detection
 
     **Next Steps - Feature Engineering Phase:**
 

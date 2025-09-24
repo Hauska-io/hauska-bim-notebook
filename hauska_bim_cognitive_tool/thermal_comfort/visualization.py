@@ -12,6 +12,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 from typing import Dict, List, Optional, Tuple
+from loguru import logger
 
 from .config import ThermalComfortConfig, THERMAL_COMFORT_SCHEMA
 

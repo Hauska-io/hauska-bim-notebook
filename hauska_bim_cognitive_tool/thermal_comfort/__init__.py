@@ -12,7 +12,13 @@ Main Components:
 - config: Thermal comfort parameters and assumptions
 """
 
-from .pmv_ppd import calculate_pmv, calculate_ppd, classify_comfort_band
+from .pmv_ppd import (
+    calculate_pmv, 
+    calculate_ppd, 
+    classify_comfort_band,
+    calculate_thermal_comfort_metrics,
+    calculate_space_rollups
+)
 from .data_validation import (
     validate_thermal_data, 
     check_data_coverage, 
@@ -22,7 +28,7 @@ from .data_validation import (
     load_dql_entries,
     export_dql_summary
 )
-from .visualization import plot_comfort_analysis, plot_comfort_distribution
+from .visualization import plot_comfort_analysis, plot_comfort_distribution, plot_space_comparison
 from .config import ThermalComfortConfig, DEFAULT_ASSUMPTIONS
 
 __version__ = "0.1.0"
@@ -32,6 +38,8 @@ __all__ = [
     "calculate_pmv",
     "calculate_ppd", 
     "classify_comfort_band",
+    "calculate_thermal_comfort_metrics",
+    "calculate_space_rollups",
     "validate_thermal_data",
     "check_data_coverage",
     "clean_thermal_data",
@@ -41,6 +49,7 @@ __all__ = [
     "export_dql_summary",
     "plot_comfort_analysis",
     "plot_comfort_distribution",
+    "plot_space_comparison",
     "ThermalComfortConfig",
     "DEFAULT_ASSUMPTIONS"
 ]

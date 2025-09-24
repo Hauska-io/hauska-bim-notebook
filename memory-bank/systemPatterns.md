@@ -61,3 +61,19 @@ This document describes the system architecture, key technical decisions, and de
     *   **Exit Criteria Compliance:** Each week's exit criteria must be fully met before proceeding to the next week. No custom phases or timeline modifications without stakeholder approval.
     *   **Documentation Consistency:** Memory bank files, DoR/DoD documents, and implementation status must all reflect the same timeline structure and progress assessment.
     *   **Progress Tracking:** Progress percentages and status indicators must accurately reflect position within the original timeline structure, not custom phases or alternative progress metrics.
+
+*   **Strategic Export & Validation Patterns:**
+    *   **Prototype-First Approach:** Focus on creating prototype zone reports in Marimo for stakeholder validation before full Revit integration
+    *   **Stakeholder Validation Strategy:** Demonstrate usefulness and value proposition through Marimo-based prototype before expensive production implementation
+    *   **Iterative Development:** Get early feedback and iterate on concept before full implementation
+    *   **Risk Mitigation:** Validate thermal comfort analysis approach before full production implementation
+    *   **Export Strategy Evolution:** Export focus shifted from "Revit integration" to "Prototype Zone Reports" for better stakeholder engagement and validation
+
+*   **Thermal Comfort Calculation Patterns:**
+    *   **Dynamic Feature Engineering:** Space-specific metabolic rates based on actual sensor names (bedrooms: 1.0 met, kitchen: 1.4 met, office: 1.0 met, garage: 1.2 met, yard: 1.6 met) for realistic thermal comfort analysis
+    *   **Default Parameter Strategy:** Standard office clothing insulation (0.5 clo) and mean radiant temperature assumption (equal to air temperature) for consistent baseline calculations
+    *   **DataFrame-Driven Calculations:** PMV/PPD calculations use engineered DataFrame features directly instead of static configuration objects for more accurate, dynamic results
+    *   **Comprehensive Schema Validation:** Automatic timestamp conversion, data type validation, and field presence verification ensure data quality before thermal comfort calculations
+    *   **Space-Specific Analysis:** Each sensor treated as independent space with appropriate thermal comfort parameters for accurate comfort assessment
+    *   **Error Handling & Robustness:** Comprehensive validation for data types, field presence, and edge cases with graceful degradation and user feedback
+    *   **Performance Optimization:** Streamlined code with consolidated display statements and efficient data processing for better notebook performance
