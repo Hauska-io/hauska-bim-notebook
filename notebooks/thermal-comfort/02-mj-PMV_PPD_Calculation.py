@@ -281,7 +281,7 @@ def _(mo):
 
 
 @app.cell
-def _(calculate_pmv, calculate_ppd, classify_comfort_band, df, mo, pd):
+def _(calculate_pmv, calculate_ppd, classify_comfort_band, df, pd):
     if len(df) > 0:
         # Calculate PMV using engineered features from DataFrame
         pmv = calculate_pmv(
@@ -305,15 +305,27 @@ def _(calculate_pmv, calculate_ppd, classify_comfort_band, df, mo, pd):
         df_with_comfort['ppd_pct'] = ppd
         df_with_comfort['comfort_band'] = comfort_band
 
-        mo.md(f"✅ **PMV/PPD calculations completed for {len(df_with_comfort)} records**")
-        mo.md("**Using engineered features:** clo and met values from DataFrame")
+        print(f"✅ **PMV/PPD calculations completed for {len(df_with_comfort)} records**")
+        print("**Using engineered features:** clo and met values from DataFrame")
 
         # Show sample results
         df_with_comfort[['timestamp', 'sensor_id', 't_air_c', 'rh_pct', 'clo', 'met', 'pmv', 'ppd_pct', 'comfort_band']].head()
     else:
-        mo.md("❌ **No data available for PMV/PPD calculations**")
+        print("❌ **No data available for PMV/PPD calculations**")
         df_with_comfort = pd.DataFrame()
     return (df_with_comfort,)
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""### Visual Check for the Dataframe""")
+    return
+
+
+@app.cell
+def _(df_with_comfort):
+    df_with_comfort.head()
+    return
 
 
 @app.cell
@@ -323,25 +335,25 @@ def _(mo):
 
 
 @app.cell
-def _(df_with_comfort, mo):
+def _(df_with_comfort):
     if len(df_with_comfort) > 0:
-        mo.md("### Overall Comfort Statistics")
+        print("Overall Comfort Statistics")
 
         # Calculate overall statistics
         mean_pmv = df_with_comfort['pmv'].mean()
         mean_ppd = df_with_comfort['ppd_pct'].mean()
         comfort_pct = (df_with_comfort['comfort_band'] == 'comfortable').mean() * 100
 
-        mo.md(f"- **Mean PMV:** {mean_pmv:.2f}")
-        mo.md(f"- **Mean PPD:** {mean_ppd:.1f}%")
-        mo.md(f"- **Comfortable Percentage:** {comfort_pct:.1f}%")
+        print(f"* Mean PMV: {mean_pmv:.2f}")
+        print(f"* Mean PPD: {mean_ppd:.1f}%")
+        print(f"* Comfortable Percentage: {comfort_pct:.1f}%\n\n")
 
         # PMV distribution
-        mo.md("### PMV Distribution")
+        print("PMV Distribution")
         pmv_counts = df_with_comfort['comfort_band'].value_counts()
-        pmv_counts
+        print(pmv_counts)
     else:
-        mo.md("❌ **No comfort analysis results available**")
+        print("❌ **No comfort analysis results available**")
     return
 
 
@@ -352,7 +364,7 @@ def _(mo):
 
 
 @app.cell
-def _(calculate_space_rollups, df_with_comfort, mo, pd):
+def _(calculate_space_rollups, df_with_comfort, pd):
     if len(df_with_comfort) > 0 and 'sensor_id' in df_with_comfort.columns:
         # Calculate rollups for each sensor (using sensor_id as space_id for now)
         rollups = []
@@ -366,14 +378,15 @@ def _(calculate_space_rollups, df_with_comfort, mo, pd):
         # Create rollups DataFrame
         rollups_df = pd.DataFrame(rollups)
 
-        mo.md("### Space-Level Comfort Rankings")
-        mo.md("**Ranked by Mean PMV (closer to 0 is better):**")
+        print("Space-Level Comfort Rankings")
+        print("Ranked by Mean PMV (closer to 0 is better):")
 
         # Sort by mean PMV (closer to 0 is better)
         rollups_sorted = rollups_df.sort_values('mean_pmv', key=abs)
         rollups_sorted[['space_id', 'mean_pmv', 'mean_ppd', 'comfort_percentage', 'sample_count']]
+        print(rollups_sorted.head())
     else:
-        mo.md("❌ **No space-level analysis available**")
+        print("❌ No space-level analysis available")
         rollups_df = pd.DataFrame()
         rollups_sorted = pd.DataFrame()
     return
@@ -386,16 +399,16 @@ def _(mo):
 
 
 @app.cell
-def _(df_with_comfort, mo, plot_comfort_analysis):
+def _(df_with_comfort, plot_comfort_analysis):
     if len(df_with_comfort) > 0:
-        mo.md("### Time Series Analysis")
+        print("Time Series Analysis")
 
         # Create comfort analysis plot for the first sensor
         first_space = df_with_comfort['sensor_id'].iloc[0] if 'sensor_id' in df_with_comfort.columns else None
         fig_analysis = plot_comfort_analysis(df_with_comfort, first_space)
-        fig_analysis
+        print(fig_analysis)
     else:
-        mo.md("❌ **No visualization data available**")
+        print("❌ No visualization data available")
     return (first_space,)
 
 
@@ -427,7 +440,7 @@ def _(df_with_comfort, mo, plot_space_comparison):
 
 @app.cell
 def _(mo):
-    mo.md("""## 9. Export Results for Revit Integration""")
+    mo.md("""## 9. Export Results for Prototype Report""")
     return
 
 
