@@ -77,3 +77,6 @@ This document describes the system architecture, key technical decisions, and de
     *   **Space-Specific Analysis:** Each sensor treated as independent space with appropriate thermal comfort parameters for accurate comfort assessment
     *   **Error Handling & Robustness:** Comprehensive validation for data types, field presence, and edge cases with graceful degradation and user feedback
     *   **Performance Optimization:** Streamlined code with consolidated display statements and efficient data processing for better notebook performance
+    *   **Space-Level Rollup Analysis:** Comprehensive rollup metrics including mean PMV, median PMV, PMV IQR, mean PPD, worst hour PMV, comfort percentage, and sample count for business intelligence
+    *   **Performance Ranking System:** Space performance ranking sorted by mean PMV (closer to 0 is better) for actionable insights and prioritization
+    *   **Business Intelligence Integration:** Enhanced capabilities for HVAC tuning, energy optimization, and maintenance prioritization through space-level comfort assessment
