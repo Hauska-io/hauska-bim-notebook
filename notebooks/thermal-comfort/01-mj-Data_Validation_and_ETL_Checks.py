@@ -668,31 +668,39 @@ def _(Path, clean_combined_cleaned_data, clean_per_sensor_cleaned_data, mo):
 
 
 @app.cell
-def _(combined_cleaned_data, mo):
-    """Final summary and next steps."""
-    mo.md("## 9. Summary and Next Steps")
+def _(clean_combined_cleaned_data, mo):
     mo.md(f"""
+    ## 9. Summary and Next Steps
+
     **✅ Data Validation and Cleaning Complete!**
 
-    **Key Improvements Made:**
-    1. **Per-Sensor Processing**: Each sensor is now processed individually, eliminating artificial gap detection
-    2. **Proper Coverage Analysis**: Missing percentage now reflects actual data gaps within each sensor's time series
-    3. **Individual Sensor Validation**: Each sensor's data quality is assessed independently
-    4. **Tier 1 Data Cleaning**: RH physics bounds and time gaps cleaning with complete DQL tracking
-    5. **DQL Management**: Complete Data Quality Log system with save/load/export capabilities
-    6. **Clean Data Export**: Both individual and combined cleaned datasets are available
+    **Key Accomplishments:**
 
-    **Data Ready for PMV/PPD Calculations:**
-    - **Combined Dataset**: {len(combined_cleaned_data)} records across all sensors
-    - **Individual Sensor Files**: Available in `data/processed/` for detailed analysis
+    1. **Thermal Comfort Foundation**: Complete definitions, assumptions, and standards compliance documentation
+    2. **Data Dictionary**: Comprehensive input schema with required fields and compliance specifications
+    3. **Per-Sensor Processing**: Each sensor processed individually, eliminating artificial gap detection
+    4. **Proper Coverage Analysis**: Missing percentage reflects actual data gaps within each sensor's time series
+    5. **Individual Sensor Validation**: Each sensor's data quality assessed independently
+    6. **Tier 1 Data Cleaning**: RH physics bounds and time gaps cleaning with complete DQL tracking
+    7. **Complete DQL Structure**: Data Quality Log system with save/load/export capabilities
+    8. **Clean Data Export**: Both individual and combined cleaned datasets available in `data/interim/`
+
+    **Current Status: Week 1 - 90% Complete**
+
+    - **Combined Dataset**: {len(clean_combined_cleaned_data)} records across all sensors
+    - **Individual Sensor Files**: Available in `data/interim/` for detailed analysis
     - **Data Quality**: All sensors validated and cleaned according to thermal comfort standards
     - **DQL Audit Trail**: Complete data quality log saved for compliance and reporting
+    - **Missing Fields Identified**: mrt_c, clo, met, room_id, zone_id need Feature Engineering
 
-    **Next Steps:**
-    1. Run **02-mj-PMV_PPD_Calculation.py** notebook
-    2. Calculate thermal comfort metrics for each space
-    3. Generate space-level rollup analysis
-    4. Export results for Revit integration
+    **Next Steps - Feature Engineering Phase:**
+
+    1. **Add Missing Thermal Comfort Parameters**: mrt_c (assume = t_air_c), clo (default 0.5), met (default 1.0)
+    2. **Add System Integration Fields**: room_id, zone_id for proper aggregation
+    3. **Complete Input Data Schema**: Transform cleaned data to match required PMV/PPD input format
+    4. **Run PMV/PPD Calculations**: Use complete schema for thermal comfort analysis
+    5. **Generate Space-Level Analysis**: Create zone-level rollups and rankings
+    6. **Export Results**: Prepare data for Prototype Zone Reports
     """)
     return
 
