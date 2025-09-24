@@ -200,27 +200,17 @@ def _(mo):
 
     ### Input Data Schema
 
-    | Field                 | Unit | Source         | Required     | Notes                                                   |
-    | --------------------- | ---- | -------------- | ------------ | ------------------------------------------------------- |
-    | `project_id`          | —    | System         | ✅            | UUID for tenancy & joins                                |
-    | `sensor_id`           | —    | System         | ✅            | UUID; mapped to Revit elements                          |
-    | `timestamp`           | —    | Sensor         | ✅            | ISO-8601 with timezone                                  |
-    | `room_id`             | —    | Mapping        | ✅ (for zone) | From Revit mapping                                      |
-    | `zone_id`             | —    | Mapping        | ✅ (for zone) | HVAC/thermal zone id                                    |
-    | `t_air_c`             | °C   | Sensor         | ✅            | Air temperature                                         |
-    | `rh_pct`              | %    | Sensor         | ✅            | Relative humidity (0–100)                               |
-    | `mrt_c`               | °C   | Sensor/Assumed | ✅            | With `mrt_method` to document how set                   |
-    | `mrt_method`          | —    | System         | ✅            | `assume_equal_air` / `globe_sensor` / `envelope_deltaT` |
-    | `air_speed_ms`        | m/s  | Sensor/Assumed | ✅            | Default 0.1 if missing                                  |
-    | `clo`                 | clo  | Assumption     | ✅            | From assumption pack or schedule                        |
-    | `met`                 | met  | Assumption     | ✅            | From assumption pack or schedule                        |
-    | `source`              | —    | System         | ✅            | `sensor`/`derived`/`default` per field                  |
-    | `qc_flag`             | —    | System         | ✅            | `ok`/`missing`/`outlier`/`gap_fill`                     |
-    | `data_coverage_pct`   | %    | System         | 🔶           | Per sensor per window                                   |
-    | `pressure_pa`         | Pa   | Sensor/Site    | 🔶           | Optional; psychrometrics                                |
-    | `operative_temp_c`    | °C   | Derived        | 🔶           | (Ta+Tr)/2 for ASHRAE checks                             |
-    | `sampling_interval_s` | s    | System         | 🔶           | Expected cadence                                        |
-    | `sensor_height_m`     | m    | Sensor         | 🔶           | Placement at occupant level                             |
+    | Field          | Unit     | Required | Notes                                               |
+    | -------------- | -------- | -------- | --------------------------------------------------- |
+    | `timestamp`    | ISO-8601 | ✅        | Hourly (preferred) or 15-min minimum; keep timezone |
+    | `t_air_c`      | °C       | ✅        | Indoor air temperature                              |
+    | `rh_pct`       | %        | ✅        | Indoor relative humidity (0–100)                    |
+    | `mrt_c`        | °C       | ✅        | Mean radiant temp (assume = t\_air\_c for now)      |
+    | `air_speed_ms` | m/s      | ✅        | Default 0.1 if missing                              |
+    | `clo`          | clo      | ✅        | Default 0.5 (office clothing)                       |
+    | `met`          | met      | ✅        | Default 1.0 (sedentary)                             |
+    | `room_id`      | —        | ✅        | To allow room→zone aggregation                      |
+    | `zone_id`      | —        | ✅        | Zone grouping (HVAC/thermal zone)                   |
 
 
     ### Standards & Compliance
