@@ -242,11 +242,37 @@ This document tracks the current state of work. It serves as a snapshot of ongoi
         *   ✅ Data loading & validation complete
         *   ✅ PMV/PPD calculations for all spaces - COMPLETED
         *   ✅ Space-level rollup analysis with performance ranking - COMPLETED
-        *   ✅ Basic plots and visualizations - IN PROGRESS
+        *   ✅ Per-sensor export to prototype zone reports - COMPLETED
         *   ✅ Initial CSV schema draft - COMPLETED
+
+*   **Recent Accomplishments: PMV/PPD Calculation & Export Implementation (COMPLETED)**
+    1.  **✅ Complete PMV/PPD Calculation Engine - COMPLETED:**
+        *   Implemented full thermal comfort calculation engine with dynamic feature engineering
+        *   Added comprehensive schema validation with automatic timestamp conversion
+        *   Created space-specific metabolic rates based on actual sensor names (bedrooms: 1.0 met, kitchen: 1.4 met, office: 1.0 met, garage: 1.2 met, yard: 1.6 met)
+        *   Implemented default clothing insulation (0.5 clo) and mean radiant temperature calculation
+        *   Complete PMV/PPD calculations using Fanger's equations with ASHRAE 55-2023 comfort band classification
+    2.  **✅ Space-Level Rollup Analysis - COMPLETED:**
+        *   Implemented comprehensive space-level rollup analysis with performance ranking and comfort assessment
+        *   Created rollup metrics: mean PMV, median PMV, PMV IQR, mean PPD, worst hour PMV, comfort percentage, sample count
+        *   Added space performance ranking sorted by mean PMV (closer to 0 is better) for actionable business intelligence
+        *   Enhanced capabilities for HVAC tuning, energy optimization, and maintenance prioritization
+    3.  **✅ Per-Sensor Export System - COMPLETED:**
+        *   Implemented per-sensor export functionality creating individual CSV files for each sensor zone
+        *   Fixed Marimo variable redefinition conflicts using unique variable naming (export_sensor_id)
+        *   Added comprehensive export schema with project_id, space_id, timestamps, thermal comfort metrics, and data quality flags
+        *   Created 8 individual thermal comfort CSV files: bath_EMY, GARG_EMY, KZNA_EMY, OFFC_EMY, YARD_EMY, YPN_EMY, YPN2_EMY, YPN3_EMY
+        *   Implemented export summary with file count, total records, and sample data display
+    4.  **✅ Notebook Structure & Documentation - COMPLETED:**
+        *   Updated summary section to accurately reflect completed work and align with EDA notebook plan
+        *   Fixed section numbering and consolidated export functionality
+        *   Enhanced documentation with specific data point counts (73,847+ records) and sensor zone details
+        *   Aligned next steps with EDA notebook creation as immediate priority
 
 *   **Immediate Next Steps: Begin Week 2 - E2E Marimo Prototype**
     1.  **📊 Week 2 - E2E Marimo Prototype (Next Priority):**
+        *   **EDA Notebook Creation:** Create comprehensive exploratory data analysis with visualizations
+        *   **Prototype Zone Reports:** Generate stakeholder-ready reports in Marimo
         *   Scale to ≥3 spaces with comprehensive validation
         *   Add rollups: % time in comfort band, rankings; tag data-quality flags
         *   Finalize CSV/API schema skeleton (IDs, timestamps, metrics, flags, run_id)

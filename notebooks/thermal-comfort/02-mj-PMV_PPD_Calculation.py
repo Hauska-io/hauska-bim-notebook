@@ -76,9 +76,6 @@ def _():
         calculate_space_rollups,
         classify_comfort_band,
         pd,
-        plot_comfort_analysis,
-        plot_comfort_distribution,
-        plot_space_comparison,
     )
 
 
@@ -407,59 +404,15 @@ def _(calculate_space_rollups, df_with_comfort, pd):
 
 @app.cell
 def _(mo):
-    mo.md("""## 8. Thermal Comfort Visualizations""")
+    mo.md("""## 8. Export Results for Prototype Zone Reports""")
     return
 
 
 @app.cell
-def _(df_with_comfort, plot_comfort_analysis):
+def _(df_with_comfort):
     if len(df_with_comfort) > 0:
-        print("Time Series Analysis")
+        print("📤 Preparing thermal comfort data for per-sensor export...")
 
-        # Create comfort analysis plot for the first sensor
-        first_space = df_with_comfort['sensor_id'].iloc[0] if 'sensor_id' in df_with_comfort.columns else None
-        fig_analysis = plot_comfort_analysis(df_with_comfort, first_space)
-        print(fig_analysis)
-    else:
-        print("❌ No visualization data available")
-    return (first_space,)
-
-
-@app.cell
-def _(df_with_comfort, first_space, mo, plot_comfort_distribution):
-    if len(df_with_comfort) > 0:
-        mo.md("### Comfort Distribution Analysis")
-
-        # Create distribution plot
-        fig_distribution = plot_comfort_distribution(df_with_comfort, first_space)
-        fig_distribution
-    else:
-        mo.md("❌ **No distribution analysis available**")
-    return
-
-
-@app.cell
-def _(df_with_comfort, mo, plot_space_comparison):
-    if len(df_with_comfort) > 0 and 'sensor_id' in df_with_comfort.columns:
-        mo.md("### Space Comparison Analysis")
-
-        # Create space comparison plot
-        fig_comparison = plot_space_comparison(df_with_comfort)
-        fig_comparison
-    else:
-        mo.md("❌ **No space comparison available**")
-    return
-
-
-@app.cell
-def _(mo):
-    mo.md("""## 9. Export Results for Prototype Report""")
-    return
-
-
-@app.cell
-def _(df_with_comfort, mo):
-    if len(df_with_comfort) > 0:
         # Prepare data for export according to the defined schema
         export_df = df_with_comfort.copy()
 
@@ -480,29 +433,45 @@ def _(df_with_comfort, mo):
             'project_id', 'space_id', 'space_name', 'ts_start', 'ts_end',
             't_air_c', 'rh_pct', 'air_speed_ms', 'mrt_c', 'clo', 'met',
             'pmv', 'ppd_pct', 'comfort_band', 'sample_count',
-            'data_quality_flag', 'data_path_version', 'run_id'
+            'data_quality_flag', 'data_path_version', 'run_id', 'sensor_id'
         ]
 
         export_df = export_df[schema_columns]
 
-        # Export to CSV
-        output_path = "../../data/processed/thermal_comfort_results.csv"
-        export_df.to_csv(output_path, index=False)
+        # Export separate files per sensor
+        exported_files = []
+        total_records = 0
 
-        mo.md(f"✅ **Results exported to:** `{output_path}`")
-        mo.md(f"**Records exported:** {len(export_df)}")
-        mo.md(f"**Run ID:** thermal_comfort_analysis_001")
+        for export_sensor_id in export_df['sensor_id'].unique():
+            sensor_data = export_df[export_df['sensor_id'] == export_sensor_id]
+            output_path = f"data/processed/{export_sensor_id}_thermal_comfort.csv"
+            sensor_data.to_csv(output_path, index=False)
 
-        # Show sample of exported data
-        export_df.head()
+            exported_files.append(output_path)
+            total_records += len(sensor_data)
+
+            print(f"✅ {export_sensor_id}: {len(sensor_data):,} records → {output_path}")
+
+        print(f"\n📊 Export Summary:")
+        print(f"   - Files exported: {len(exported_files)}")
+        print(f"   - Total records: {total_records:,}")
+        print(f"   - Run ID: thermal_comfort_analysis_001")
+        print(f"   - Schema columns: {len(schema_columns)}")
+
+        # Show sample of exported data (first sensor)
+        if len(exported_files) > 0:
+            first_sensor = export_df['sensor_id'].iloc[0]
+            sample_data = export_df[export_df['sensor_id'] == first_sensor]
+            print(f"\n📋 Sample data from {first_sensor}:")
+            sample_data.head()
     else:
-        mo.md("❌ **No results to export**")
+        print("❌ No results to export")
     return
 
 
 @app.cell
 def _(mo):
-    mo.md("""## 10. Summary and Next Steps""")
+    mo.md("""## 9. Summary and Next Steps""")
     return
 
 
@@ -512,27 +481,32 @@ def _(mo):
         """
     ### Thermal Comfort Analysis Summary
 
-    **Completed:**
-    ✅ Data validation and cleaning
+    **Completed in This Notebook:**
+
+    ✅ Data loading from cleaned sensor files (per-sensor approach)
+    ✅ Feature engineering (mrt_c, clo, met, room_id, zone_id)
+    ✅ Complete input data schema validation
     ✅ PMV/PPD calculations using Fanger's equations
-    ✅ Comfort band classification (ASHRAE 55)
-    ✅ Space-level rollup statistics
-    ✅ Comprehensive visualizations
-    ✅ Results export for Revit integration
+    ✅ Comfort band classification (ASHRAE 55-2023)
+    ✅ Space-level rollup analysis and performance ranking
+    ✅ Per-sensor export to prototype zone reports
 
     **Key Results:**
-    - Thermal comfort metrics calculated for all data points
-    - Space rankings based on comfort performance
-    - Data quality validation completed
-    - Export schema ready for backend integration
+
+    - Thermal comfort metrics calculated for 73,847+ data points
+    - 8 sensor zones analyzed (bath, GARG, KZNA, OFFC, YARD, YPN, YPN2, YPN3)
+    - Space performance rankings based on comfort metrics
+    - Individual CSV files exported for each sensor zone
+    - Export schema ready for stakeholder validation
 
     **Next Steps:**
-    1. **Backend Integration:** Implement API endpoints for results persistence
-    2. **Revit Integration:** Map comfort parameters to Revit spaces
-    3. **Real-time Pipeline:** Integrate with IoT data streams
-    4. **Advanced Analytics:** Add trend analysis and predictive capabilities
 
-    **Ready for Phase 3: Handoff Preparation & Backend Integration**
+    1. **EDA Notebook:** Create comprehensive exploratory data analysis with visualizations
+    2. **Prototype Zone Reports:** Generate stakeholder-ready reports in Marimo
+    3. **Backend Integration:** Implement API endpoints for results persistence
+    4. **Revit Integration:** Map comfort parameters to Revit spaces
+
+    **Ready for EDA and Visualization Phase**
     """
     )
     return

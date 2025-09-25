@@ -87,3 +87,10 @@ This document describes the system architecture, key technical decisions, and de
     *   **Data Type Preservation:** Maintains original CSV files while ensuring consistent data processing through standardized column mapping and data type validation.
     *   **Physics Bounds Integration:** RH physics bounds cleaning automatically applies to the correctly mapped `rh_pct` column, ensuring values are capped at 0-100% range with complete DQL tracking.
     *   **Validation Chain:** Data mapping → column standardization → physics bounds cleaning → DQL tracking creates a complete validation chain for data quality assurance.
+
+*   **Export & Data Persistence Patterns:**
+    *   **Per-Sensor Export Architecture:** Individual CSV files created for each sensor zone (bath_EMY_thermal_comfort.csv, GARG_EMY_thermal_comfort.csv, etc.) to maintain per-sensor processing philosophy and enable independent analysis.
+    *   **Comprehensive Export Schema:** Complete export schema including project_id, space_id, space_name, timestamps, thermal comfort metrics (PMV, PPD, comfort_band), and data quality flags for full traceability.
+    *   **Marimo Variable Conflict Resolution:** Unique variable naming in export loops (export_sensor_id) to prevent Marimo redefinition conflicts while maintaining clear, descriptive variable names.
+    *   **Export Summary & Validation:** Comprehensive export summary with file count, total records, schema columns, and sample data display for immediate validation of export results.
+    *   **Data Quality Integration:** Export includes data_quality_flag, data_path_version, and run_id for complete audit trail and version control of thermal comfort analysis results.
