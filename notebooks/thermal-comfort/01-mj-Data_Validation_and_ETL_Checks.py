@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.16.1"
+__generated_with = "0.16.2"
 app = marimo.App(width="medium")
 
 
@@ -256,7 +256,7 @@ def _(mo):
 
 
 @app.cell
-def _(Path, glob, pd, standardize_column_names):
+def data_loading_preprocessing(Path, glob, pd, standardize_column_names):
     # Load and preprocess sensor data
     data_dir = Path("data/external")
     csv_files = glob.glob(str(data_dir / "*.csv"))
@@ -319,6 +319,18 @@ def _(Path, glob, pd, standardize_column_names):
 
 @app.cell
 def _(mo):
+    mo.md(r"""### Visual check of the combined data""")
+    return
+
+
+@app.cell
+def check_raw_data(processed_data):
+    processed_data
+    return
+
+
+@app.cell
+def _(mo):
     mo.md(
         """
     ## 3. Thermal Comfort Configuration
@@ -330,7 +342,7 @@ def _(mo):
 
 
 @app.cell
-def _(ThermalComfortConfig):
+def thermal_comfort_configuration(ThermalComfortConfig):
     # Initialize thermal comfort configuration
     thermal_comfort_config = ThermalComfortConfig(
         clothing=0.5,  # Typical office clothing (clo)
@@ -360,7 +372,7 @@ def _(mo):
 
 
 @app.cell
-def _(processed_sensor_data, validate_thermal_data):
+def data_validation(processed_sensor_data, validate_thermal_data):
     # Validate each sensor individually
     validation_results = {}
 
@@ -400,7 +412,7 @@ def _(mo):
 
 
 @app.cell
-def _(mo, processed_sensor_data, validation_results):
+def data_quality_summary(mo, processed_sensor_data, validation_results):
     # Calculate overall data quality metrics
     total_sensors = len(processed_sensor_data)
     passing_sensors = sum(1 for result in validation_results.values() if result['is_valid'])
@@ -423,21 +435,21 @@ def _(mo, processed_sensor_data, validation_results):
 
     # Create comprehensive quality summary
     quality_summary_text = "**Data Quality Summary:**\n\n"
-    quality_summary_text += f"**Overall Statistics:**\n"
+    quality_summary_text += f"**Overall Statistics:**\n\n"
     quality_summary_text += f"- Total Sensors: {total_sensors}\n"
     quality_summary_text += f"- Passing Validation: {passing_sensors}/{total_sensors} ({passing_sensors/total_sensors*100:.1f}%)\n"
     quality_summary_text += f"- Sufficient Quality: {sufficient_quality}/{total_sensors} ({sufficient_quality/total_sensors*100:.1f}%)\n\n"
 
-    quality_summary_text += "**Per-Sensor Quality Scores:**\n"
+    quality_summary_text += "**Per-Sensor Quality Scores:**\n\n"
     for sensor_id, score in quality_scores.items():
         grade = "A" if score >= 90 else "B" if score >= 80 else "C" if score >= 70 else "D" if score >= 60 else "F"
         status = "✅" if score >= 70 else "⚠️" if score >= 60 else "❌"
         quality_summary_text += f"- **{sensor_id}**: {score}/100 ({grade}) {status}\n"
 
     # Add recommendations
-    quality_summary_text += "\n**Recommendations:**\n"
+    quality_summary_text += "\n**Recommendations:**\n\n"
     if passing_sensors == total_sensors:
-        quality_summary_text += "✅ All sensors pass validation - ready for thermal comfort analysis\n"
+        quality_summary_text += "✅ All sensors pass validation - ready for thermal comfort analysis\n\n"
     else:
         quality_summary_text += "⚠️ Some sensors need attention before thermal comfort analysis\n"
 
@@ -446,7 +458,7 @@ def _(mo, processed_sensor_data, validation_results):
     else:
         quality_summary_text += "⚠️ Some sensors have insufficient data quality\n"
 
-    quality_summary_text += "\n**Next Steps:**\n"
+    quality_summary_text += "\n**Next Steps:**\n\n"
     quality_summary_text += "1. Proceed to data cleaning for sensors with quality issues\n"
     quality_summary_text += "2. Run thermal comfort calculations on validated data\n"
     quality_summary_text += "3. Generate space-level analysis and rollups\n"
@@ -468,7 +480,11 @@ def _(mo):
 
 
 @app.cell
-def _(clean_thermal_data, processed_sensor_data, thermal_comfort_config):
+def clean_per_sensor(
+    clean_thermal_data,
+    processed_sensor_data,
+    thermal_comfort_config,
+):
     """Clean each sensor individually using thermal comfort validation rules."""
     # Clean each sensor individually (correct approach)
     clean_per_sensor_cleaned_data = {}
@@ -481,7 +497,11 @@ def _(clean_thermal_data, processed_sensor_data, thermal_comfort_config):
 
 
 @app.cell
-def _(clean_thermal_data, processed_data, thermal_comfort_config):
+def clean_combined_data_compare(
+    clean_thermal_data,
+    processed_data,
+    thermal_comfort_config,
+):
     """Clean combined data for comparison."""
     # Also clean combined data for comparison
     clean_combined_cleaned_data, clean_combined_dql_entries = clean_thermal_data(processed_data, thermal_comfort_config)
@@ -489,7 +509,11 @@ def _(clean_thermal_data, processed_data, thermal_comfort_config):
 
 
 @app.cell
-def _(clean_per_sensor_cleaned_data, mo, processed_sensor_data):
+def display_persensor_cleaning_results(
+    clean_per_sensor_cleaned_data,
+    mo,
+    processed_sensor_data,
+):
     """Display per-sensor data cleaning results."""
     # Calculate totals
     display_per_sensor_total_original = 0
@@ -507,7 +531,7 @@ def _(clean_per_sensor_cleaned_data, mo, processed_sensor_data):
         display_per_sensor_results_text += f"- **{display_per_sensor_sensor_id}**: {display_per_sensor_original_count} → {display_per_sensor_cleaned_count} records ({display_per_sensor_removed_count} removed)\n"
 
     # Add totals to the same markdown block
-    display_per_sensor_results_text += f"\n**Total Per-Sensor Results:**\n"
+    display_per_sensor_results_text += f"\n**Total Per-Sensor Results:**\n\n"
     display_per_sensor_results_text += f"- Total original: {display_per_sensor_total_original}\n"
     display_per_sensor_results_text += f"- Total cleaned: {display_per_sensor_total_cleaned}\n"
     display_per_sensor_results_text += f"- Total removed: {display_per_sensor_total_original - display_per_sensor_total_cleaned}\n"
@@ -518,10 +542,14 @@ def _(clean_per_sensor_cleaned_data, mo, processed_sensor_data):
 
 
 @app.cell
-def _(clean_combined_cleaned_data, mo, processed_data):
+def display_combined_data_cleaning_results(
+    clean_combined_cleaned_data,
+    mo,
+    processed_data,
+):
     """Display combined data cleaning results."""
     # Build complete markdown text
-    display_combined_results_text = "**Combined Data Cleaning Results:**\n"
+    display_combined_results_text = "**Combined Data Cleaning Results:**\n\n"
     display_combined_results_text += f"- Original records: {len(processed_data)}\n"
     display_combined_results_text += f"- Cleaned records: {len(clean_combined_cleaned_data)}\n"
     display_combined_results_text += f"- Records removed: {len(processed_data) - len(clean_combined_cleaned_data)}\n"
@@ -532,7 +560,7 @@ def _(clean_combined_cleaned_data, mo, processed_data):
 
 
 @app.cell
-def _(clean_per_sensor_dql_entries, mo):
+def display_dql_entries(clean_per_sensor_dql_entries, mo):
     """Display Data Quality Log (DQL) entries for all sensors."""
     # Build complete markdown text
     display_dql_results_text = "**Data Quality Log (DQL) - Tier 1 Data Cleaning (Time Gaps + RH Physics Bounds):**\n\n"
@@ -595,7 +623,12 @@ def _(mo):
 
 
 @app.cell
-def _(clean_per_sensor_dql_entries, export_dql_summary, mo, save_dql_entries):
+def demonstrate_dql_mngmt_functions(
+    clean_per_sensor_dql_entries,
+    export_dql_summary,
+    mo,
+    save_dql_entries,
+):
     """Demonstrate DQL management functions."""
     # Combine all DQL entries from all sensors
     all_dql_entries = []
@@ -643,7 +676,7 @@ def _(mo):
 
 
 @app.cell
-def _(Path, clean_per_sensor_cleaned_data, mo):
+def export_cleaned_data(Path, clean_per_sensor_cleaned_data, mo):
     # Export cleaned data (individual sensor files only - per-sensor approach)
     output_dir = Path("data/interim")
     output_dir.mkdir(exist_ok=True)
@@ -653,20 +686,29 @@ def _(Path, clean_per_sensor_cleaned_data, mo):
         output_path = output_dir / f"{export_sensor_id}_cleaned.csv"
         export_sensor_df.to_csv(output_path, index=False)
 
-    mo.md(f"✅ **Individual sensor files exported to:** `{output_dir}/`")
+    # Calculate values once to avoid redundant computations
+    export_num_sensor_files = len(clean_per_sensor_cleaned_data)
+    export_total_records = sum(len(df) for df in clean_per_sensor_cleaned_data.values())
 
-    mo.md(f"\n**Summary:**")
-    mo.md(f"- Individual sensor files: {len(clean_per_sensor_cleaned_data)} files")
-    mo.md(f"- Total records across all sensors: {sum(len(df) for df in clean_per_sensor_cleaned_data.values())}")
-    mo.md(f"- Per-sensor approach: Avoids artificial gap detection issues")
+    # Consolidated markdown output
+    export_summary_text = f"""✅ **Individual sensor files exported to:** `{output_dir}/`
+
+    **Summary:**
+
+    - Individual sensor files: {export_num_sensor_files} files
+    - Total records across all sensors: {export_total_records}
+    - Per-sensor approach: Avoids artificial gap detection issues"""
+
+    mo.md(export_summary_text)
     return
 
 
 @app.cell
-def _(clean_per_sensor_cleaned_data, mo):
-    # Calculate total records across all sensors
+def summary_next_steps(clean_per_sensor_cleaned_data, mo):
+    # Calculate values once to avoid redundant computations
+    num_sensor_files = len(clean_per_sensor_cleaned_data)
     total_records = sum(len(df) for df in clean_per_sensor_cleaned_data.values())
-    
+
     mo.md(f"""
     ## 9. Summary and Next Steps
 
@@ -685,7 +727,7 @@ def _(clean_per_sensor_cleaned_data, mo):
 
     **Current Status: Week 1 - 95% Complete**
 
-    - **Individual Sensor Files**: {len(clean_per_sensor_cleaned_data)} files in `data/interim/`
+    - **Individual Sensor Files**: {num_sensor_files} files in `data/interim/`
     - **Total Records**: {total_records} records across all sensors
     - **Data Quality**: All sensors validated and cleaned according to thermal comfort standards
     - **DQL Audit Trail**: Complete data quality log saved for compliance and reporting
