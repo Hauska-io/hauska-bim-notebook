@@ -80,3 +80,10 @@ This document describes the system architecture, key technical decisions, and de
     *   **Space-Level Rollup Analysis:** Comprehensive rollup metrics including mean PMV, median PMV, PMV IQR, mean PPD, worst hour PMV, comfort percentage, and sample count for business intelligence
     *   **Performance Ranking System:** Space performance ranking sorted by mean PMV (closer to 0 is better) for actionable insights and prioritization
     *   **Business Intelligence Integration:** Enhanced capabilities for HVAC tuning, energy optimization, and maintenance prioritization through space-level comfort assessment
+
+*   **Data Mapping & Column Standardization Patterns:**
+    *   **Humidity Data Mapping Fix:** Critical fix to ensure `'Humid': 'rh_pct'` correctly maps actual humidity data from CSV files instead of defaulting to 50%. This ensures accurate thermal comfort calculations using real sensor data.
+    *   **Column Standardization Function:** Handles inconsistent CSV column names across all sensor files by mapping sensor-specific `{sensor}_avg_value` columns to standardized `avg_value` for consistent data processing.
+    *   **Data Type Preservation:** Maintains original CSV files while ensuring consistent data processing through standardized column mapping and data type validation.
+    *   **Physics Bounds Integration:** RH physics bounds cleaning automatically applies to the correctly mapped `rh_pct` column, ensuring values are capped at 0-100% range with complete DQL tracking.
+    *   **Validation Chain:** Data mapping → column standardization → physics bounds cleaning → DQL tracking creates a complete validation chain for data quality assurance.

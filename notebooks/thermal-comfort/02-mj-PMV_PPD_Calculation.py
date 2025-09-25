@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.16.1"
+__generated_with = "0.16.2"
 app = marimo.App()
 
 
@@ -62,7 +62,6 @@ def _():
         calculate_ppd,
         calculate_space_rollups,
         classify_comfort_band,
-        pd,
         plot_comfort_analysis,
         plot_comfort_distribution,
         plot_space_comparison
@@ -221,7 +220,7 @@ def _(mo):
 @app.cell
 def _(df, pd):
     if len(df) > 0:
-        print("=== Schema Validation and Preparation")
+        print("=== Schema Validation and Preparation ===")
 
         # Define required schema for PMV/PPD calculations
         schema_required_fields = [
@@ -238,7 +237,7 @@ def _(df, pd):
             print(f"⚠️ Missing Fields: {schema_missing_fields}")
 
         # Display schema summary
-        print("Schema Summary:")
+        print("\nSchema Summary:")
         print(f"- Total Records: {len(df)}")
         print(f"- Required Fields: {len(schema_required_fields)}")
         print(f"- Present Fields: {len(schema_present_fields)}")
@@ -251,7 +250,7 @@ def _(df, pd):
             print("✅ Timestamp converted to datetime")
 
         # Validate data types
-        print("Data Type Validation:")
+        print("\nData Type Validation:")
 
         # Check timestamp
         timestamp_valid = pd.api.types.is_datetime64_any_dtype(df['timestamp'])
@@ -265,7 +264,7 @@ def _(df, pd):
                 print(f"- {field}: {'✅ Numeric' if is_numeric else '⚠️ Not numeric'}")
 
         # Show sample of complete schema
-        print("Sample of Complete Schema:")
+        print("\nSample of Complete Schema:")
         schema_cols = [col for col in schema_required_fields if col in df.columns]
         print(df[schema_cols].head())
 
@@ -305,8 +304,8 @@ def _(calculate_pmv, calculate_ppd, classify_comfort_band, df, pd):
         df_with_comfort['ppd_pct'] = ppd
         df_with_comfort['comfort_band'] = comfort_band
 
-        print(f"✅ **PMV/PPD calculations completed for {len(df_with_comfort)} records**")
-        print("**Using engineered features:** clo and met values from DataFrame")
+        print(f"✅ PMV/PPD calculations completed for {len(df_with_comfort)} records")
+        print("Using engineered features:** clo and met values from DataFrame")
 
         # Show sample results
         df_with_comfort[['timestamp', 'sensor_id', 't_air_c', 'rh_pct', 'clo', 'met', 'pmv', 'ppd_pct', 'comfort_band']].head()
@@ -324,7 +323,21 @@ def _(mo):
 
 @app.cell
 def _(df_with_comfort):
-    df_with_comfort.head()
+    df_with_comfort
+    return
+
+
+@app.cell
+def _(df_with_comfort):
+    # List the unique values in the comfor_bank col of df_with_comfort
+    df_with_comfort['comfort_band'].unique().tolist()
+    return
+
+
+@app.cell
+def _(df_with_comfort):
+    # List all the columns in df_with_comfort
+    df_with_comfort.columns.tolist()
     return
 
 
@@ -353,7 +366,7 @@ def _(df_with_comfort):
         pmv_counts = df_with_comfort['comfort_band'].value_counts()
         print(pmv_counts)
     else:
-        print("❌ **No comfort analysis results available**")
+        print("❌ No comfort analysis results available")
     return
 
 
@@ -379,12 +392,12 @@ def _(calculate_space_rollups, df_with_comfort, pd):
         rollups_df = pd.DataFrame(rollups)
 
         print("Space-Level Comfort Rankings")
-        print("Ranked by Mean PMV (closer to 0 is better):")
+        print("Ranked by Mean PMV (closer to 0 is better):\n\n")
 
         # Sort by mean PMV (closer to 0 is better)
         rollups_sorted = rollups_df.sort_values('mean_pmv', key=abs)
-        rollups_sorted[['space_id', 'mean_pmv', 'mean_ppd', 'comfort_percentage', 'sample_count']]
-        print(rollups_sorted.head())
+        rollups_sorted_df = rollups_sorted[['space_id', 'mean_pmv', 'mean_ppd', 'comfort_percentage', 'sample_count']]
+        print(rollups_sorted_df.head())
     else:
         print("❌ No space-level analysis available")
         rollups_df = pd.DataFrame()

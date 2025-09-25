@@ -200,6 +200,21 @@ This document tracks the current state of work. It serves as a snapshot of ongoi
         *   Created space comparison table with actionable insights for building performance optimization
         *   Enhanced business intelligence capabilities for HVAC tuning, energy optimization, and maintenance prioritization
 
+*   **Recent Accomplishments: Humidity Data Mapping & Bounds Cleaning Verification (COMPLETED)**
+    1.  **✅ Humidity Data Mapping Fix - COMPLETED:**
+        *   Fixed critical humidity mapping issue: `'Humid': 'rh_pct'` now correctly maps actual humidity data
+        *   Resolved issue where humidity was defaulting to 50% instead of using real sensor data
+        *   Updated column mapping to use actual `Humid` column from CSV files for accurate thermal comfort calculations
+        *   Verified humidity data contains realistic values (e.g., 66.37%, 41.96%, 92.15%, 74.32%)
+    2.  **✅ Humidity Bounds Cleaning Verification - COMPLETED:**
+        *   Confirmed RH physics bounds cleaning is already properly implemented and working correctly
+        *   Verified `clean_thermal_data()` function applies bounds cleaning to `rh_pct` column:
+            *   Values > 100% → capped to 100%
+            *   Values < 0% → clipped to 0%
+        *   Confirmed complete DQL tracking for all humidity corrections with original/cleaned values
+        *   Validated that humidity bounds cleaning works seamlessly with the mapping fix
+        *   Ensured PMV/PPD calculations will use real, cleaned humidity data for accurate results
+
 *   **Current Status: Week 1 — Data Preconditions & Prototype Skeleton (COMPLETED)**
     1.  **✅ Research & Literature Review (Week 1) - COMPLETED:**
         *   Literature review on thermal comfort standards (ASHRAE 55-2023, ISO 7730)
@@ -220,6 +235,7 @@ This document tracks the current state of work. It serves as a snapshot of ongoi
         *   ✅ Time gaps cleaning (Tier 1, Bullet Point 2) - COMPLETED
         *   ✅ Marimo cell consolidation and display optimization - COMPLETED
         *   ✅ Complete DQL structure (Tier 1, Bullet Point 5) - COMPLETED
+        *   ✅ Humidity data mapping fix and bounds cleaning verification - COMPLETED
         *   ❌ Temperature bounds cleaning (Tier 1, Bullet Point 3) - SKIPPED
         *   ❌ Air speed bounds cleaning (Tier 1, Bullet Point 4) - SKIPPED
     4.  **✅ Marimo Skeleton (Week 1) - COMPLETED:**
