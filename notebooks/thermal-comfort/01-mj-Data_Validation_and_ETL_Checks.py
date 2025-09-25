@@ -287,6 +287,7 @@ def data_loading_preprocessing(Path, glob, pd, standardize_column_names):
         column_mapping = {
             'avg_value': 't_air_c',  # Primary temperature
             'Temp': 't_air_secondary',  # Secondary temperature
+            'Humid': 'rh_pct',  # Relative humidity (CRITICAL FIX)
             'Pressure': 'pressure_hpa'  # Keep pressure for reference
         }
 
@@ -296,16 +297,24 @@ def data_loading_preprocessing(Path, glob, pd, standardize_column_names):
 
         # Add missing thermal comfort columns with defaults
         if 'rh_pct' not in df_standardized.columns:
-            df_standardized['rh_pct'] = 50.0  # Default 50% RH
+            df_standardized['rh_pct'] = 50.0  # Default 50% RH (fallback only)
         if 'air_speed_ms' not in df_standardized.columns:
             df_standardized['air_speed_ms'] = 0.1  # Default 0.1 m/s
 
         # Sort by timestamp
         df_standardized = df_standardized.sort_values('timestamp').reset_index(drop=True)
 
+        # Clean up columns - keep only essential and useful columns
+        essential_columns = ['timestamp', 't_air_c', 'rh_pct', 'air_speed_ms']
+        optional_columns = ['t_air_secondary', 'pressure_hpa']
+
+        # Keep essential columns and any optional columns that exist
+        final_columns = essential_columns + [col for col in optional_columns if col in df_standardized.columns]
+        df_standardized = df_standardized[final_columns]
+
         processed_sensor_data[sensor_name] = df_standardized
 
-        print(f"✅ {sensor_name}: {len(df_standardized)} records loaded")
+        print(f"✅ {sensor_name}: {len(df_standardized)} records loaded, {len(final_columns)} columns kept")
 
     # Also create combined dataset for comparison
     all_dataframes = list(processed_sensor_data.values())
@@ -326,6 +335,43 @@ def _(mo):
 @app.cell
 def check_raw_data(processed_data):
     processed_data
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""### Column Cleanup and Data Quality Validation""")
+    return
+
+
+@app.cell
+def _(processed_data):
+    # Display column information and data quality
+    print("=== COLUMN CLEANUP RESULTS ===")
+    print(f"Final columns: {list(processed_data.columns)}")
+    print(f"Total columns: {len(processed_data.columns)}")
+
+    # Validate humidity data (critical fix)
+    if 'rh_pct' in processed_data.columns:
+        rh_stats = processed_data['rh_pct'].describe()
+        print(f"\n=== HUMIDITY DATA VALIDATION ===")
+        print(f"RH Statistics:")
+        print(f"  - Count: {rh_stats['count']:.0f}")
+        print(f"  - Mean: {rh_stats['mean']:.1f}%")
+        print(f"  - Min: {rh_stats['min']:.1f}%")
+        print(f"  - Max: {rh_stats['max']:.1f}%")
+        print(f"  - Range: {rh_stats['max'] - rh_stats['min']:.1f}%")
+
+        # Check for default values (indicates mapping issue)
+        default_rh_count = (processed_data['rh_pct'] == 50.0).sum()
+        if default_rh_count > 0:
+            print(f"  - ⚠️ WARNING: {default_rh_count} records with default 50% RH")
+        else:
+            print(f"  - ✅ SUCCESS: Using actual humidity data (no default values)")
+
+    # Display sample of cleaned data
+    print(f"\n=== SAMPLE OF CLEANED DATA ===")
+    print(processed_data.head())
     return
 
 
@@ -660,6 +706,13 @@ def demonstrate_dql_mngmt_functions(
     dql_management_text += f"- `export_dql_summary()`: Generate DQL summary statistics\n\n"
 
     mo.md(dql_management_text)
+    return
+
+
+@app.cell
+def _(clean_combined_cleaned_data):
+    ### Visual Check for all datasets .head() before exporting
+    clean_combined_cleaned_data
     return
 
 
