@@ -484,11 +484,17 @@ def _(mo):
     **Completed in This Notebook:**
 
     ✅ Data loading from cleaned sensor files (per-sensor approach)
+
     ✅ Feature engineering (mrt_c, clo, met, room_id, zone_id)
+
     ✅ Complete input data schema validation
+
     ✅ PMV/PPD calculations using Fanger's equations
+
     ✅ Comfort band classification (ASHRAE 55-2023)
+
     ✅ Space-level rollup analysis and performance ranking
+
     ✅ Per-sensor export to prototype zone reports
 
     **Key Results:**
