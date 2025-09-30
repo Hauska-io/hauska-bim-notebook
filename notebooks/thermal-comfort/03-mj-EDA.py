@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.16.2"
+__generated_with = "0.16.3"
 app = marimo.App(width="full", app_title="")
 
 
@@ -79,11 +79,19 @@ def _(Path, pd):
     data_dir = Path("data/processed")
     sensor_files = list(data_dir.glob("*_EMY_thermal_comfort.csv"))
 
+    attic_df = pd.read_csv(data_dir / "ATTC_EMY_thermal_comfort.csv")
+    basement_df = pd.read_csv(data_dir / "BASE_EMY_thermal_comfort.csv")
     bath_df = pd.read_csv(data_dir / "bath_EMY_thermal_comfort.csv")
     garage_df = pd.read_csv(data_dir / "GARG_EMY_thermal_comfort.csv")
-    kitchen_df = pd.read_csv(data_dir / "KZNA_EMY_thermal_comfort.csv")
+    kitchen_df = pd.read_csv(data_dir / "KITC_EMY_thermal_comfort.csv")
+    kitchen1_df = pd.read_csv(data_dir / "KZNA_EMY_thermal_comfort.csv")
+    kitchen2_df = pd.read_csv(data_dir / "KZNA2_EMY_thermal_comfort.csv")
     office_df = pd.read_csv(data_dir / "OFFC_EMY_thermal_comfort.csv")
+    study_df = pd.read_csv(data_dir / "STUDY_EMY_thermal_comfort.csv")
     yard_df = pd.read_csv(data_dir / "YARD_EMY_thermal_comfort.csv")
+    yard2_df = pd.read_csv(data_dir / "YARD2_EMY_thermal_comfort.csv")
+    yard3_df = pd.read_csv(data_dir / "YARD3_EMY_thermal_comfort.csv")
+    yard4_df = pd.read_csv(data_dir / "YARD4_EMY_thermal_comfort.csv")
     bed1_df = pd.read_csv(data_dir / "YPN_EMY_thermal_comfort.csv")
     bed2_df = pd.read_csv(data_dir / "YPN2_EMY_thermal_comfort.csv")
     bed3_df = pd.read_csv(data_dir / "YPN3_EMY_thermal_comfort.csv")
@@ -114,7 +122,7 @@ def _(mo):
 @app.cell
 def _(combined_sensor_data):
     # Display summary statistics
-    combined_sensor_data.describe(include='all')
+    combined_sensor_data.describe()
     return
 
 

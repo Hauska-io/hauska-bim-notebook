@@ -84,6 +84,8 @@ This document describes the system architecture, key technical decisions, and de
 *   **Data Mapping & Column Standardization Patterns:**
     *   **Humidity Data Mapping Fix:** Critical fix to ensure `'Humid': 'rh_pct'` correctly maps actual humidity data from CSV files instead of defaulting to 50%. This ensures accurate thermal comfort calculations using real sensor data.
     *   **Column Standardization Function:** Handles inconsistent CSV column names across all sensor files by mapping sensor-specific `{sensor}_avg_value` columns to standardized `avg_value` for consistent data processing.
+    *   **Complete Sensor Coverage:** Verified comprehensive coverage of all sensor-specific `_avg_value` patterns: GARG, KZNA, OFFC, YARD, YPN, YPN2, YPN3, bath, STUDY. Dynamic fallback mapping handles any future sensor-specific columns ending with `_avg_value`.
+    *   **Robust Data Loading:** Enhanced `standardize_column_names` function with dynamic handling and comprehensive logging for transparency in column mapping process. Ensures data loading works correctly for all 17 CSV files in data/external directory.
     *   **Data Type Preservation:** Maintains original CSV files while ensuring consistent data processing through standardized column mapping and data type validation.
     *   **Physics Bounds Integration:** RH physics bounds cleaning automatically applies to the correctly mapped `rh_pct` column, ensuring values are capped at 0-100% range with complete DQL tracking.
     *   **Validation Chain:** Data mapping → column standardization → physics bounds cleaning → DQL tracking creates a complete validation chain for data quality assurance.

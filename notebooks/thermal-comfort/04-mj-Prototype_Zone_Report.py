@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.16.2"
+__generated_with = "0.16.3"
 app = marimo.App(width="full")
 
 
@@ -14,7 +14,7 @@ def _():
 def _(mo):
     mo.md(
         r"""
-    # Report Prototype
+    # Thermal Comfort Zone Report Prototype
     ---
     """
     )
@@ -28,7 +28,6 @@ def _(mo):
         value=False,  # Set to FALSE to hide comprehensive report structure by default
         label="📄 Show PDF Export Structure"
     )
-    pdf_structure_toggle
     return (pdf_structure_toggle,)
 
 
@@ -56,10 +55,18 @@ def _(Path):
     COMBINED_CSV = data_dir / "combined_thermal_comfort.csv"
 
     DATASETS = {
+        "attic": data_dir / "ATTC_EMY_thermal_comfort.csv",
+        "basement": data_dir / "BASE_EMY_thermal_comfort.csv",
+        "kitchen": data_dir / "KITC_EMY_thermal_comfort.csv",
+        "kitchen_2": data_dir / "KZNA2_EMY_thermal_comfort.csv",
+        "study": data_dir / "STUDY_EMY_thermal_comfort.csv",
+        "yard_2": data_dir / "YARD2_EMY_thermal_comfort.csv",
+        "yard_3": data_dir / "YARD3_EMY_thermal_comfort.csv",
+        "yard_4": data_dir / "YARD4_EMY_thermal_comfort.csv",
         "office": data_dir / "OFFC_EMY_thermal_comfort.csv",
         "bath": data_dir / "bath_EMY_thermal_comfort.csv",
         "garage": data_dir / "GARG_EMY_thermal_comfort.csv",
-        "kitchen": data_dir / "KZNA_EMY_thermal_comfort.csv",
+        "kitchen_1": data_dir / "KZNA_EMY_thermal_comfort.csv",
         "yard": data_dir / "YARD_EMY_thermal_comfort.csv",
         "bed_1": data_dir / "YPN_EMY_thermal_comfort.csv",
         "bed_2": data_dir / "YPN2_EMY_thermal_comfort.csv",
@@ -71,6 +78,14 @@ def _(Path):
 
     # Room ID mapping for clear zone names
     ROOM_MAPPING = {
+        'ATTC_EMY': 'Attic',
+        'BASE_EMY': 'Basement',
+        'KITC_EMY': 'Kitchen',
+        'KZNA2_EMY': 'Kitchen 2',
+        'STUDY_EMY': 'Study',
+        'YARD2_EMY': 'Yard 2',
+        'YARD3_EMY': 'Yard 3',
+        'YARD4_EMY': 'Yard 4',
         'KZNA_EMY': 'Kitchen',
         'GARG_EMY': 'Garage', 
         'YPN2_EMY': 'Bedroom 2',
@@ -124,7 +139,7 @@ def _(DATASETS, EXPECTED_COLS, pd):
         return df[EXPECTED_COLS].copy()
 
     frames = []
-    for room, path in DATASETS.items():
+        for room, path in DATASETS.items():
         if path.exists():
             print(f"Loading data from: {path}")
             frames.append(_read_csv(path, room_hint=room))
@@ -412,83 +427,6 @@ def _(mo):
     return
 
 
-@app.cell(disabled=True, hide_code=True)
-def _(ZONE_FIELD, alt, date_range, df, threshold):
-    # Visuals: Hours of Discomfort by zone
-    viz_zone_field = ZONE_FIELD if ZONE_FIELD in df.columns else "room_id"
-    if df.empty:
-        discomfort_hist = alt.Chart().mark_bar()
-    else:
-        if date_range.value is not None:
-            viz_start_date, viz_end_date = date_range.value
-            viz_mask = (df["timestamp"].dt.date >= viz_start_date) & (df["timestamp"].dt.date <= viz_end_date)
-            viz_dff = df.loc[viz_mask].copy()
-        else:
-            viz_dff = df.copy()
-
-        if "ppd_pct" in viz_dff.columns:
-            viz_dff["within_80ppd"] = viz_dff["ppd_pct"] <= float(threshold.value)
-
-        # Sample data to avoid Altair row limit (20,000 rows)
-        if len(viz_dff) > 15000:
-            # Sample every nth row to get approximately 10,000 rows
-            sample_rate = len(viz_dff) // 10000
-            viz_dff = viz_dff.iloc[::sample_rate].copy()
-            print(f"Sampled discomfort data to {len(viz_dff)} rows for visualization")
-
-        plot_df = (viz_dff.assign(discomfort=(~viz_dff["within_80ppd"]).astype(int))
-                          .groupby([viz_zone_field, "date"], as_index=False)["discomfort"].sum())
-
-        discomfort_hist = (alt.Chart(plot_df)
-                          .mark_bar()
-                          .encode(
-                              x=alt.X("discomfort:Q", title="Hours of Discomfort per Day"),
-                              y=alt.Y(f"{viz_zone_field}:N", sort="-x", title="Zone"),
-                              tooltip=[viz_zone_field, "discomfort"]
-                          )
-                          .properties(width=500, height=300, title="Hours of Discomfort (by zone, per day)"))
-
-    discomfort_hist
-    return
-
-
-@app.cell(disabled=True, hide_code=True)
-def _(ZONE_FIELD, alt, date_range, df):
-    # Visuals: PMV time-series (small multiples)
-    pmv_zone_field = ZONE_FIELD if ZONE_FIELD in df.columns else "room_id"
-    if df.empty:
-        pmv_sm = alt.Chart().mark_line()
-    else:
-        if date_range.value is not None:
-            pmv_start_date, pmv_end_date = date_range.value
-            pmv_mask = (df["timestamp"].dt.date >= pmv_start_date) & (df["timestamp"].dt.date <= pmv_end_date)
-            pmv_dff = df.loc[pmv_mask].copy()
-        else:
-            pmv_dff = df.copy()
-
-        # Sample data to avoid Altair row limit (20,000 rows)
-        if len(pmv_dff) > 15000:
-            # Sample every nth row to get approximately 10,000 rows
-            pmv_sample_rate = len(pmv_dff) // 10000
-            pmv_dff = pmv_dff.iloc[::pmv_sample_rate].copy()
-            print(f"Sampled PMV data to {len(pmv_dff)} rows for visualization")
-
-        pmv_sm = (alt.Chart(pmv_dff)
-                 .mark_line()
-                 .encode(
-                     x=alt.X("timestamp:T", title="Time"),
-                     y=alt.Y("pmv:Q", title="PMV"),
-                     color=alt.Color(f"{pmv_zone_field}:N", legend=None),
-                     facet=alt.Facet(f"{pmv_zone_field}:N", columns=3, title=None),
-                     tooltip=[pmv_zone_field, "timestamp:T", "pmv:Q", "ppd_pct:Q"]
-                 )
-                 .properties(width=250, height=150, title="PMV over time (small multiples)")
-                 )
-
-    pmv_sm
-    return
-
-
 @app.cell
 def _(datetime, mo, pdf_structure_toggle, zone_report):
     # Export Functions (always visible)
@@ -752,6 +690,28 @@ def _(mo):
     mo.md("""
     ### PMV Time Series Analysis
     """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(
+        r"""
+    #### PMV Comfort Band Definitions
+
+    **Predicted Mean Vote (PMV) Ranges:**
+
+    - **-3 to -2:** Very Cold ❄️
+    - **-2 to -1:** Cold 🥶  
+    - **-1 to -0.5:** Cool 😌
+    - **-0.5 to +0.5:** Comfortable ✅ (Optimal)
+    - **+0.5 to +1:** Warm 😅
+    - **+1 to +2:** Hot 🥵
+    - **+2 to +3:** Very Hot 🔥
+
+    **Target:** PMV values should be as close to 0 as possible for optimal thermal comfort.
+    """
+    )
     return
 
 
