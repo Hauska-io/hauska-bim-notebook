@@ -12,7 +12,13 @@ def _():
 
 @app.cell
 def _(mo):
-    mo.md(r"""# Thermal Comfort Zone Report Prototype Demo Video""")
+    mo.md(
+        r"""
+    # Thermal Comfort Zone Report Prototype Demo 
+
+    <!-- Video -->
+    """
+    )
     return
 
 
@@ -24,11 +30,11 @@ def _(mo):
 
     #IoT Sensors ➡ Simulation ➡ Revit ➡ **DASHBOARD** ➡ PDF Report
 
-    Note:
+    <!-- Note:
     The followings are not part of the demo video
     - IoT Sensors
     - Simulations
-    - Revit
+    - Revit -->
     """
     )
     return
@@ -73,8 +79,6 @@ def _(mo):
 
     - Revit integration will bring full 3D context in the next phase.
     And while the PDF today is text-and-tables first, it will be expanded with visual overlays and Revit snapshots in production.
-
-
     """
     )
     return
