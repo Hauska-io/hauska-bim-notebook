@@ -40,8 +40,15 @@ def standardize_column_names(df: pd.DataFrame) -> pd.DataFrame:
         'YPN2_avg_value': 'avg_value',
         'YPN3_avg_value': 'avg_value',
         'bath_avg_value': 'avg_value',  # In case it exists
+        'STUDY_avg_value': 'avg_value',  # Added missing STUDY sensor mapping
         'avg_value': 'avg_value'  # Already correct
     }
+    
+    # Also handle any other sensor-specific _avg_value columns dynamically
+    for col in standardized_df.columns:
+        if col.endswith('_avg_value') and col not in column_mapping:
+            column_mapping[col] = 'avg_value'
+            logger.info(f"Added dynamic mapping: {col} -> avg_value")
     
     # Apply column mapping
     standardized_df = standardized_df.rename(columns=column_mapping)

@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.16.2"
+__generated_with = "0.16.3"
 app = marimo.App(width="medium")
 
 
@@ -109,7 +109,7 @@ def _(mo):
 
     **Data Sources:**
 
-    - House Temperature Dataset (8 sensors: bath, GARG, KZNA, OFFC, YARD, YPN, YPN2, YPN3)
+    - House Temperature Dataset (8 sensors: ATTC, BASE bath, GARG, KITC, KZNA, KZNA2, OFFC, STUDY, YARD, YARD2, YARD3, YARD4, YPN, YPN2, YPN3)
     - Time range: ~531 days of hourly data
     - Variables: Temperature, Humidity, Pressure
     """
