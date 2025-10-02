@@ -116,11 +116,26 @@ This document describes the system architecture, key technical decisions, and de
 *   **Simulation Standards Compliance Framework:**
     *   **Condensation Risk Simulation:** Follow ISO 13788 standards for surface condensation analysis. Include surface temperature analysis, material property mapping, and thermal performance calculations according to building physics standards.
     *   **Thermal Comfort Simulation:** Follow ASHRAE 55-2023 standards for thermal comfort analysis. Include PMV/PPD calculations, comfort band classification, and space-level comfort assessment according to thermal comfort standards.
+    *   **Energy Anomaly Detection Simulation:** Follow ASHRAE 90.1 standards for energy analysis and Building Data Genome methodologies for anomaly detection. Include energy consumption baselines, EUI (Energy Use Intensity) calculations, and statistical anomaly detection according to energy efficiency standards.
     *   **Soil Analysis Simulation:** Follow geotechnical engineering standards for foundation stability analysis. Include soil property mapping, foundation stability calculations, and geotechnical parameter analysis according to soil mechanics standards.
-    *   **Future Simulation Types:** Energy analysis (ASHRAE 90.1), wind analysis (ASCE 7), structural analysis (ACI/AISC), and other simulation types with appropriate standards compliance. Each simulation type must follow relevant industry standards and building codes.
+    *   **Future Simulation Types:** Wind analysis (ASCE 7), structural analysis (ACI/AISC), and other simulation types with appropriate standards compliance. Each simulation type must follow relevant industry standards and building codes.
 
 *   **Simulation Type Development Framework:**
     *   **Simulation-Specific Patterns:** Create simulation-specific handoff patterns as each simulation type is developed. Patterns will be added to this documentation as new simulation types are implemented.
     *   **Standards Integration:** Each simulation type must include appropriate standards compliance, algorithm documentation, and backend integration patterns.
     *   **Backend Service Alignment:** All simulation types must align with existing backend service patterns and database schemas for consistent integration.
     *   **Future Expansion:** Framework ready for new simulation types with flexible patterns that can be adapted to specific simulation requirements.
+
+*   **Energy Anomaly Detection Patterns:**
+    *   **Data Preprocessing Architecture:** Energy consumption data resampling (hourly/daily), missing value handling, outlier bounds checking (drop sensors with >25% anomalies flagged as invalid), and unit standardization (all kWh/kW standardized).
+    *   **Anomaly Detection Engine:** Baseline + residual method implementation with expected values from rolling mean or regression on outdoor air temperature (OAT), z-score computation and flagging system (`safe / near / risk` classification).
+    *   **Schema Design:** Standardized schema `{run_id, entity_id, ts, value, expected, residual, zscore, anomaly_flag, class}` for consistent data structure across all energy anomaly detection implementations.
+    *   **Rollup Analysis:** Per-space/meter summary calculations including percentage anomalous hours, anomaly counts, and average residual values for business intelligence and prioritization.
+    *   **Export & Integration:** JSON + CSV exports aligned with schema, Marimo dashboard with tables and anomaly trend plots, export buttons for CSV/JSON, and complete traceability with run history logging.
+    *   **Research-Driven Approach:** Comprehensive research on anomaly detection baselines (ASHRAE EUI, Building Data Genome, rolling window methods) before implementation, ensuring industry-standard approaches.
+
+*   **Multi-Feature Development Coordination:**
+    *   **Shared Infrastructure Patterns:** Leverage existing data preprocessing, Marimo notebook development, and export patterns from Thermal Comfort implementation for Energy Anomaly Detection.
+    *   **Timeline Coordination:** Thermal Comfort (completed, awaiting validation) and Energy Anomaly Detection (starting Week 1) can proceed independently with shared infrastructure components.
+    *   **Backend Integration Sequencing:** Thermal Comfort backend integration (Week 3-5) can proceed in parallel with Energy Anomaly Detection development (Week 1-5) using established handoff patterns.
+    *   **Stakeholder Communication:** Clear separation of feature status (Thermal Comfort: completed/validating, Energy Anomaly Detection: starting) with coordinated demo schedules and deliverables.

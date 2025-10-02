@@ -2,13 +2,13 @@
 
 This document tracks the current state of work. It serves as a snapshot of ongoing activities, recent decisions, and immediate next steps.
 
-*   **Current Data Science Focus:** Implementing the Thermal Comfort (PMV-PPD) feature as the new top priority, replacing Soil Analysis. This is a 5-week implementation plan to create a complete thermal comfort simulation module.
+*   **Current Data Science Focus:** Thermal Comfort (PMV-PPD) feature COMPLETED and awaiting user validation. Energy Anomaly Detection feature is now the active priority, starting Week 1 of a 5-week implementation plan.
 
 *   **Recent Changes:**
-    *   **Priority Shift to Thermal Comfort:** Confirmed that Thermal Comfort (PMV-PPD) is the new top priority, replacing Soil Analysis.
-    *   **Plan Approved:** Comprehensive 5-week implementation plan approved for immediate execution.
-    *   **Architecture Decision:** Creating a new `thermal_comfort` module within the existing data science package.
-    *   **Strategic Export Focus:** Updated export strategy from "Revit integration" to "Prototype Zone Reports" for stakeholder validation before full implementation.
+    *   **Thermal Comfort COMPLETED:** Thermal Comfort (PMV-PPD) feature fully implemented and ready for user validation. All Week 1-2 deliverables completed.
+    *   **Energy Anomaly Detection STARTED:** New priority feature beginning Week 1 (Data Preconditions & Research) with 5-week timeline.
+    *   **Feature Transition:** Seamless transition from Thermal Comfort completion to Energy Anomaly Detection start.
+    *   **Strategic Export Focus:** Thermal Comfort prototype zone reports ready for stakeholder validation while Energy Anomaly Detection begins development.
 
 *   **Recent Accomplishments: Phase 1 - Foundation & Architecture (COMPLETED)**
     1.  **✅ Thermal Comfort Module Structure Created:**
@@ -393,7 +393,7 @@ This document tracks the current state of work. It serves as a snapshot of ongoi
         *   Enhanced AI persona with standards compliance requirements for all simulation types
         *   Created simulation type framework guidelines for future development
 
-*   **Immediate Next Steps: Week 2 - E2E Marimo Prototype (COMPLETED)**
+*   **Thermal Comfort Status: COMPLETED & AWAITING VALIDATION**
     1.  **✅ Week 2 - E2E Marimo Prototype (COMPLETED):**
         *   **✅ Prototype Zone Reports:** Complete interactive zone reporting system with stakeholder-ready format
         *   **✅ Scale to ≥3 spaces:** All 8 sensor zones implemented with comprehensive validation
@@ -402,10 +402,19 @@ This document tracks the current state of work. It serves as a snapshot of ongoi
         *   **✅ Prepare Demo v0:** Ready for stakeholder presentation with professional visualizations
         *   **✅ Comprehensive Report Integration:** Collapsible comprehensive report with PDF-ready structure
         *   **✅ Data Loading Reliability:** Fixed all column mapping issues for robust data processing
-    2.  **📋 Week 3-5 Roadmap (Next Priority):**
+    2.  **📋 Thermal Comfort Next Steps (ON HOLD - AWAITING USER VALIDATION):**
         *   Week 3: Handoff prep & backlog with Jeremiah
         *   Week 4: Backend & Revit integration
         *   Week 5: Integration test, QA, and sign-off
+
+*   **Energy Anomaly Detection Status: WEEK 1 STARTING NOW**
+    1.  **🚀 Week 1 — Data Preconditions & Research (STARTING NOW):**
+        *   **📋 Confirm energy data coverage:** ≥30 days per space/meter from IoT pipeline/TimescaleDB
+        *   **📋 Audit missingness & units:** Validate all kWh/kW standardized, ≤10% gaps after resampling
+        *   **📋 Research anomaly detection baselines:** ASHRAE EUI, Building Data Genome, rolling window methods
+        *   **📋 Document assumptions:** Anomaly definition (z-score > threshold), rolling window length (7 days), missingness treatment
+        *   **📋 Draft schema skeleton:** `{run_id, entity_id, ts, value, expected, residual, zscore, anomaly_flag, class}`
+        *   **Exit criteria:** Preconditions met, assumption pack drafted
 
 *   **Strategic Export Focus Update:**
     *   **Prototype Zone Reports (Marimo):** Focus on creating prototype zone reports in Marimo for stakeholder validation before full Revit integration

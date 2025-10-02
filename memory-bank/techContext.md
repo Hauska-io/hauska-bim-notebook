@@ -17,6 +17,15 @@ This document outlines the technologies, development environment, and technical 
     *   **Development Guidelines:** Cursor Rules system for context-aware development guidance
     *   **AI Persona:** Integrated "Senior Data Scientist" AI persona for enhanced development guidance and strategic alignment.
 
+*   **Energy Anomaly Detection Technical Requirements:**
+    *   **Data Sources:** Energy consumption streams (kWh/kW per meter/space) from IoT pipeline/TimescaleDB, environmental context (outdoor temperature, occupancy proxies, calendar time-of-day/week)
+    *   **Data Quality Gates:** ≥30 days of continuous data per meter/space (≤10% gaps after resampling), units validated (all kWh/kW standardized)
+    *   **Anomaly Detection Methods:** Baseline + residual method (expected = rolling mean or regression on OAT), z-score computation and flagging (`safe / near / risk` classification)
+    *   **Schema Requirements:** Standardized schema `{run_id, entity_id, ts, value, expected, residual, zscore, anomaly_flag, class}` for consistent data structure
+    *   **Export Requirements:** JSON + CSV exports aligned with schema, Marimo dashboard with tables and anomaly trend plots, export buttons for CSV/JSON
+    *   **Traceability:** Run history logging (`run_id`, assumption_pack_version, data_path_version) for complete audit trail
+    *   **Research Dependencies:** ASHRAE EUI standards, Building Data Genome methodologies, rolling window analysis techniques
+
 *   **Revit Add-in:**
     *   **Language & Framework:** C# targeting .NET Framework 4.8+.
     *   **UI Framework:** WPF (Windows Presentation Foundation).
