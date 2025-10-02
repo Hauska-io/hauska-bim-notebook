@@ -96,3 +96,31 @@ This document describes the system architecture, key technical decisions, and de
     *   **Marimo Variable Conflict Resolution:** Unique variable naming in export loops (export_sensor_id) to prevent Marimo redefinition conflicts while maintaining clear, descriptive variable names.
     *   **Export Summary & Validation:** Comprehensive export summary with file count, total records, schema columns, and sample data display for immediate validation of export results.
     *   **Data Quality Integration:** Export includes data_quality_flag, data_path_version, and run_id for complete audit trail and version control of thermal comfort analysis results.
+
+*   **Data Science to Backend Handoff Patterns:**
+    *   **Clear Documentation & Specifications:** Document algorithm specifications, input/output schemas, performance requirements, and error handling patterns. Provide complete mathematical formulas and technical specifications for backend implementation. Include ASHRAE standards compliance, thermal comfort assumptions, and algorithm research findings.
+    *   **Reference Implementation:** Create clean, well-documented Python code with comprehensive test cases, edge case handling, and performance considerations. Include unit tests, integration tests, and validation examples. Provide authoritative reference implementation that backend developers can translate to TypeScript/SQL.
+    *   **Backend-Compatible Schema:** Ensure data types, column names, and result formats match backend entity expectations. Use consistent naming conventions and data structures that align with existing backend patterns. Export results in backend-compatible formats (CSV, JSON) with proper data types and structure for seamless integration.
+    *   **Export & Integration Ready:** Provide CSV export formats, API-ready schemas, and integration examples. Include specific backend integration code samples and performance benchmarks. Export includes project_id, space_id, timestamps, thermal comfort metrics, and data quality flags for complete audit trail.
+    *   **Validation & Testing:** Implement comprehensive data validation, error handling, and edge case management. Provide test cases for individual functions and end-to-end workflows. Include physics bounds validation, time gap handling, and data quality assessment with complete DQL tracking.
+    *   **Professional Code Quality:** Use type hints, proper logging, graceful error handling, and clear documentation. Follow existing project conventions and coding standards. Include comprehensive docstrings, inline comments, and error handling patterns that backend developers can replicate.
+    *   **Performance Considerations:** Document expected performance metrics, response times, and scalability requirements for backend implementation. Include data sampling strategies for large datasets and optimization techniques for production environments.
+    *   **Space-Level Analysis:** Provide space-level rollup analysis with performance ranking and comfort assessment. Include business intelligence capabilities for HVAC tuning, energy optimization, and maintenance prioritization through comprehensive thermal comfort metrics.
+
+*   **Backend Service Integration Patterns:**
+    *   **Authoritative Backend Pattern:** Reference `simulation.service.ts` as the authoritative backend implementation pattern for all simulation types. Follow existing backend service architecture, entity patterns, and database integration approaches. Note: Backend patterns are subject to change if not used in production.
+    *   **Entity Mapping:** Map data science outputs to `SimulationResultEntity` and related database entities. Ensure consistent data types, column names, and result formats that align with existing backend entity patterns and database schemas.
+    *   **API Contract Alignment:** Ensure handoff outputs match backend API expectations and database schemas. Export results in backend-compatible formats (CSV, JSON) with proper data types and structure for seamless backend integration.
+    *   **Database Integration:** Reference TimescaleDB for time-series data and PostgreSQL for metadata. Follow existing database schema patterns and entity relationships for consistent data storage and retrieval.
+
+*   **Simulation Standards Compliance Framework:**
+    *   **Condensation Risk Simulation:** Follow ISO 13788 standards for surface condensation analysis. Include surface temperature analysis, material property mapping, and thermal performance calculations according to building physics standards.
+    *   **Thermal Comfort Simulation:** Follow ASHRAE 55-2023 standards for thermal comfort analysis. Include PMV/PPD calculations, comfort band classification, and space-level comfort assessment according to thermal comfort standards.
+    *   **Soil Analysis Simulation:** Follow geotechnical engineering standards for foundation stability analysis. Include soil property mapping, foundation stability calculations, and geotechnical parameter analysis according to soil mechanics standards.
+    *   **Future Simulation Types:** Energy analysis (ASHRAE 90.1), wind analysis (ASCE 7), structural analysis (ACI/AISC), and other simulation types with appropriate standards compliance. Each simulation type must follow relevant industry standards and building codes.
+
+*   **Simulation Type Development Framework:**
+    *   **Simulation-Specific Patterns:** Create simulation-specific handoff patterns as each simulation type is developed. Patterns will be added to this documentation as new simulation types are implemented.
+    *   **Standards Integration:** Each simulation type must include appropriate standards compliance, algorithm documentation, and backend integration patterns.
+    *   **Backend Service Alignment:** All simulation types must align with existing backend service patterns and database schemas for consistent integration.
+    *   **Future Expansion:** Framework ready for new simulation types with flexible patterns that can be adapted to specific simulation requirements.

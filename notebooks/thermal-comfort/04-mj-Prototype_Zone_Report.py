@@ -139,7 +139,7 @@ def _(DATASETS, EXPECTED_COLS, pd):
         return df[EXPECTED_COLS].copy()
 
     frames = []
-    for room, path in DATASETS.items():
+        for room, path in DATASETS.items():
         if path.exists():
             print(f"Loading data from: {path}")
             frames.append(_read_csv(path, room_hint=room))
