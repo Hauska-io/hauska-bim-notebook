@@ -99,46 +99,138 @@ make test          # Run tests
 ├── LICENSE            <- Open-source license if one is chosen
 ├── Makefile           <- Makefile with convenience commands like `make data` or `make train`
 ├── README.md          <- The top-level README for developers using this project.
-├── .cursor/rules      <- Cursor Rules for development practices (project-wide)
-├── memory-bank        <- Project memory and context management
+├── environment.yml    <- Conda environment specification with all dependencies
+├── pyproject.toml     <- Project configuration file with package metadata for 
+│                         hauska_bim_cognitive_tool and configuration for tools like black
+├── setup.cfg          <- Configuration file for flake8
+├── uv.lock            <- UV lock file for dependency management
+│
+├── memory-bank        <- **Project memory and context management system**
+│   ├── activeContext.md       <- Current work focus and next steps
+│   ├── productContext.md      <- Why the project exists and problems it solves
+│   ├── progress.md            <- What works and what's left to build
+│   ├── projectbrief.md        <- Core requirements and goals (foundation document)
+│   ├── systemPatterns.md      <- System architecture and technical decisions
+│   └── techContext.md         <- Technologies and development setup
+│
 ├── data               <- **Data storage following data science best practices**
 │   ├── external       <- Data from third party sources (NOAA, OpenWeather, Kaggle, etc.)
 │   ├── interim        <- Intermediate data that has been transformed
 │   ├── processed      <- The final, canonical data sets for modeling
 │   └── raw            <- The original, immutable data dump
 │
-├── docs               <- A default mkdocs project; see www.mkdocs.org for details
-│   └── .cursor/rules  <- Documentation-specific Cursor Rules
+├── docs               <- **Project documentation and specifications**
+│   ├── docs/
+│   │   ├── getting-started.md              <- Getting started guide
+│   │   └── index.md                       <- Documentation index
+│   ├── mkdocs.yml                         <- MkDocs configuration
+│   ├── README.md                          <- Documentation README
+│   └── thermal_comfort_assumptions_and_compliance.md <- Thermal comfort standards
 │
-├── models             <- **Trained ML models, model predictions, and model summaries**
+├── hauska_bim_cognitive_tool   <- **Data science package with ML pipelines**
+│   ├── __init__.py             <- Makes hauska_bim_cognitive_tool a Python module
+│   ├── config.py               <- Store useful variables and configuration
+│   ├── dataset.py              <- Scripts to download or generate data (SQL integration)
+│   ├── features.py             <- Code to create features for modeling
+│   ├── modeling                
+│   │   ├── __init__.py 
+│   │   ├── predict.py          <- Code to run model inference with trained models          
+│   │   └── train.py            <- Code to train models
+│   ├── plots.py                <- Code to create visualizations
+│   └── thermal_comfort/        <- **Thermal Comfort Analysis Module (COMPLETED)**
+│       ├── __init__.py         <- Thermal comfort module initialization
+│       ├── config.py           <- Thermal comfort configuration and parameters
+│       ├── data_validation.py  <- Data quality validation and preprocessing
+│       ├── pmv_ppd.py          <- PMV/PPD calculation engine (Fanger's equations)
+│       └── visualization.py    <- Thermal comfort visualization and reporting
 │
 ├── notebooks          <- **Marimo notebooks for data science** (EDA, modeling, analysis)
 │   └── .cursor/rules  <- Marimo-specific Cursor Rules
 │
-├── pyproject.toml     <- Project configuration file with package metadata for 
-│                         hauska_bim_cognitive_tool and configuration for tools like black
+├── models             <- **Trained ML models, model predictions, and model summaries**
 │
-├── references         <- Data dictionaries, manuals, and all other explanatory materials.
+├── notebooks          <- **Marimo notebooks for data science workflows**
+│   ├── condensation-risk-simulation/
+│   │   └── 01-Data_Validation_and_ETL_Checks.py <- Condensation risk data validation
+│   ├── soil-analysis/
+│   │   └── condensation-risk-mock-up-visualization-layout-enhanced.py <- Soil analysis mockup
+│   └── thermal-comfort/        <- **Thermal Comfort Analysis Notebooks (COMPLETED)**
+│       ├── 01-mj-Data_Validation_and_ETL_Checks.py    <- Data validation and preprocessing
+│       ├── 02-mj-PMV_PPD_Calculation.py               <- PMV/PPD calculations and analysis
+│       ├── 03-mj-Combined_01_and_02_notebooks.py     <- Combined validation and calculation
+│       ├── 03-mj-EDA.py                              <- Exploratory Data Analysis
+│       ├── 04-mj-Prototype_Zone_Report.py           <- Interactive zone reporting system
+│       ├── layouts/
+│       │   └── slides.slides.json                    <- Slide layout configuration
+│       └── slides.py                                <- Presentation slides
 │
 ├── reports            <- Generated analysis as HTML, PDF, LaTeX, etc.
 │   └── figures        <- Generated graphics and figures to be used in reporting
 │
 ├── environment.yml    <- Conda environment specification with all dependencies
 │
-├── setup.cfg          <- Configuration file for flake8
-│
-└── hauska_bim_cognitive_tool   <- **Data science package** with ML pipelines
-    ├── .cursor/rules  <- Data science workflow Cursor Rules
-    ├── __init__.py             <- Makes hauska_bim_cognitive_tool a Python module
-    ├── config.py               <- Store useful variables and configuration
-    ├── dataset.py              <- Scripts to download or generate data (SQL integration)
-    ├── features.py             <- Code to create features for modeling
-    ├── modeling                
-    │   ├── __init__.py 
-    │   ├── predict.py          <- Code to run model inference with trained models          
-    │   └── train.py            <- Code to train models
-    └── plots.py                <- Code to create visualizations
+└── tests              <- **Test suite and validation**
+    └── test_data.py           <- Data validation tests
 ```
+
+### **Notebook Naming Convention (Thermal Comfort)**
+The thermal comfort notebooks follow a systematic naming pattern:
+- **`01-mj-`**: Data validation and ETL checks
+- **`02-mj-`**: PMV/PPD calculations and thermal comfort analysis  
+- **`03-mj-`**: Combined workflows and EDA
+- **`04-mj-`**: Prototype zone reports and stakeholder presentations
+
+### **Data Pipeline Flow**
+1. **External** → Raw sensor CSV files from House Temperature Dataset
+2. **Interim** → Cleaned data with physics bounds validation and time gap interpolation
+3. **Processed** → Final thermal comfort metrics (PMV/PPD) ready for analysis
+
+### **Major Milestone: Thermal Comfort Implementation (COMPLETED)**
+✅ **Week 1-2 Complete**: Full thermal comfort analysis system implemented with:
+- Complete PMV/PPD calculation engine using Fanger's equations
+- Space-level rollup analysis with performance ranking
+- Interactive zone reporting system for stakeholder validation
+- Comprehensive data quality management with DQL (Data Quality Log)
+- Professional visualizations and export capabilities
+
+## Marimo Notebook Usage Guide
+
+This section provides instructions for using the thermal comfort analysis notebooks in Marimo.
+
+### **Prerequisites**
+1. **Environment Setup**: Ensure you have the conda environment activated:
+   ```bash
+   conda activate hauska-bim
+   ```
+
+2. **Marimo Server**: Start the Marimo server:
+   ```bash
+   marimo run notebooks/thermal-comfort/
+   ```
+
+3. **Data Availability**: Verify that data files are present in `data/external/` directory
+
+### **Quick Start**
+For detailed workflow instructions, see: **[Thermal Comfort Notebook Workflow](notebooks/thermal-comfort/README.md)**
+
+### **Interactive Features**
+- **UI Controls**: Date range selection, comfort thresholds, zone filtering
+- **Data Quality Management**: DQL tracking, physics bounds validation
+- **Export Capabilities**: CSV exports and PDF report generation
+
+### **Notebook Overview**
+The thermal comfort analysis follows a systematic workflow:
+
+1. **`01-mj-Data_Validation_and_ETL_Checks.py`** - Data quality assessment and preprocessing
+2. **`02-mj-PMV_PPD_Calculation.py`** - Thermal comfort calculations using Fanger's equations
+3. **`03-mj-EDA.py`** - Exploratory data analysis and visualization
+4. **`04-mj-Prototype_Zone_Report.py`** - Interactive zone reporting system
+
+### **Key Outputs**
+- **PMV/PPD Metrics**: Thermal comfort analysis using ASHRAE 55-2023 standards
+- **Zone Performance Rankings**: Space-level comfort assessment and optimization insights
+- **Interactive Reports**: Stakeholder-ready dashboards and PDF exports
+- **Data Quality Logs**: Complete audit trail for all data processing operations
 
 --------
 
