@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.16.3"
+__generated_with = "0.16.4"
 app = marimo.App(width="full")
 
 
@@ -811,6 +811,24 @@ def _(df, mo, run_date, run_id, threshold):
 
     **End of Comprehensive Zone Report**
     """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(
+        r"""
+    # Next Steps and Furhter Improvement
+
+    1. Record/log missing hours due to several reasons (sensor offline, data gaps, etc)
+    2. Improve top driver analysis with more robust statistics
+    3. Integrate real-time data sources for live monitoring
+    4. Expand comfort model to include adaptive comfort and seasonal variations
+    5. Integrate with HVAC control systems for automated adjustments
+    6. Enhance visualizations with more interactivity and drill-down capabilities
+    7. Incorporate user feedback for comfort perception validation
+    """
+    )
     return
 
 
