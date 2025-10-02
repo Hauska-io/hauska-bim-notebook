@@ -414,7 +414,31 @@ This document tracks the current state of work. It serves as a snapshot of ongoi
         *   **📋 Research anomaly detection baselines:** ASHRAE EUI, Building Data Genome, rolling window methods
         *   **📋 Document assumptions:** Anomaly definition (z-score > threshold), rolling window length (7 days), missingness treatment
         *   **📋 Draft schema skeleton:** `{run_id, entity_id, ts, value, expected, residual, zscore, anomaly_flag, class}`
+        *   **📋 Data Preconditions Gate:** Energy consumption streams ≥30 days per meter/space, missing data rate ≤10% after resampling, units confirmed (all kWh/kW), timestamps standardized to ISO-8601, sensor IDs mapped to project element IDs
+        *   **📋 Assumption Pack v0:** Lock baseline method, z-score threshold, rolling window length, missingness strategy
         *   **Exit criteria:** Preconditions met, assumption pack drafted
+    2.  **📋 Week 2 — Data Foundation & Prototype Skeleton:**
+        *   **📋 Implement data resampling & preprocessing:** Handle missing values, outlier bounds checking, unit standardization
+        *   **📋 Build Marimo skeleton:** Load data for 2-3 meters, plot consumption vs. baseline
+        *   **📋 Draft schema:** `{run_id, entity_id, ts, value, expected, residual, zscore, anomaly}`
+        *   **Exit criteria:** Prototype anomaly plots visible; schema skeleton ready
+    3.  **📋 Week 3 — End-to-End (E2E) Prototype:**
+        *   **📋 Scale to ≥5 meters/spaces:** Expand beyond initial 2-3 meters
+        *   **📋 Add anomaly rule engine:** Z-score threshold + rolling residual implementation
+        *   **📋 Add per-space summary:** Counts/% anomalies for business intelligence
+        *   **📋 Demo v0 to stakeholders:** Present E2E anomaly pipeline
+        *   **Exit criteria:** E2E anomaly pipeline stable
+    4.  **📋 Week 4 — Validation & Rollups:**
+        *   **📋 Validate anomalies vs. weather/occupancy context:** Cross-reference with environmental data
+        *   **📋 Add rankings:** Most anomalous spaces identification
+        *   **📋 Freeze schema v1:** With rollup fields for comprehensive analysis
+        *   **Exit criteria:** Schema stable; backlog tickets for integration opened
+    5.  **📋 Week 5 — Report Generation & Revit Prep:**
+        *   **📋 Build Marimo dashboard:** Anomaly log + trend plots + summary tables
+        *   **📋 Export CSV/JSON:** Confirm schema matches DB spec
+        *   **📋 Prepare Promote-to-Revit handoff:** Parameter mapping, color rules, minimal test fetch
+        *   **📋 Promote-to-Revit Checklist:** Schema v1 frozen, sample payloads generated, results validated for ≥3 spaces/meters, classification mapping defined, run history logging enabled, backlog tickets created
+        *   **Exit criteria:** Demo v1 anomaly dashboard; outputs integration-ready
 
 *   **Strategic Export Focus Update:**
     *   **Prototype Zone Reports (Marimo):** Focus on creating prototype zone reports in Marimo for stakeholder validation before full Revit integration

@@ -133,9 +133,22 @@ This document describes the system architecture, key technical decisions, and de
     *   **Rollup Analysis:** Per-space/meter summary calculations including percentage anomalous hours, anomaly counts, and average residual values for business intelligence and prioritization.
     *   **Export & Integration:** JSON + CSV exports aligned with schema, Marimo dashboard with tables and anomaly trend plots, export buttons for CSV/JSON, and complete traceability with run history logging.
     *   **Research-Driven Approach:** Comprehensive research on anomaly detection baselines (ASHRAE EUI, Building Data Genome, rolling window methods) before implementation, ensuring industry-standard approaches.
+    *   **Data Preconditions Gate:** Energy consumption streams ≥30 days per meter/space, missing data rate ≤10% after resampling, units confirmed (all kWh/kW), timestamps standardized to ISO-8601, sensor IDs mapped to project element IDs.
+    *   **Assumption Pack Versioning:** Lock baseline method, z-score threshold, rolling window length, missingness strategy with `assumption_pack_version` for complete traceability.
+    *   **Promote-to-Revit Checklist:** Schema v1 frozen and documented, sample JSON and CSV payloads generated, results validated for at least 3 spaces/meters, classification mapping defined (`safe`, `near`, `risk`), run history logging enabled (`run_id`, versions), backlog tickets created (Revit importer, parameter bindings, color rules, UI panel).
 
 *   **Multi-Feature Development Coordination:**
     *   **Shared Infrastructure Patterns:** Leverage existing data preprocessing, Marimo notebook development, and export patterns from Thermal Comfort implementation for Energy Anomaly Detection.
     *   **Timeline Coordination:** Thermal Comfort (completed, awaiting validation) and Energy Anomaly Detection (starting Week 1) can proceed independently with shared infrastructure components.
     *   **Backend Integration Sequencing:** Thermal Comfort backend integration (Week 3-5) can proceed in parallel with Energy Anomaly Detection development (Week 1-5) using established handoff patterns.
     *   **Stakeholder Communication:** Clear separation of feature status (Thermal Comfort: completed/validating, Energy Anomaly Detection: starting) with coordinated demo schedules and deliverables.
+
+*   **DoR/DoD Summary Table Pattern:**
+    *   **Inputs:** Energy data streams (kWh/kW) + context (Temp, occupancy proxy, calendar) - used consistently in pipeline
+    *   **Data Quality Gates:** ≥30 days, ≤10% gaps, validated units - preprocessing applied, gaps handled
+    *   **Assumptions:** Thresholds, rolling window length, missingness strategy documented - assumptions logged (`assumption_pack_version`)
+    *   **Schema:** Draft schema `{run_id, entity_id, ts, value, expected, residual, zscore, anomaly_flag, class}` - frozen schema v1, JSON + CSV export
+    *   **Processing:** Resampling & preprocessing implemented - anomaly detection pipeline stable (rolling baseline + z-score)
+    *   **Outputs:** Draft per-point anomaly log - per-point + per-space summary available
+    *   **Traceability:** Run ID, data path versioning set - run history fully logged
+    *   **Integration:** Schema skeleton aligned with backend expectations - sample payloads validated; Promote-to-Revit gates GREEN
