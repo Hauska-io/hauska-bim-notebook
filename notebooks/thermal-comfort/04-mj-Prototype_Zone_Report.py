@@ -819,14 +819,14 @@ def _(mo):
     mo.md(
         r"""
     # Next Steps and Furhter Improvement
-
-    1. Record/log missing hours due to several reasons (sensor offline, data gaps, etc)
-    2. Improve top driver analysis with more robust statistics
-    3. Integrate real-time data sources for live monitoring
-    4. Expand comfort model to include adaptive comfort and seasonal variations
-    5. Integrate with HVAC control systems for automated adjustments
-    6. Enhance visualizations with more interactivity and drill-down capabilities
-    7. Incorporate user feedback for comfort perception validation
+    1. Create a user flow for the dashboard report and export   
+    2. Record/log missing hours due to several reasons (sensor offline, data gaps, etc)
+    3. Improve top driver analysis with more robust statistics
+    4. Integrate real-time data sources for live monitoring
+    5. Expand comfort model to include adaptive comfort and seasonal variations
+    6. Integrate with HVAC control systems for automated adjustments
+    7. Enhance visualizations with more interactivity and drill-down capabilities
+    8. Incorporate user feedback for comfort perception validation
     """
     )
     return
