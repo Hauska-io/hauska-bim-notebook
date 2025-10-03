@@ -11,3 +11,5 @@
 - Please also clarify the (<= value) * set 20 logic — from my understanding, this should represent the PPD ≤ 20% condition (i.e., 80% of occupants satisfied). Want to ensure that’s correctly reflected in the computation.
 
 - Based on the current comfort simulations and existing data, how are we generating the predictions? Are they primarily derived from temperature, seasonal, and date-based inputs, or does the system also pull thermal properties directly from the Revit model (e.g., wall assemblies, ceiling types, glazing, insulation values, etc.) when the design is loaded? Understanding this will help us see how closely the simulation aligns with the actual building envelope and how far we can extend predictive accuracy for future modeling.
+
+- In future simulation, how can we integrate "Future Feature Discussion: Geolocation"
