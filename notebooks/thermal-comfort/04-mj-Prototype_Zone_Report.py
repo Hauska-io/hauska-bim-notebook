@@ -417,15 +417,16 @@ def _(
 
 @app.cell
 def _(mo):
-    # Inline help text
-    mo.md("""
+    mo.md(
+        f"""
     <small>
 
     💡 **Help**: If you see 0% results, this indicates building performance issues. If you checked all the above and the issue persists, please look at sensor failures, data quality, or other issues.
     Consider relaxing the threshold to 30% PPD for more realistic analysis.
 
     <small>
-    """)
+    """
+    )
     return
 
 
@@ -473,51 +474,6 @@ def _(mo):
     ---
     """
     )
-    return
-
-
-@app.cell
-def _(mo):
-    # Interactive Help Toggle
-    help_toggle = mo.ui.checkbox(
-        value=False,
-        label="❓ Show Detailed Help & Guidance"
-    )
-    return (help_toggle,)
-
-
-@app.cell
-def _(help_toggle, mo):
-    # Interactive Help Content
-    if help_toggle.value:
-        mo.md("""
-        ## 🆘 Understanding Your Thermal Comfort Results
-
-        ### **0% Hours Within 80% PPD?**
-        This indicates **significant thermal comfort problems**.
-
-        **What's happening:**
-        - **PPD values**: 40-90% (very high = poor comfort conditions)
-        - **Threshold**: ≤20% PPD for 80% acceptability (ASHRAE 55-2023 standard)
-        - **Result**: 0% of hours meet comfort standards
-
-        **Why this is happening:**
-        - **Temperatures**: 18-22°C (too cold for office comfort)
-        - **PMV values**: -1.4 to -2.4 (cool to cold conditions)
-        - **Expected PMV**: Should be close to 0 for optimal comfort
-
-        **What to check:**
-        1. **HVAC System**: Is heating working properly?
-        2. **Sensor Location**: Are sensors in representative locations?
-        3. **Sensor Failure**: Check for sensor failures
-        3. **Building Performance**: Check insulation and air sealing
-        4. **Threshold Adjustment**: Consider relaxing to 30% PPD for more realistic results
-        5. **Data Quality**: Check the data quality
-
-        **Bottom line:** This 0% result provides valuable insights for building performance optimization and should be addressed as a real building issue. If you checked all the above and the issue persists, please look at sensor failures, data quality, or other issues.
-
-        ---
-        """)
     return
 
 
