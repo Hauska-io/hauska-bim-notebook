@@ -66,6 +66,7 @@
 **Deliverables Needed:**
 - [ ] **Backend schema updates** to support extended date ranges, coordinate with Jeremiah
 - [ ] **Testing** with extended date ranges
+- [x] **Prototype** edit the date range
 
 ### **Bullet Point 2: PDF Generation & Disclaimer**
 
