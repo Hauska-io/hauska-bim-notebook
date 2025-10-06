@@ -452,7 +452,8 @@ def _(mo):
           *Example: 85.2% means the zone was comfortable 85.2% of the time*
 
     - **Avg PMV**: Average Predicted Mean Vote with comfort band description \n
-          *Example: "0.8 (warm)" means slightly warm conditions, "-1.2 (cool)" means cool conditions*
+          *Example: "0.8 (warm)" means slightly warm conditions,
+                    "-1.2 (cool)" means cool conditions*
 
     - **Top Driver**: Primary factor causing thermal discomfort \n
           *Example: "High temp" indicates temperature is the main comfort issue*
@@ -642,6 +643,7 @@ def _(date_range, mo, threshold, total_hours, total_zones, zone_report):
 
     ### Overall Performance
     {f"**Average Acceptability:** {zone_report['% Hours within 80% PPD'].mean():.1f}%" if not zone_report.empty and '% Hours within 80% PPD' in zone_report.columns else "**Average Acceptability:** N/A"}
+
     {f"**Zones Meeting 80% Criterion:** {len(zone_report[zone_report['% Hours within 80% PPD'] >= 80])} out of {total_zones}" if not zone_report.empty and '% Hours within 80% PPD' in zone_report.columns else "**Zones Meeting 80% Criterion:** N/A"}
 
     ### Priority Actions
