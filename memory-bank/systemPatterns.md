@@ -143,6 +143,13 @@ This document describes the system architecture, key technical decisions, and de
     *   **Backend Integration Sequencing:** Thermal Comfort backend integration (Week 3-5) can proceed in parallel with Energy Anomaly Detection development (Week 1-5) using established handoff patterns.
     *   **Stakeholder Communication:** Clear separation of feature status (Thermal Comfort: completed/validating, Energy Anomaly Detection: starting) with coordinated demo schedules and deliverables.
 
+*   **Stakeholder Feedback Implementation Patterns:**
+    *   **Date Range Extension:** Extend simulation date ranges beyond initial constraints (2030 → 2050 cap) while maintaining indefinite capability. Fix Marimo date picker default value logic to prevent current date fallback. Resolve datetime type conflicts in date comparisons for seamless user experience.
+    *   **Strategic Disclaimer Placement:** Implement legal disclaimers strategically on Cover Page and Appendix only, using smaller font styling for professional appearance. Remove redundant disclaimers from middle sections to reduce visual clutter while maintaining legal coverage.
+    *   **User Guidance Enhancement:** Add comprehensive 0% PPD issue documentation with enhanced legend explanations, interactive help toggles, and detailed troubleshooting guidance. Update UI labels for clarity and add inline help text for immediate user support.
+    *   **Future Improvements Documentation:** Create dedicated future improvements files with comprehensive roadmaps, implementation phases, and success metrics. Move future enhancements out of feedback documents for better organization and stakeholder communication.
+    *   **Professional Presentation:** Maintain clean, professional presentation while adding comprehensive user guidance. Balance functionality with user experience to ensure stakeholder confidence and adoption.
+
 *   **DoR/DoD Summary Table Pattern:**
     *   **Inputs:** Energy data streams (kWh/kW) + context (Temp, occupancy proxy, calendar) - used consistently in pipeline
     *   **Data Quality Gates:** ≥30 days, ≤10% gaps, validated units - preprocessing applied, gaps handled
