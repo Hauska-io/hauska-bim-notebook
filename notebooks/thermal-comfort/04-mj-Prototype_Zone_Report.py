@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.16.3"
+__generated_with = "0.16.5"
 app = marimo.App(width="full")
 
 
@@ -38,12 +38,14 @@ def _():
     import pandas as pd
     import numpy as np
     import altair as alt
+    import datetime
+    import uuid
 
     import sys
     import os
     from pathlib import Path
     sys.path.append(os.path.join(os.getcwd(), '..', '..'))
-    return Path, alt, np, pd
+    return Path, alt, datetime, np, pd, uuid
 
 
 @app.cell
@@ -139,7 +141,7 @@ def _(DATASETS, EXPECTED_COLS, pd):
         return df[EXPECTED_COLS].copy()
 
     frames = []
-        for room, path in DATASETS.items():
+    for room, path in DATASETS.items():
         if path.exists():
             print(f"Loading data from: {path}")
             frames.append(_read_csv(path, room_hint=room))
@@ -226,20 +228,25 @@ def _(mo):
 
 
 @app.cell
-def _(df, mo):
+def _(datetime, df, mo):
     # Interactive UI Controls
     if df.empty:
         min_date = None
         max_date = None
+        default_value = None
     else:
         min_date = df["timestamp"].min().date()
         max_date = df["timestamp"].max().date()
+        default_value = (min_date, max_date)
+
+    #Cap the UI to 2050
+    ui_max_date = datetime.date(2050, 12, 31)
 
     date_range = mo.ui.date_range(
         label="Date range",
         start=min_date,
-        stop=max_date,
-        value=(min_date, max_date) if min_date and max_date else None,
+        stop=ui_max_date,
+        value=default_value,
     )
 
     sort_by = mo.ui.dropdown(
@@ -499,10 +506,8 @@ def _(mo):
 
 
 @app.cell
-def _(date_range, df, mo, zone_report):
+def _(date_range, datetime, df, mo, uuid, zone_report):
     # Comprehensive Zone Report - Cover Page
-    import datetime
-    import uuid
 
     # Generate report metadata
     run_id = str(uuid.uuid4())[:8]
@@ -530,7 +535,7 @@ def _(date_range, df, mo, zone_report):
 
     ---
     """)
-    return datetime, run_date, run_id, total_hours, total_zones
+    return run_date, run_id, total_hours, total_zones
 
 
 @app.cell
