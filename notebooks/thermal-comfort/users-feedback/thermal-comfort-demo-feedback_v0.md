@@ -71,9 +71,9 @@
 ### **Bullet Point 2: PDF Generation & Disclaimer**
 
 **Deliverables Needed:**
-- [ ] **Implement disclaimer** in all simulations and PDF reports
-- [ ] **Standardize PDF generation** across all simulation types
-- [ ] **Update report templates** with disclaimer
+- [x] **Implement disclaimer** in all simulations and PDF reports
+- [x] **Standardize PDF generation** across all simulation types
+- [x] **Update report templates** with disclaimer
 
 ### **Bullet Point 3: 0% PPD Issue**
 
