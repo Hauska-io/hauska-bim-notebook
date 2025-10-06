@@ -277,7 +277,7 @@ def _(datetime, df, mo):
     )
 
     threshold = mo.ui.number(
-        value=20.0, step=1.0, label="PPD threshold for 80% acceptability (<= value)"
+        value=20.0, step=1.0, label="PPD threshold (≤20% PPD = 80% satisfied)"
     )
 
     # 2x2 Grid Layout with left alignment
@@ -416,6 +416,20 @@ def _(
 
 
 @app.cell
+def _(mo):
+    # Inline help text
+    mo.md("""
+    <small>
+
+    💡 **Help**: If you see 0% results, this indicates building performance issues. If you checked all the above and the issue persists, please look at sensor failures, data quality, or other issues.
+    Consider relaxing the threshold to 30% PPD for more realistic analysis.
+
+    <small>
+    """)
+    return
+
+
+@app.cell
 def _(zone_report):
     zone_report
     return
@@ -423,9 +437,7 @@ def _(zone_report):
 
 @app.cell
 def _(DISCLAIMER_TEXT, mo):
-    mo.md(f"""
-    {DISCLAIMER_TEXT}
-    """)
+    mo.md(f"""{DISCLAIMER_TEXT}""")
     return
 
 
@@ -445,6 +457,12 @@ def _(mo):
     - **Top Driver**: Primary factor causing thermal discomfort \n
           *Example: "High temp" indicates temperature is the main comfort issue*
 
+    **Understanding 0% Results:**
+    - **0% means**: No hours meet comfort standards (significant building performance issues)
+    - **Common causes**: Too cold (18-22°C), insufficient heating, poor insulation, HVAC system problems
+    - **Action required**: Investigate HVAC system, check sensor locations, consider threshold adjustment to 30% PPD, check for sensor failures, check the data quality.
+    - **Expected PMV range**: -0.5 to +0.5 for optimal comfort
+
     **Comfort Flags:**
 
     - 🟢 >= 80% acceptability (meets ASHRAE 55-2023 80% criterion)
@@ -454,6 +472,51 @@ def _(mo):
     ---
     """
     )
+    return
+
+
+@app.cell
+def _(mo):
+    # Interactive Help Toggle
+    help_toggle = mo.ui.checkbox(
+        value=False,
+        label="❓ Show Detailed Help & Guidance"
+    )
+    return (help_toggle,)
+
+
+@app.cell
+def _(help_toggle, mo):
+    # Interactive Help Content
+    if help_toggle.value:
+        mo.md("""
+        ## 🆘 Understanding Your Thermal Comfort Results
+
+        ### **0% Hours Within 80% PPD?**
+        This indicates **significant thermal comfort problems**.
+
+        **What's happening:**
+        - **PPD values**: 40-90% (very high = poor comfort conditions)
+        - **Threshold**: ≤20% PPD for 80% acceptability (ASHRAE 55-2023 standard)
+        - **Result**: 0% of hours meet comfort standards
+
+        **Why this is happening:**
+        - **Temperatures**: 18-22°C (too cold for office comfort)
+        - **PMV values**: -1.4 to -2.4 (cool to cold conditions)
+        - **Expected PMV**: Should be close to 0 for optimal comfort
+
+        **What to check:**
+        1. **HVAC System**: Is heating working properly?
+        2. **Sensor Location**: Are sensors in representative locations?
+        3. **Sensor Failure**: Check for sensor failures
+        3. **Building Performance**: Check insulation and air sealing
+        4. **Threshold Adjustment**: Consider relaxing to 30% PPD for more realistic results
+        5. **Data Quality**: Check the data quality
+
+        **Bottom line:** This 0% result provides valuable insights for building performance optimization and should be addressed as a real building issue. If you checked all the above and the issue persists, please look at sensor failures, data quality, or other issues.
+
+        ---
+        """)
     return
 
 
@@ -556,9 +619,10 @@ def _(DISCLAIMER_TEXT, date_range, datetime, df, mo, uuid, zone_report):
     **Report Generated:** {run_date}  
     **Analysis Tool:** Hauska BIM Cognitive Tool v1.0
 
-    ---
+
 
     {DISCLAIMER_TEXT}
+    ---
     """)
     return run_date, run_id, total_hours, total_zones
 
@@ -834,7 +898,7 @@ def _(DISCLAIMER_TEXT, df, mo, run_date, run_id, threshold):
     ### Report Generation
     - **Generated**: {run_date}
     - **Run ID**: {run_id}
-    - **Export Format**: PDF (Browser Print)
+    - **Export Format**: PDF
     - **Data Version**: Static Dataset v1.0
 
     ---
