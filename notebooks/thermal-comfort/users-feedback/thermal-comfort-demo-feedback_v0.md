@@ -63,9 +63,9 @@
 
 ### **Bullet Point 1: Date Range Extension (2019-2030)**
 
-    **Deliverables Needed:**
-    - [ ] **Backend schema updates** to support extended date ranges, coordinate with Jeremiah
-    - [ ] **Testing** with extended date ranges
+**Deliverables Needed:**
+- [ ] **Backend schema updates** to support extended date ranges, coordinate with Jeremiah
+- [ ] **Testing** with extended date ranges
 
 ### **Bullet Point 2: PDF Generation & Disclaimer**
 
