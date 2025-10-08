@@ -6,15 +6,162 @@ It leverages the IoT→ETL→TimescaleDB data pipeline to identify abnormal ener
 This prototype focuses on rule/statistical-based anomaly detection (rolling baseline + z-score threshold), with validation against outdoor temperature and occupancy signals. Outputs will first be delivered via a Marimo dashboard with PDF exports, and later integrated into Revit views for color-coded element visualization.
 In this phase, the functionality will be delivered as an **on-demand simulation within Marimo and Revit**, intended for **architects and BIM managers** to visualize analytical results and anomalies on-demand as part of model-based data review.
 This is **not a live monitoring feature for facilities engineers**. Facilities/operations integration may follow in a future phase, once continuous IoT feeds are incorporated into the product roadmap.
-* * *
 
-## 🎯 Objective
-*   Detect unusual energy consumption patterns using historical baselines and contextual features.
-*   Provide both **point-level anomaly logs** and **space/meter-level summaries**.
-*   Enable facilities teams to identify operational inefficiencies, wasted energy, or faults.
-*   Deliver outputs in a structured schema for **integration into the BIM/Revit add-in**.
-*   Enable **Revit users (architects, BIM managers)** to generate anomaly insights **on-demand** for model validation and post-occupancy performance insight.
-*   Reserve **live monitoring for facilities engineers** as a **future scope** once sufficient real-time data and operational integrations are available.
+**Objectives:**
+
+* Detect unusual energy consumption patterns using historical baselines and contextual features.
+* Provide point-level anomaly logs and aggregated space/meter-level summaries.
+* Deliver insights for post-occupancy performance review and energy optimization.
+* Establish a reproducible and explainable baseline for future ML development. 
+---
+
+## **Feature Intent — What Users Should Understand**
+
+**Plain Definition:**
+Energy Anomaly Detection automatically analyzes building energy data (kWh or kW readings) to identify **unusual consumption behavior** across spaces, meters, or entire buildings.
+It compares real consumption against a statistically generated baseline to detect when performance deviates from expected conditions.
+
+Examples include:
+• A zone using more energy than expected given the outdoor temperature.
+• A meter showing a spike during low occupancy periods.
+• A gradual drift suggesting sensor drift or equipment inefficiency.
+
+**User Value:**
+
+* **Architects / BIM Managers:** Validate design intent and envelope performance by detecting zones with abnormal energy behavior.
+* **Facility Managers:** Detect operational inefficiencies early before they impact energy cost or comfort.
+* **Data Science Team:** Establish reproducible, explainable baselines to prepare for future machine-learning development.
+
+**In Revit / Marimo Context:**
+
+* Users trigger the analysis **on demand** (not real-time).
+* Results appear as **color-coded Revit spaces** and **Marimo PDF/CSV summaries** indicating *Normal*, *Deviation*, or *Anomaly*.
+* Every run is version-controlled using `run_id` and `assumption_pack_version` to ensure reproducibility and audit traceability.
+
+---
+
+## **Problem 1 – Defining the “Normal Energy Behavior Baseline”**
+
+### **Problem Statement**
+
+The immediate challenge is to define what constitutes *“normal”* energy behavior in a building given the variability of temperature, occupancy, and schedule.
+Without a validated baseline, the detection logic may:
+• Misclassify natural variations as anomalies (false positives).
+• Miss early-stage inefficiencies or drift (false negatives).
+
+This first phase focuses on **statistical and rule-based methods** (rolling mean, z-score, and temperature-adjusted regression) to establish a reliable baseline for anomaly detection.
+**Machine learning models are deferred to a later phase** once sufficient time-series data and validated anomaly events are available.
+
+---
+
+### **Rationale**
+
+Energy consumption in buildings is highly context-dependent — influenced by weather, seasonality, and operational schedules.
+Static thresholds fail to capture this variability.
+By implementing a **context-aware baseline**, we can detect meaningful deviations instead of natural fluctuations.
+This baseline will also serve as the **training foundation** for future ML models once labeled data accumulate across multiple projects.
+
+---
+
+### **Research Questions** *(for exploration in the Marimo notebook)*
+
+1. Which statistical methods (rolling mean, temperature regression, seasonal decomposition) provide the most stable, interpretable results?
+2. What contextual adjustments (OAT, occupancy proxy, weekday/weekend) minimize false positives below 10 %?
+3. How consistent are threshold parameters (`z_threshold`, `validation_period_days`) across different project types, climates, and occupancy profiles?
+4. What volume and diversity of time-series data are required before transitioning to ML-based predictive anomaly detection?
+
+*(Detailed exploration and results are documented in **Marimo Notebook — Energy Anomaly Baseline Validation (v1)**.)*
+
+---
+
+### **Expected Outcome**
+
+A reproducible, statistically validated **baseline and anomaly detection workflow** that:
+• Achieves ≤ 10 % false positives and ≤ 5 % false negatives on representative datasets.
+• Outputs standardized anomaly fields (`expected`, `residual`, `zscore`, `anomaly_flag`, `class`).
+• Generates a **Marimo dashboard report** that visualizes:
+  – Time-series plots comparing *actual vs baseline* consumption.
+  – Per-space or per-meter summaries with anomaly counts and severity.
+  – Aggregated monthly or daily energy deviation trends.
+• Supports **PDF and CSV exports** for design and facility review meetings.
+• Is fully traceable through `assumption_pack_version` and `run_id`.
+• Provides a validated foundation for the **future ML phase** once adequate multi-project data is collected.
+
+---
+
+## **Research Approach — Building and Validating the Baseline**
+
+### **Step 1 – Data Profiling and Context Alignment**
+
+Profile all IoT energy streams (kWh/kW) and contextual variables from the ETL → TimescaleDB pipeline.
+• Verify timestamps, gaps, and unit consistency.
+• Join with outdoor temperature (OAT), calendar attributes (weekday/weekend, season), and occupancy proxies.
+• Identify periodic patterns (daily, weekly, seasonal) to guide rolling-window configuration.
+
+---
+
+### **Step 2 – Baseline Construction (Statistical Phase)**
+
+Develop and test multiple baseline models:
+
+1. **Rolling Mean / Median + Z-Score** — baseline benchmark.
+2. **Temperature-Adjusted Regression** — simple linear or polynomial fit of energy vs OAT.
+3. **Hybrid Seasonal Decomposition** — trend + seasonality + residual separation.
+   Each model computes `expected`, `residual = (value – expected)`, and `zscore`.
+   All configurations are versioned through `assumption_pack_version`.
+
+---
+
+### **Step 3 – Validation and Threshold Calibration**
+
+Evaluate baseline accuracy using historical data.
+• Compute precision, recall, and false-positive rate using manually reviewed or synthetic anomalies.
+• Tune z-score thresholds and window lengths to reach target accuracy.
+• Validate robustness across projects with varying climate and occupancy patterns.
+
+---
+
+### **Step 4 – Schema and Traceability Integration**
+
+Ensure reproducibility via schema fields:
+`{run_id, entity_id, ts, value, expected, residual, zscore, anomaly_flag, class, assumption_pack_version}`
+Log every run in Marimo exports and backend history tables for auditability and comparison across versions.
+
+---
+
+### **Step 5 – Visualization and User Feedback Loop**
+
+Visualize baseline vs actual consumption in Marimo dashboards.
+Display anomalies as red or amber markers on time-series charts and per-space summaries.
+Gather feedback from BIM managers and facility teams to refine parameters and confirm anomaly accuracy.
+
+---
+
+✅ **Expected Deliverables**
+• Validated, version-controlled statistical baseline model.
+• Calibration report (precision / recall vs threshold).
+• Finalized schema v1 for backend and Revit integration.
+• **Marimo Dashboard Report**: time-series plots + per-space summary export.
+
+---
+
+## **Future Transition — From Statistical to ML-Based Anomaly Detection**
+
+Once sufficient historical data and validated anomaly labels are accumulated in TimescaleDB, this statistical framework will evolve into **predictive anomaly detection** using machine learning.
+Potential future methods include:
+• **Unsupervised:** Isolation Forest, DBSCAN, LSTM Autoencoders for time-series.
+• **Supervised:** Gradient Boosting / XGBoost trained on labeled anomalies.
+• **Hybrid:** Statistical baseline + ML residual correction for adaptive thresholds.
+
+Future work will focus on:
+• Multi-project data aggregation and normalization.
+• Feature engineering (seasonality, occupancy, thermal envelope metadata).
+• Model evaluation using precision@k and false-positive control.
+
+📈 **Goal:** Transition from reactive anomaly detection to predictive energy performance insights, maintaining full traceability with `assumption_pack_version` and run-history lineage.
+
+---
+
 * * *
 
 ## 📝 Implementation & Change Note
