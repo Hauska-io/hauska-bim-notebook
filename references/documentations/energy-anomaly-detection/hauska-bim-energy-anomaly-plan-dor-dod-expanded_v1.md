@@ -241,7 +241,8 @@ Before handoff to Jeremiah (Revit developer), the following must be true:
 ### Week 1 — Data Preconditions & Research (Owner: MJ)
 - [ ]     Confirm energy data coverage (≥30 days per space/meter).
 - [ ]     Audit missingness & units.
-- [ ]     Research anomaly detection baselines (ASHRAE EUI, Building Data Genome, rolling window).
+- [ ]     Research anomaly detection baselines and related studies (ASHRAE EUI, Building Data Genome, rolling window).
+- [ ]     Examine existing products (commercial or SaaS solutions), identify gaps, what features are already available, benchmark performance & UX expectations
 - [ ]     **ML Preparation:** Design feature engineering framework for future ML phases.
 - [ ]     **Exit criteria:** Preconditions met, assumption pack drafted, ML-ready data pipeline designed.
 
