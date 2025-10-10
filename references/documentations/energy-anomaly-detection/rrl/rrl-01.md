@@ -1,4 +1,5 @@
 # Artificial intelligence based anomaly detection of energy consumption in buildings: A review, current trends and new perspectives
+_Yassine Himeur a,∗, Khalida Ghanem b, Abdullah Alsalemi a, Faycal Bensaali a, Abbes Amira_
 
 ## **Problem:**
 * The enermous amount of wasted energy in buildings, which contributes significantly to climate change and CO2 emissions, and difficulty in identifying the specific causes of this waste. 
