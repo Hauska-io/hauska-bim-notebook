@@ -55,7 +55,6 @@ def _(mo):
     * [ ] Train expected-load model vs **local OAT**; more **residuals**.
     * [ ] Fuse with pretrained ML score; use **AND/weighted** logic to alert.
     * [ ] Enforce coverage gates and log full run metadata.
-  
     """
     )
     return
