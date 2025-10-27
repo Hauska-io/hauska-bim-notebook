@@ -16,6 +16,33 @@ classifiers = [
     "License :: OSI Approved :: MIT License"
 ]
 requires-python = ">=3.10.0"
+dependencies = [
+    "typer",
+    "loguru",
+    "tqdm",
+    "ipython",
+    "jupyterlab",
+    "marimo>=0.16.0",
+    "matplotlib",
+    "notebook",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "plotly",
+    "black",
+    "flake8",
+    "isort",
+    "pytest",
+    "python-dotenv",
+    "mkdocs",
+    "duckdb>=1.4.1",
+    "sqlglot>=27.28.1",
+    "polars[pyarrow]>=1.34.0",
+    "altair>=5.5.0",
+    "vegafusion>=2.0.3",
+    "vl-convert-python>=1.8.0",
+    "openai>=2.6.1",
+]
 
 [tool.black]
 line-length = 99
