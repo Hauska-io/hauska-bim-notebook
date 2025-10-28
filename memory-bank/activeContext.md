@@ -440,6 +440,7 @@ This document tracks the current state of work. It serves as a snapshot of ongoi
       - **📋 Data Preconditions Gate:** Energy consumption streams ≥30 days per meter/space, missing data rate ≤10% after resampling, units confirmed (all kWh/kW), timestamps standardized to ISO-8601, sensor IDs mapped to project element IDs
       - **📋 Assumption Pack v0:** Lock baseline method, z-score threshold, rolling window length, missingness strategy
       - **📋 Dataset Management:** Large datasets properly excluded from Git, download instructions documented in data/README.md
+      - **📋 Environment Management:** Updated to modern uv-based virtual environment management (uv sync) instead of conda
       - **Exit criteria:** Preconditions met, assumption pack drafted
   2.  **📋 Week 2 — Data Foundation & Prototype Skeleton:**
       - **📋 Implement data resampling & preprocessing:** Handle missing values, outlier bounds checking, unit standardization

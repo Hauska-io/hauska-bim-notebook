@@ -45,12 +45,17 @@ This project applies **machine learning and predictive analytics** to building i
 ### 2. **Development Environment Setup**
 
 ```bash
-# Create conda environment from environment.yml
-conda env create -f environment.yml
-conda activate hauska-bim
+# Install dependencies and create virtual environment using uv
+uv sync
 
-# The environment includes all dependencies including the project package (-e .)
-# No need to run pip install -r requirements.txt (not used in this project)
+# Activate the virtual environment
+# On Windows:
+.venv\Scripts\activate
+# On macOS/Linux:
+source .venv/bin/activate
+
+# uv sync automatically installs all dependencies from pyproject.toml
+# including the project package in editable mode
 ```
 
 ### 3. **Understanding the Project Context**
@@ -83,8 +88,8 @@ make test          # Run tests
 
 ### 7. **Project Dependencies**
 
-- **Conda Environment:** `environment.yml` - Complete environment with all dependencies
-- **Python Package:** `pyproject.toml` - Project metadata and build configuration
+- **UV Environment:** `uv.lock` & `pyproject.toml` - Dependency management and virtual environment
+- **Python Package:** `pyproject.toml` - Project metadata, dependencies, and build configuration
 - **Development Tools:** Black (code formatting), Flake8 (linting), isort (import sorting)
 
 ### 8. **Data Science Skills & Technologies**
@@ -99,7 +104,7 @@ make test          # Run tests
 
 ### 9. **Next Steps for New Contributors**
 
-1. Set up the conda environment using `environment.yml`
+1. Set up the virtual environment using `uv sync`
 2. Read the Memory Bank files to understand the project context
 3. Check the current active context to see what's being worked on
 4. Start with the appropriate Cursor Rules for your work area
@@ -111,11 +116,10 @@ make test          # Run tests
 ├── LICENSE            <- Open-source license if one is chosen
 ├── Makefile           <- Makefile with convenience commands like `make data` or `make train`
 ├── README.md          <- The top-level README for developers using this project.
-├── environment.yml    <- Conda environment specification with all dependencies
-├── pyproject.toml     <- Project configuration file with package metadata for
-│                         hauska_bim_cognitive_tool and configuration for tools like black
+├── pyproject.toml     <- Project configuration file with dependencies and package metadata
+├── uv.lock            <- UV lock file for reproducible dependency management
 ├── setup.cfg          <- Configuration file for flake8
-├── uv.lock            <- UV lock file for dependency management
+├── environment.yml    <- Legacy conda environment file (deprecated, use uv sync instead)
 │
 ├── memory-bank        <- **Project memory and context management system**
 │   ├── activeContext.md       <- Current work focus and next steps
