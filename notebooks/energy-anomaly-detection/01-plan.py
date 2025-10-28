@@ -75,7 +75,6 @@ def _(mo):
     | **Facility Managers (Ops)**       | Show that the system establishes a *baseline energy profile*, detects deviations, and quantifies energy/cost impact.   | “Anomaly detected = +12% deviation → ₱ X cost impact this week.”                             | “Operational intelligence drives immediate cost savings.”           |
     | **Architects / Designers**        | Show insights that map anomalies and performance to *form, materials, or envelope design* (e.g., overheating façades). | “Persistent heat load near glazing wall → consider higher SHGC glazing.”                     | “Design feedback loop from real operational data.”                  |
     | **Engineers (HVAC / Electrical)** | Show system-generated *recommendations* based on correlated anomalies.                                                 | “Frequent after-hours load spikes → suggest HVAC zoning or occupancy scheduling adjustment.” | “Predictive design–ops integration.”                                |
-    | **Investors / Product Vision**    | Show platform extensibility — that each anomaly detected today improves future design decisions.                       | “We’re building a knowledge graph linking IoT behavior ↔ BIM geometry.”                      | “Hauska = self-learning digital twin with long-term defensibility.” |
 
     ## How to technically support these demo goals
 
