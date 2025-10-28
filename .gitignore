@@ -199,7 +199,15 @@ revit-files/
 # YoYo AI version control directory
 .yoyo/
 
-data/raw/   ashrae-energy-prediction.zip
-data/raw/   building-data-genome-project-2-master.zip
-data/raw/   lead-dataset-main.zip
-data/raw/   building-data-genome-project-2
+# Large datasets - excluded from Git
+# Download instructions: see data/README.md
+
+# Zip archives
+data/raw/ashrae-energy-prediction.zip
+data/raw/building-data-genome-project-2-master.zip
+data/raw/lead-dataset-main.zip
+
+# Dataset directories
+data/raw/building-data-genome-project-2/
+data/raw/building-data-genome-project-2-master/
+data/raw/lead-dataset-main/
