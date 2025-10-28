@@ -11,7 +11,6 @@ The collection of the metadata and whole building meter data from the various si
 [Source](https://github.com/buds-lab/building-data-genome-project-2/wiki/Metadata-features)
 
 | Column Name | Definition |
-| Column Name | Definition |
 |------------------------ |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `building_id` | Building code-name with the structure SiteID_SimplifiedUsage_UniqueName. |
 | `site_id` | Animal-code-name for the site. |
