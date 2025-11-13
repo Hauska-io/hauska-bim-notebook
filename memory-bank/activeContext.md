@@ -1,8 +1,16 @@
 # Active Context
 
+## 🚨 PROJECT STATUS: PAUSED
+
+**Paused Date**: January 2025
+**Reason**: Strategic realignment - preserving all work for future reference
+**See**: `PROJECT_STATUS_AND_HANDOFF.md` for complete project status and resumption checklist
+
+---
+
 This document tracks the current state of work. It serves as a snapshot of ongoing activities, recent decisions, and immediate next steps.
 
-- **Current Data Science Focus:** Thermal Comfort (PMV-PPD) feature COMPLETED with stakeholder feedback implementation. Energy Anomaly Detection feature is now the active priority, starting Week 1 of a 5-week implementation plan.
+- **Current Data Science Focus**: PROJECT PAUSED - Thermal Comfort (PMV-PPD) feature COMPLETED with stakeholder feedback implementation. Energy Anomaly Detection Week 1 in progress at time of pause. All work preserved for future resumption.
 
 - **Recent Changes:**
 

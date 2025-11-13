@@ -1,5 +1,9 @@
 # Hauska BIM Cognitive Tool
 
+> **⚠️ PROJECT STATUS: PAUSED FOR STRATEGIC REALIGNMENT**
+>
+> This project is currently paused and maintained as an internal resource for future reference. All completed work (Thermal Comfort analysis, data quality framework, standards compliance) is preserved and documented. See [`PROJECT_STATUS_AND_HANDOFF.md`](PROJECT_STATUS_AND_HANDOFF.md) for complete project status, achievements, and resumption checklist.
+
 <a target="_blank" href="https://cookiecutter-data-science.drivendata.org/">
     <img src="https://img.shields.io/badge/CCDS-Project%20template-328F97?logo=cookiecutter" />
 </a>
@@ -7,7 +11,7 @@
     <img src="https://img.shields.io/badge/Data%20Science-Project-blue?logo=python" />
 </a>
 
-A **Data Science project** that creates a Revit add-in to enhance BIM models with contextual environmental intelligence through predictive analytics and machine learning.
+A **Data Science project** that creates a Revit add-in to enhance BIM models with contextual environmental intelligence through predictive analytics and machine learning. **[Project currently paused - see status document for details]**
 
 ## Data Science Focus
 
@@ -27,13 +31,20 @@ This project applies **machine learning and predictive analytics** to building i
 - **Predictive Analytics:** Environmental condition forecasting
 - **Model Deployment:** Integration with Revit through C# add-in
 
+## 📋 Quick Links
+
+- **[Project Status & Handoff Document](PROJECT_STATUS_AND_HANDOFF.md)** - Complete project status, achievements, and resumption guide
+- **[Thermal Comfort (COMPLETE)](notebooks/thermal-comfort/)** - Production-ready thermal comfort analysis
+- **[Energy Anomaly Detection (IN PROGRESS)](notebooks/energy-anomaly-detection/)** - Week 1 data exploration
+- **[Documentation](docs/)** - Technical documentation and compliance standards
+
 ## Getting Started
 
 ### 1. **Project Overview** (Start Here)
 
 - Read this README.md for the high-level project structure
-- Review the [Project Brief](memory-bank/projectbrief.md) for core requirements and goals
-- Check [Current Status](memory-bank/progress.md) to understand what's working and what's being built
+- Review the [Project Status & Handoff Document](PROJECT_STATUS_AND_HANDOFF.md) for complete project status, achievements, and resumption guide
+- Check technical documentation in `docs/` for detailed specifications
 
 **This is a Data Science project** - you'll be working with:
 
@@ -60,14 +71,14 @@ source .venv/bin/activate
 
 ### 3. **Understanding the Project Context**
 
-- **Why this project exists:** [Product Context](memory-bank/productContext.md)
-- **How it's built:** [System Patterns](memory-bank/systemPatterns.md)
-- **What technologies are used:** [Tech Context](memory-bank/techContext.md)
+- **Project Status & Overview:** See [Project Status & Handoff Document](PROJECT_STATUS_AND_HANDOFF.md)
+- **Technical Documentation:** Review `docs/` directory for detailed specifications
+- **Data Pipeline:** See `data/README.md` for dataset information and processing guidelines
 
 ### 4. **Current Work Focus**
 
-- **What's happening now:** [Active Context](memory-bank/activeContext.md)
-- **What to work on next:** Check the immediate next steps
+- **Project Status:** See [Project Status & Handoff Document](PROJECT_STATUS_AND_HANDOFF.md) for current status and next steps
+- **Resumption Checklist:** Review the handoff document for detailed resumption guidance
 
 ### 5. **Development Guidelines**
 
@@ -105,10 +116,10 @@ make test          # Run tests
 ### 9. **Next Steps for New Contributors**
 
 1. Set up the virtual environment using `uv sync`
-2. Read the Memory Bank files to understand the project context
-3. Check the current active context to see what's being worked on
-4. Start with the appropriate Cursor Rules for your work area
-5. Join the beta testing phase or contribute to the next development priorities
+2. Review the [Project Status & Handoff Document](PROJECT_STATUS_AND_HANDOFF.md) to understand the project context
+3. Check technical documentation in `docs/` for detailed specifications
+4. Review completed work in `notebooks/thermal-comfort/` for reference
+5. Follow the resumption checklist in the handoff document if resuming development
 
 ## Project Organization
 
@@ -120,14 +131,6 @@ make test          # Run tests
 ├── uv.lock            <- UV lock file for reproducible dependency management
 ├── setup.cfg          <- Configuration file for flake8
 ├── environment.yml    <- Legacy conda environment file (deprecated, use uv sync instead)
-│
-├── memory-bank        <- **Project memory and context management system**
-│   ├── activeContext.md       <- Current work focus and next steps
-│   ├── productContext.md      <- Why the project exists and problems it solves
-│   ├── progress.md            <- What works and what's left to build
-│   ├── projectbrief.md        <- Core requirements and goals (foundation document)
-│   ├── systemPatterns.md      <- System architecture and technical decisions
-│   └── techContext.md         <- Technologies and development setup
 │
 ├── data               <- **Data storage following data science best practices**
 │   ├── README.md      <- Dataset download instructions and data pipeline documentation
@@ -221,10 +224,13 @@ This section provides instructions for using the thermal comfort analysis notebo
 
 ### **Prerequisites**
 
-1. **Environment Setup**: Ensure you have the conda environment activated:
+1. **Environment Setup**: Ensure you have the virtual environment activated:
 
    ```bash
-   conda activate hauska-bim
+   # On Windows:
+   .venv\Scripts\activate
+   # On macOS/Linux:
+   source .venv/bin/activate
    ```
 
 2. **Marimo Server**: Start the Marimo server:

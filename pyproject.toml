@@ -35,6 +35,7 @@ dependencies = [
     "pytest",
     "python-dotenv",
     "mkdocs",
+    "mkdocstrings[python]>=0.24.0",
     "duckdb>=1.4.1",
     "sqlglot>=27.28.1",
     "polars[pyarrow]>=1.34.0",

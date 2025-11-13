@@ -1,5 +1,11 @@
 # Project Brief
 
+> **⚠️ PROJECT STATUS: PAUSED** (as of January 2025)
+> 
+> This project has been paused for strategic realignment. All work is preserved as an internal resource for the Hauska team. See `PROJECT_STATUS_AND_HANDOFF.md` for complete status and resumption guidance.
+
+---
+
 This document defines the core requirements and goals of the Hauska BIM project. It serves as the foundational source of truth for the project's scope and direction.
 
 *   **Project Name:** Hauska BIM Cognitive Tool

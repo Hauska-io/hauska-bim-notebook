@@ -72,9 +72,14 @@ This document tracks the project's progress, detailing what is working, what is 
     *   **Interactive Data Selection (LLM-based UX):** (Optional) Development of an AI assistant for data selection.
 
 *   **Current Status:**
-    *   The project is in the **Beta testing phase**.
-    *   **Thermal Comfort (PMV-PPD) Feature:** ✅ **COMPLETED** - All Week 1-2 deliverables completed plus stakeholder feedback implementation. Ready for stakeholder validation and potential Week 3-5 handoff preparation.
-    *   **Energy Anomaly Detection Feature:** 🚀 **STARTING NOW** - Week 1 (Data Preconditions & Research) beginning immediately.
+    *   **Project Status:**
+        *   The project is **PAUSED** as of January 2025 for strategic realignment.
+        *   All completed and in-progress work preserved for future reference.
+        *   See `PROJECT_STATUS_AND_HANDOFF.md` for complete project status.
+    *   **Thermal Comfort (PMV-PPD) Feature:** ✅ **DATA SCIENCE COMPLETE, 🚧 REVIT INTEGRATION PAUSED** - All Week 1-2 deliverables completed plus stakeholder feedback implementation. Revit integration partially started but paused before completion.
+    *   **Energy Anomaly Detection Feature:** 🚧 **PAUSED AT WEEK 1** - Data Preconditions & Research phase in progress at time of pause.
+    *   **Condensation Risk Simulation:** ✅ **VALIDATED** - ISO 13788 compliant, ready for full implementation
+    *   **Soil Analysis:** 📋 **FEASIBILITY COMPLETE** - Ready for implementation planning
     *   **Thermal Comfort Status (COMPLETED):**
         *   **Week 1 — Data Preconditions & Prototype Skeleton (COMPLETED):** Research & Literature Review, Data Preconditions, Data Cleaning, and Marimo Skeleton all complete. **PMV/PPD calculations for all spaces, space-level rollup analysis with performance ranking, basic plots, and initial CSV schema draft all completed. Week 1 exit criteria fully met.** Overall progress: 100% of Week 1 complete.
         *   **Week 2 — E2E Marimo Prototype (COMPLETED):** Complete interactive zone reporting system implemented with stakeholder-ready format, all 8 sensor zones with comprehensive validation, rollups and data-quality flags, complete CSV/API schema, Demo v0 ready for stakeholder presentation, collapsible comprehensive report with PDF-ready structure, and robust data loading with complete column mapping coverage for all sensor types. **Week 2 exit criteria fully met.** Overall progress: 100% of Week 2 complete.
