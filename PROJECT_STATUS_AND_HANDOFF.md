@@ -16,7 +16,7 @@
 
 - **Data Science Status**: 100% complete, stakeholder validated (Week 1-2 complete)
 - **Revit Integration Status**: Partial progress made, paused before completion
-- Location: `notebooks/thermal-comfort/`, `hauska_bim_cognitive_tool/thermal_comfort/`, `revit-files/`
+- Location: `notebooks/thermal-comfort/`, `hauska_bim_cognitive_tool/thermal_comfort/`
 - Key Deliverables:
   - ✅ Complete PMV/PPD calculation engine (ASHRAE 55-2023 compliant)
   - ✅ Interactive zone reporting system (Marimo notebooks)
@@ -103,9 +103,7 @@ hauska-bim-notebook/
 ├── README.md                         <- Project overview
 ├── notebooks/                        <- All Marimo notebooks
 │   ├── thermal-comfort/             <- ✅ DATA SCIENCE COMPLETE
-│   ├── condensation-risk-simulation/<- ✅ VALIDATED
-│   ├── energy-anomaly-detection/    <- 🚧 IN PROGRESS
-│   └── soil-analysis/               <- 📋 FEASIBILITY
+│   └── energy-anomaly-detection/    <- 🚧 IN PROGRESS
 ├── hauska_bim_cognitive_tool/       <- Python package
 ├── data/                            <- Data pipeline
 ├── docs/                            <- Documentation
@@ -121,8 +119,7 @@ hauska-bim-notebook/
 2. Set up environment: `uv sync`
 3. Review completed Thermal Comfort work
 4. Check Energy Anomaly Detection stopping point
-5. Review Revit integration progress
-6. Review technical documentation in `docs/` and `data/README.md`
+5. Review technical documentation in `docs/` and `data/README.md`
 
 #### Technical Setup
 
@@ -130,7 +127,6 @@ hauska-bim-notebook/
 2. Activate environment: `.venv\Scripts\activate` (Windows) or `source .venv/bin/activate` (macOS/Linux)
 3. Test thermal comfort notebooks: `marimo run notebooks/thermal-comfort/`
 4. Review data dictionaries: `data/data-dictionary/`
-5. Review Revit integration components: `revit-files/`
 
 #### Decision Points
 
@@ -147,7 +143,6 @@ hauska-bim-notebook/
 - Notebooks include comprehensive documentation
 - Code follows established patterns and best practices
 - Technical documentation available in `docs/` directory
-- Revit integration components available for reference
 
 ### Archive Date
 

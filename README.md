@@ -164,16 +164,10 @@ make test          # Run tests
 │       ├── pmv_ppd.py          <- PMV/PPD calculation engine (Fanger's equations)
 │       └── visualization.py    <- Thermal comfort visualization and reporting
 │
-├── notebooks          <- **Marimo notebooks for data science** (EDA, modeling, analysis)
-│   └── .cursor/rules  <- Marimo-specific Cursor Rules
-│
 ├── models             <- **Trained ML models, model predictions, and model summaries**
 │
 ├── notebooks          <- **Marimo notebooks for data science workflows**
-│   ├── condensation-risk-simulation/
-│   │   └── 01-Data_Validation_and_ETL_Checks.py <- Condensation risk data validation
-│   ├── soil-analysis/
-│   │   └── condensation-risk-mock-up-visualization-layout-enhanced.py <- Soil analysis mockup
+│   ├── energy-anomaly-detection/    <- Energy anomaly detection notebooks
 │   └── thermal-comfort/        <- **Thermal Comfort Analysis Notebooks (COMPLETED)**
 │       ├── 01-mj-Data_Validation_and_ETL_Checks.py    <- Data validation and preprocessing
 │       ├── 02-mj-PMV_PPD_Calculation.py               <- PMV/PPD calculations and analysis
@@ -187,10 +181,7 @@ make test          # Run tests
 ├── reports            <- Generated analysis as HTML, PDF, LaTeX, etc.
 │   └── figures        <- Generated graphics and figures to be used in reporting
 │
-├── environment.yml    <- Conda environment specification with all dependencies
-│
-└── tests              <- **Test suite and validation**
-    └── test_data.py           <- Data validation tests
+└── environment.yml    <- Conda environment specification with all dependencies
 ```
 
 ### **Notebook Naming Convention (Thermal Comfort)**
