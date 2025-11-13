@@ -18,7 +18,7 @@ A **Data Science project** that creates a Revit add-in to enhance BIM models wit
 This project applies **machine learning and predictive analytics** to building information modeling (BIM):
 
 - **Environmental Data Analysis:** Time-series analysis of temperature, humidity, and environmental conditions
-- **Predictive Modeling:** Condensation risk assessment and environmental forecasting
+- **Predictive Modeling:** Environmental forecasting and building performance prediction
 - **Data Pipeline:** ETL processes for IoT sensor data and environmental datasets
 - **Simulation Engine:** Physics-based and ML-enhanced building performance simulations
 - **Data Visualization:** Interactive dashboards and 3D model enrichment
@@ -26,7 +26,7 @@ This project applies **machine learning and predictive analytics** to building i
 ### Core Data Science Components:
 
 - **Time-Series Analysis:** Historical environmental data processing
-- **Risk Assessment Models:** Condensation prediction algorithms
+- **Risk Assessment Models:** Building performance and environmental risk prediction algorithms
 - **Data Integration:** IoT sensor data + BIM model mapping
 - **Predictive Analytics:** Environmental condition forecasting
 - **Model Deployment:** Integration with Revit through C# add-in
@@ -94,7 +94,6 @@ The project uses Cursor Rules that automatically apply based on where you're wor
 ```bash
 make data          # Download/generate data
 make train         # Train models
-make test          # Run tests
 ```
 
 ### 7. **Project Dependencies**

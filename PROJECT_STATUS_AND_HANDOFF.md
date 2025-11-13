@@ -1,6 +1,6 @@
 # Hauska BIM Cognitive Tool - Project Status & Handoff
 
-## Project Status: PAUSED (as of January 2025)
+## Project Status: PAUSED (as of October 2025)
 
 ### Executive Summary
 
@@ -75,14 +75,13 @@
 
 #### Reports & Validation
 
-- `reports/Simulation_Validation_Report.md`
 - `reports/thermal-comfort/` - PDF reports and visualizations testing (Revit Export Output)
 
 ### Key Achievements
 
 1. **Thermal Comfort Analysis**: Production-ready data science implementation
 2. **Data Quality Framework**: Comprehensive DQL system
-3. **Standards Compliance**: ASHRAE 55-2023, ISO 13788
+3. **Standards Compliance**: ASHRAE 55-2023
 4. **Stakeholder Validation**: Demo feedback implemented
 5. **Modern Development**: UV, Marimo, best practices
 6. **Revit Integration Foundation**: Partial progress
@@ -132,9 +131,8 @@ hauska-bim-notebook/
 
 1. **Thermal Comfort**: Ready for Week 3-5 backend & Revit integration completion
 2. **Energy Anomaly Detection**: Resume at Week 1 data preconditions
-3. **Condensation Risk**: Ready for full implementation
-4. **Soil Analysis**: Ready for implementation planning
-5. **Revit Integration**: Complete thermal comfort integration, then expand to other features
+3. **Soil Analysis**: Ready for implementation planning
+4. **Revit Integration**: Complete thermal comfort integration, then expand to other features
 
 ### Contact & Knowledge Transfer
 
