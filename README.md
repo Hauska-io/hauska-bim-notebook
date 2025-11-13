@@ -1,15 +1,15 @@
-# Hauska BIM Cognitive Tool
-
-> **⚠️ PROJECT STATUS: PAUSED FOR STRATEGIC REALIGNMENT**
->
-> This project is currently paused and maintained as an internal resource for future reference. All completed work (Thermal Comfort analysis, data quality framework, standards compliance) is preserved and documented. See [`PROJECT_STATUS_AND_HANDOFF.md`](PROJECT_STATUS_AND_HANDOFF.md) for complete project status, achievements, and resumption checklist.
-
 <a target="_blank" href="https://cookiecutter-data-science.drivendata.org/">
     <img src="https://img.shields.io/badge/CCDS-Project%20template-328F97?logo=cookiecutter" />
 </a>
 <a target="_blank" href="https://github.com/topics/data-science">
     <img src="https://img.shields.io/badge/Data%20Science-Project-blue?logo=python" />
 </a>
+
+# Hauska BIM Cognitive Tool
+
+> **⚠️ PROJECT STATUS: PAUSED FOR STRATEGIC REALIGNMENT**
+>
+> This project is currently paused and maintained as an internal resource for future reference. All completed work (Thermal Comfort analysis, data quality framework, standards compliance) is preserved and documented. See [`PROJECT_STATUS_AND_HANDOFF.md`](PROJECT_STATUS_AND_HANDOFF.md) for complete project status, achievements, and resumption checklist.
 
 A **Data Science project** that creates a Revit add-in to enhance BIM models with contextual environmental intelligence through predictive analytics and machine learning. **[Project currently paused - see status document for details]**
 
