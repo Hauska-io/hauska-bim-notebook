@@ -1,0 +1,12 @@
+# Large datasets - excluded from Git
+# Download instructions: see data/README.md
+
+# Zip archives
+ashrae-energy-prediction.zip
+building-data-genome-project-2-master.zip
+lead-dataset-main.zip
+
+# Dataset directories
+building-data-genome-project-2/
+building-data-genome-project-2-master/
+lead-dataset-main/
