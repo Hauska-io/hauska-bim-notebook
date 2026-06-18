@@ -22,7 +22,7 @@ dependencies = [
     "tqdm",
     "ipython",
     "jupyterlab",
-    "marimo>=0.16.0",
+    "marimo>=0.23.9",
     "matplotlib",
     "notebook",
     "numpy",
